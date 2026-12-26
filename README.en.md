@@ -31,17 +31,13 @@
 
 ## Overview
 
-A bug report might contain two commands. One starts a container and triggers the failure. The other fetches logs after the fact. A maintainer needs to know which command to repeat, what went wrong and what the user expected.
+We reproduced the **adaptive token mask cache** from Section 3.1 of [XGrammar](https://arxiv.org/abs/2411.15100) and used it to extract evidence from GitHub issues. The [command-line tool](#quick-start) returns the steps to reproduce a bug, the observed behavior and the expected behavior. Each quote includes its character offsets in the original report.
 
-We treat this as **selecting evidence from the original report**. The program numbers paragraphs, list items and code blocks. A language model selects IDs for observed behavior, expected behavior and steps to reproduce. The program then retrieves the exact text and character offsets so a maintainer can check every quote.
+The program numbers paragraphs, list items and code blocks. Qwen2.5-0.5B-Instruct generates a JSON object that assigns block IDs to the three fields. At each step, the decoder checks which tokens can follow the current prefix. All three fields use arrays of IDs, so the same grammar rules recur and the decoder can reuse many of its decisions.
 
-To make the IDs machine-readable, we ask the model for JSON with a fixed set of fields and types. At each decoding step, a mask assigns 1 to tokens that can legally follow the current prefix and 0 to the rest. Scanning Qwen’s entire vocabulary would require checking 151,643 ordinary tokens at every step. Many of those decisions depend on grammar rules that recur across reports.
+We implemented the matcher and mask generator in C++17 and integrated Qwen in Python. Across 7,291 replayed prefixes, cached masks matched a full vocabulary scan bit for bit. Relative to fixed bitmaps, adaptive storage cut cache payload by **70.5% for JSON** and **84.8% for the Issue grammar**.
 
-We reproduce the **adaptive token mask cache** from Section 3.1 of [XGrammar](https://arxiv.org/abs/2411.15100). A C++17 core matches bytes against the grammar and builds masks. Python integrates Qwen2.5-0.5B-Instruct and provides a [CLI for local JSONL files](#quick-start). We measure cache performance on fixed prefixes and evaluate output structure, source references and field accuracy separately on annotated Docker reports.
-
-Across 7,291 prefixes and two grammars, cached masks matched the full scan bit for bit. Compared with fixed bitmaps, adaptive storage reduced cache payload by **70.5% for JSON** and **84.8% for the Issue grammar**. On 120 reports, constrained decoding raised the number of structurally valid outputs **from 36 to 119**. Character-level F1 for steps rose only slightly, from 0.1228 to 0.1294.
-
-We then tested [two ways to help maintainers find steps](#ranking-and-abstention). With a budget of 300 characters per report on a separate set of 101 Docker reports, Qwen’s suggestions covered **65.01%** of annotated step characters. The best rule covered 48.85%, and TF-IDF with structural features covered 53.35%. On 20 new projects, adding a report-level check and scoring neighboring spans reduced false positives from 95 reports to 31, while recall fell from 48.88% to 44.63%. If missing an action would be costly, [start with the reading suggestions](#try-ranking-and-abstention) and check the source.
+On 120 Docker reports, constrained decoding raised the number of structurally valid outputs from 36 to 119. Character-level F1 for steps barely changed, from 0.1228 to 0.1294. We also used Qwen to [rank excerpts from the report](#ranking-and-abstention) so maintainers could read likely triggers first.
 
 ## Worked example
 
@@ -54,7 +50,7 @@ In `export-utf8`, the first [example issue](examples/issues.jsonl), a user creat
 | 3 | The download should preserve the report name. | `[103, 148)` | Expected behavior |
 | 4 | The filename is MÃ¼nchen.csv. | `[170, 199)` | Observed behavior |
 
-Offsets are zero-based and end-exclusive in the original body. Here are the IDs Qwen selected locally with the default constraints, before the program filled in the quotes and offsets.
+Offsets count characters from zero in the original body and exclude the right endpoint. With the default constraints, Qwen selected the following block IDs.
 
 ```json
 {
@@ -70,9 +66,9 @@ Offsets are zero-based and end-exclusive in the original body. Here are the IDs 
   <strong>Figure 1.</strong> Section headings recover actions 1 and 2 and exclude the expected outcome in block 3.
 </p>
 
-The JSON passes the structural checks, and all three IDs exist. Yet Qwen treats the act of creating a report as observed behavior and the expected filename as a step.
+To reproduce the bug, the user creates a report and exports it as CSV, blocks 1 and 2. Qwen put block 1 under observed behavior, treated the expected filename in block 3 as a second action and missed the actual filename in block 4.
 
-This report has a clear `Steps to reproduce` heading. With `--refine-steps`, the program reuses the same generation and takes the two actions from that section, returning `[1, 2]`. **Only the steps change.** Observed behavior still points to block 1, and expected behavior is still empty. This is why we check structure, ID validity and agreement with human annotations separately.
+The report has a `Steps to reproduce` heading. With `--refine-steps`, the program takes both actions from that section and changes `reproduction_steps` to `[1, 2]`. It leaves the other two fields as Qwen generated them.
 
 ## How it works
 
@@ -83,10 +79,10 @@ The [grammar module](src/native/grammar.cpp) defines two grammars. The general J
 <p align="center">
   <img src="docs/figures/method-overview.svg" width="860" alt="A C++ decoder checks the grammar. Python masks Qwen’s scores, decodes block IDs and retrieves the excerpts.">
   <br>
-  <strong>Figure 2.</strong> The mask limits what Qwen can generate. Each selected ID points back to the original report.
+  <strong>Figure 2.</strong> A mask restricts each decoding step. The program looks up the quoted text by ID once the JSON is complete.
 </p>
 
-The [decoder](src/native/token_decoder.cpp) creates a separate parsing session for each report. Sessions can share a cache when they use the same grammar and vocabulary. At each step, the [inference module](src/xgrammar_issue/inference.py) requests a vocabulary-sized bitmask and sets disallowed token scores to `−∞`. Greedy decoding picks the highest remaining score. Querying a mask leaves the parser unchanged. The matcher consumes bytes only when the session accepts the chosen token. The end-of-sequence token becomes available once the grammar allows the object to end.
+The [decoder](src/native/token_decoder.cpp) creates a parsing session for each report. When Qwen produces the next set of scores, the [inference module](src/xgrammar_issue/inference.py) queries a bitmask with one bit per vocabulary entry. A 1 allows the token. A 0 sets its score to `−∞`. Greedy decoding selects the highest remaining score. The matcher consumes the token’s bytes and advances the parser only when the session accepts that token. It allows the end-of-sequence token once the object can legally end.
 
 ### Tokens that cross grammar rules
 
@@ -97,7 +93,7 @@ Consider the single Qwen token `]}`. Its first byte, `]`, closes an array. Wheth
 <p align="center">
   <img src="docs/figures/stack-recheck.svg" width="860" alt="The first array must be followed by a comma. The final array can be followed by a closing brace.">
   <br>
-  <strong>Figure 3.</strong> The parser stack tells us why <code>]}</code> is legal after the last array but fails after the first.
+  <strong>Figure 3.</strong> The first array must be followed by a comma. Only the last array can be followed by <code>}</code>.
 </p>
 
 In the Issue grammar, `observed_behavior` and `reproduction_steps` share the same integer-array rule. Two more fields must follow the first array, so closing the object there would be premature. The steps array comes last and can close the object immediately. Caching a single answer at the array node would fail in one of those contexts.
@@ -106,15 +102,15 @@ The [matcher](src/native/matcher.cpp) represents each rule as a finite-state gra
 
 ### Adaptive cache storage
 
-A grammar position just after an array element admits very few delimiters. Inside a JSON string, many ordinary text tokens are valid. The cheapest way to store a decision therefore varies from node to node.
+Few delimiters can follow a number in an array. Inside a JSON string, most ordinary text tokens can appear. An accept list can be short in the first case and a reject list short in the second.
 
 <p align="center">
   <img src="docs/figures/cache-mechanism.svg" width="860" alt="Three positions over the same 96 tokens favor an accept list, a reject list and a bitmap. Blue keys need a stack check.">
   <br>
-  <strong>Figure 4.</strong> Each keyboard shows which tokens a grammar rule allows and which encoding uses the fewest bytes.
+  <strong>Figure 4.</strong> The same 96 tokens at three grammar positions. Blue keys need a stack check.
 </p>
 
-Each keyboard shows the same 96 ordinary tokens. On the left, just two IDs are accepted locally. At 4 bytes each, the list costs 8 bytes. A bitmap needs 97 bits including the end-of-sequence slot, or 13 whole bytes. In the middle, only two IDs are rejected, so the reject list wins. On the right, both lists are long enough that the bitmap is smaller.
+On the left, just two IDs are accepted locally. At 4 bytes each, the list costs 8 bytes. A bitmap needs 97 bits including the end-of-sequence slot, or 13 whole bytes. In the middle, only two IDs are rejected, so the reject list wins. On the right, both lists are long enough that the bitmap is smaller.
 
 The [cache compiler](src/native/token_decoder.cpp) compares these three encodings at every node. Let `V` be the number of vocabulary slots. Of the ordinary tokens, let `A` be accepted locally, `R` rejected locally and `U` deferred. The payload per node is
 
@@ -126,15 +122,17 @@ Every encoding stores the same deferred list, so only the first three terms affe
 
 ### When to build and share the cache
 
-Storage and construction time are independent choices. The default `eager` policy builds entries for all eligible nodes when the decoder starts. A short batch may never visit some of them. We added `lazy` construction to build each entry on its first use and share it across subsequent sessions. Both policies work with fixed and adaptive storage.
+The default `eager` policy builds entries for all eligible nodes when the decoder starts. A short batch may visit only a fraction of those nodes. We added `lazy` construction to build each entry on its first use. Both policies work with fixed and adaptive storage. Sessions that use the same grammar and vocabulary can share the cache.
 
 The reproduction covers local classification, deferred checks and the choice of encoding. We added on-demand construction, the Issue grammar and step refinement. The [design notes](docs/DESIGN.md) cover interfaces, concurrency and UTF-8 sequences split across tokens.
 
 ## Results
 
-We tested version `0.3.0.dev2` on an Apple M4 Max with 64 GiB of memory and macOS 15.7.3. We ran Qwen2.5-0.5B-Instruct on the CPU in FP32 with 5 threads, using greedy decoding on one report at a time. Table 3 of the paper uses the Llama-3.1 8B vocabulary. We used Qwen’s vocabulary and added a fixed-bitmap baseline to separate the effects of precomputation and adaptive storage.
+Table 3 of the paper uses the Llama-3.1 8B vocabulary. We used Qwen2.5-0.5B-Instruct and added a fixed-bitmap baseline to separate the time saved by precomputation from the space saved by adaptive storage.
 
-### Mask agreement and cache cost
+We tested version `0.3.0.dev2` on an Apple M4 Max with 64 GiB of memory and macOS 15.7.3. We ran Qwen on the CPU in FP32 with 5 threads, using greedy decoding on one report at a time.
+
+### Mask generation time and cache payload
 
 We replayed the same prefixes through each decoder. For general JSON, 100 reference outputs yielded 6,814 prefixes. For the Issue grammar, generations from 15 development reports yielded 477 prefixes. Each grammar had one warm-up round followed by three timed rounds. At each step we compared every mask bit, acceptance of the next token and termination state against a full vocabulary scan.
 
@@ -143,12 +141,12 @@ Both fixed and adaptive caches matched the full scan on both traces under eager 
 <p align="center">
   <img src="docs/figures/cache-results.svg" width="860" alt="Mask generation time and cache payload for vocabulary scans, fixed bitmaps and adaptive storage on both grammars.">
   <br>
-  <strong>Figure 5.</strong> All three masks match bit for bit. Caching saves time, and adaptive encoding shrinks the payload.
+  <strong>Figure 5.</strong> Mask generation time after eager construction. Payload counts the bytes occupied by live array elements.
 </p>
 
-**Precomputation reduces repeated matching.** On JSON, a full scan checks 151,643 ordinary tokens per step. The cache leaves about 1,659 to recheck on average. Mean mask generation time dropped from 146.184 ms to 1.083 ms. End-to-end inference also includes the model’s forward pass.
+On JSON, a full scan checks 151,643 ordinary tokens per step. Each cache leaves about 1,659 for the matcher to recheck. Mean time to build a mask fell from 146.184 ms for a full scan to 1.084 ms with fixed bitmaps and 1.083 ms with adaptive storage. The two caches recheck the same tokens.
 
-**Adaptive encoding saves space.** The two caches recheck the same tokens. Mean JSON mask times were 1.084 ms for fixed bitmaps and 1.083 ms for adaptive storage. Selecting the encoding per node cut the JSON payload from 1,152,756 to 339,940 bytes and the Issue payload from 1,643,304 to 249,348 bytes. These counts cover live array elements and exclude object and allocator overhead.
+The larger difference between the two caches was in storage. Choosing the encoding per node reduced the JSON payload from 1,152,756 to 339,940 bytes and the Issue payload from 1,643,304 to 249,348 bytes.
 
 ### First response and batch timing
 
@@ -159,9 +157,11 @@ With the model and vocabulary already loaded, we alternated the two construction
 | Eager | 2.515 s | 2.870 s | 85.927 s |
 | Lazy | 0.250 s | 1.170 s | 84.455 s |
 
-Lazy construction reduced median time to the first completed report by about 59.2%. Both policies produced identical token sequences and errors on all 60 reports. The single paired batch run differed by about 1.47 seconds, too little evidence to establish a consistent throughput difference. The CLI defaults to eager construction. For occasional short runs, try `--cache-policy lazy`.
+Lazy construction cut median time to the first completed report from 2.870 to 1.170 seconds, a reduction of about 59.2%. The two policies produced identical token sequences and errors across all 60 reports. Total runtime differed by 1.47 seconds in the single paired batch run. For short runs, use `--cache-policy lazy` to reduce startup time.
 
-### Extraction quality
+### Output structure and field accuracy
+
+In the filename example, block 3 exists and contains the user’s expectation. A valid ID can still point to the wrong field. We scored structure, references and agreement with the human annotations separately.
 
 We reconstructed Docker reports from BEE annotations. After excluding reports used in earlier development and evaluation, we selected 40 development reports and 120 test reports. We chose the prompt, step refinement rules and generation budget on the development set, then [froze the configuration](results/course/freeze.json). Of the 120 test reports, 73 had annotated steps and 47 had none.
 
@@ -177,44 +177,47 @@ A structural pass requires parseable JSON with the required fields and types. A 
 
 Both rules construct valid records directly. The section rule leaves the other two fields empty. All model variants use the same base prompt and a limit of 192 output tokens. The last two rows share the same generations.
 
-Constrained decoding raised structural passes from 36 to 119. Four of those 119 outputs referenced nonexistent blocks, leaving 115 fully validated records. Even a valid ID can point to the wrong field, as the filename example shows. Using unrounded scores, the steps F1 gain over prompting alone was 0.0067. With 2,000 paired bootstrap resamples of reports, the 95% interval was `[−0.0468, 0.0618]`. These data do not establish a reliable gain in step extraction quality.
+Of the 119 structurally valid outputs from constrained decoding, 4 cited nonexistent IDs. All references in the remaining 115 resolved to source text. Using unrounded scores, steps F1 increased by 0.0067 over prompting alone. The 95% confidence interval for the difference was `[−0.0468, 0.0618]` across 2,000 paired bootstrap resamples of reports.
 
-### Where step refinement helps and fails
+### Refining steps with section headings
 
-The default model selected 78.02% of annotated step characters, but only 7.06% of the characters it selected belonged to steps. It returned steps for 45 of the 47 reports without step annotations. The [refinement module](src/xgrammar_issue/step_policy.py) first looks for an explicit steps section. If none is usable, it removes diagnostic blocks such as stack traces, key-value tables and hex dumps from the model’s selections.
+The default model recovered 78.02% of annotated step characters, but only 7.06% of the characters it selected belonged to steps. It returned steps for 45 of the 47 reports without step annotations.
 
-The filename example has a section that neatly contains both actions. Real reports may scatter actions across several paragraphs.
+The [refinement module](src/xgrammar_issue/step_policy.py) uses an explicit steps section when available. Otherwise, it removes stack traces, key-value tables and hex dumps from the selected blocks. Both examples below yielded shorter quotes, with very different effects on recall.
 
 | Test report | Effect of refinement |
 | --- | --- |
 | `bee:docker:22581` | The quoted text shrank from 3,380 to 250 characters while retaining all 168 annotated characters. |
 | `bee:docker:23138` | Actions spanned several paragraphs. Of the 983 annotated characters previously found, only 33 remained after refinement. |
 
-Across the test set, refinement raised step precision to 9.49% and F1 to 0.1667. Recall fell from 78.02% to 68.72%. The 9.30 percentage point drop exceeded the [predefined limit of 5 percentage points](docs/PROGRESSION.md), so refinement remains optional. The section-only rule had the highest steps F1 in this comparison, but it returned steps for only 21 reports and reached 23.60% recall.
+Refinement raised step precision from 7.06% to 9.49% and F1 from 0.1294 to 0.1667. Recall fell from 78.02% to 68.72%. The drop of 9.30 percentage points exceeded the [preset limit of 5 percentage points](docs/PROGRESSION.md), so refinement remains optional via `--refine-steps`.
 
-### What the first stage established
-
-Caching removes much of the repeated vocabulary matching, and adaptive encoding reduces the space needed for the cached decisions. For issue extraction, the clearest gain was that more records could be parsed and traced back to the report. The model still confuses diagnostic output and expected behavior with actions, especially when the report contains no steps.
-
-We therefore use the extractor to collect quotes for review. If it selects both the container startup command and the log command, a maintainer can inspect their surrounding text to decide which triggered the failure. This first evaluation covered Docker alone.
+The section-only rule achieved the highest steps F1 in this comparison (0.2698), with 23.60% recall. It returned steps for just 21 of 120 reports. Of the other 99, [53 contained annotated steps](docs/EVIDENCE_PLAN.md#1-怎么判断项目值得用). These cases led us to look for actions in the body of the report.
 
 [Full results and paired intervals](docs/COURSE_RESULTS.md) · [System timings](results/course/system.json) · [Extraction metrics](results/course/test.json) · [Earlier experiments](docs/RESULTS.md)
 
 ## Ranking and abstention
 
-In [Docker report 18469](docs/EVIDENCE_RESULTS.md#1-为什么两种用法的结论不同), the user described the triggering actions around character 5,454. Each method could show the maintainer only 300 characters. All five rules and TF-IDF missed the steps. Qwen’s suggestions covered all 190 annotated step characters. When asked to select quotes for the steps field automatically, the same ranker recovered only 62 of those characters.
+Near the end of [Docker report 18469](docs/EVIDENCE_RESULTS.md#1-为什么两种用法的结论不同), the user describes setting up a registry behind Nginx and configuring Nginx to expose it on port 443. The failure occurred on the last step, when the user pushed an image without specifying the port.
 
-**What should I read first?** That depends on relative scores. **What can I quote as a step?** That also requires enough evidence to justify the selection. The figure illustrates both tasks on a short report. We freeze Qwen and read its hidden states in a single forward pass per window. Neither path generates IDs. The mask cache is used only for constrained generation.
+The three steps start around character 5,454. To bring passages like this to the top, we split each report into short spans along line and sentence boundaries. We keep Qwen’s weights fixed and score the spans using hidden states from one forward pass per window. This path selects text directly, without generating IDs or applying grammar masks.
 
 <p align="center">
   <img src="docs/figures/evidence-ranking.svg" width="860" alt="The upper path ranks excerpts within a 300-character budget. The lower path checks the report and scores spans in context.">
   <br>
-  <strong>Figure 6.</strong> Ranking suggests what to read first. Extraction can leave the steps empty at either decision point.
+  <strong>Figure 6.</strong> The upper path ranks excerpts for review. The lower path filters actions and returns them in source order.
 </p>
 
-### Stage 2. Which sentences should a maintainer read first?
+### Reading up to 300 characters per report
 
-We trained three linear classifiers on 823 annotated reports. On the development set, we selected Qwen layer 24 with structural features. We then evaluated two metrics on 301 held-out reports. **Steps F1** scores excerpts that meet the extraction threshold. **Reading coverage** ranks all candidates before thresholding, shows at most 300 characters per report and measures the fraction of all annotated step characters shown. For each metric, we report the strongest baseline within each comparison group.
+We trained three linear classifiers on 823 annotated reports, one each for observed behavior, expected behavior and steps to reproduce. Based on development results, we chose Qwen layer 24 with structural features and evaluated that combination on 301 held-out reports.
+
+The same scores support two tasks.
+
+- **Reading suggestions** show at most 300 characters per report in descending order of step score. Reading coverage is the fraction of all annotated step characters that appear in those excerpts.
+- **Automatic extraction** keeps only spans that reach the score threshold. We compute steps F1 on those quotes.
+
+For each metric, the table reports the best result among the rules and among the lightweight models.
 
 | Held-out project | Best rule F1 | Qwen F1 | Rule coverage | Lightweight model coverage | Qwen coverage |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -222,24 +225,38 @@ We trained three linear classifiers on 823 annotated reports. On the development
 | Firefox, 100 reports | 0.5916 | 0.6440 | 58.94% | 71.78% | 78.00% |
 | WordPress Android, 100 reports | 0.5551 | 0.6357 | 86.57% | 82.35% | 88.53% |
 
-On Docker, Qwen’s coverage exceeded the best rule by **16.16 percentage points** and the best lightweight model trained on the same annotations by **11.66 percentage points**. Both paired 95% intervals were entirely above zero. Automatic selection reached only 41.10% recall and produced false positives in 13 of 40 reports without annotated steps. Coverage measures what fits in a reading budget. We have yet to measure how much time human reviewers spend.
+Across 101 Docker reports, annotators marked 9,811 characters as steps. Qwen’s reading order surfaced 6,378 of them, or **65.01%**. This exceeded the best rule by 16.16 percentage points and the TF-IDF model with structural features trained on the same annotations by 11.66 points. Both [paired 95% confidence intervals](docs/EVIDENCE_RESULTS.md#相对最强对照的差值) were above zero.
+
+The section-only rule returned no steps for 83 of these reports. On that subset, Qwen covered **65.60%** of annotated step characters under the same reading budget. The best rule covered 48.12%.
+
+Across all 101 reports, automatic extraction recovered 4,032 of those 9,811 characters, for **41.10% recall**. Report 18469 illustrates the difference. All five rules and TF-IDF missed the three steps in their first 300 characters. Qwen’s first 300 characters included all 190 annotated step characters. Some of the highest-ranked spans still scored below the extraction threshold. The final quotes retained only 62 of the 190 characters.
 
 [Research and experimental design](docs/EVIDENCE_PLAN.md) · [Ranking results and counterexamples](docs/EVIDENCE_RESULTS.md) · [Usage and reproduction](docs/EVIDENCE_REPRODUCTION.md)
 
-### Stage 3. When should the steps field stay empty?
+### Deciding when to leave steps empty
 
-A report containing only an error message can still be ranked, even if no sentence describes an action. A report-level classifier combines scores from layers 16 and 24 with evidence from headings, lists and nearby spans. If the evidence is weak, the system leaves the steps empty. Otherwise, it evaluates each span in context. Observed and expected behavior carry over unchanged from stage 2.
+Of the 40 Docker reports without annotated steps, the ranker returned steps for 13. The [sample report `export-trace`](examples/triage.jsonl) illustrates this error. The user ran `docker logs exporter` to investigate an earlier failure, but the ranker listed the command as a step to reproduce it.
 
-Each cell compares the original ranker on the left with the new selection method on the right. False positives are counted over reports without annotated steps. A multi-span report counts as fully recovered when predictions cover at least half of **each** annotated span.
+We added a report-level classifier that combines scores from layers 16 and 24 with signals from headings, lists and neighboring spans. When the report score falls below the threshold, the classifier abstains and the steps field stays empty. Otherwise, a second classifier evaluates individual spans in context. Observed and expected behavior carry over from the original ranker.
+
+Each cell compares the original ranker on the left with the new method on the right. The false positive rate uses only reports without annotated steps. A multi-span report counts as fully recovered when predictions cover at least half of each annotated span.
 
 | Evaluation set | Step precision | Step recall | Steps F1 | False positives | All spans recovered |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Docker, 101 reports revisited | 48.83% → 54.34% | 41.10% → 50.62% | 0.4463 → 0.5241 | 13/40 → 7/40 | 8/28 → 10/28 |
 | 20 new projects, 785 reports | 58.51% → 61.47% | 48.88% → 44.63% | 0.5326 → 0.5171 | 95/333 → 31/333 | 52/219 → 64/219 |
 
-On the 20 new projects, the false positive rate fell from 28.53% to **9.31%**. Estimated precision rose by 2.96 percentage points, though the paired 95% interval included zero. Recall dropped by 4.25 percentage points. Neither set reached the prespecified 60% recall target. Report-level abstention remains optional, and the default CLI still uses constrained generation.
+On 20 new projects, false positives fell from 95 reports to 31 (28.53% to 9.31%). Precision rose by 2.96 percentage points, with a paired 95% confidence interval of `[−1.13, 7.09]` percentage points. The number of multi-span reports with every span recovered increased from 52 to 64, while overall character recall dropped by 4.25 percentage points.
 
-**Which actions were missed?** The [recall analysis](docs/PROJECT_REVIEW.md) traced most of the net loss to reports with a single annotated span and no detected section or list. Turning off report-level abstention while keeping the span threshold fixed yielded only 55.14% recall. We then tested [retaining one high-scoring span](docs/RECALL_CHECK.md) on 530 previously unused reports from Firefox and WordPress Android. Recall rose by 1.74 percentage points and estimated precision fell by 0.16 percentage points. The change missed our requirement to preserve precision, so it remains in the evaluation scripts only.
+### When a single sentence contains the steps
+
+The [recall analysis](docs/PROJECT_REVIEW.md) traced most of the lost characters to reports with a single annotated span and no detected section or list. On its own, the span classifier found at least part of the steps in 125 such reports. The report-level check rejected 45 of them.
+
+`HBASE-187` consists of just two sentences. The first says that running `ant test` or `ant test-contrib` times out. The second says the logs offer no clues. The span classifier selected the first sentence, but the report score fell below the threshold and the steps field stayed empty.
+
+Disabling the report check while keeping the span threshold fixed brought recall to 55.14% and false positives to 79 reports on the 20 projects. On 530 additional reports from Firefox and WordPress Android, we tested [keeping one high-scoring span](docs/RECALL_CHECK.md) when the report check failed. Recall rose by 1.74 percentage points and precision fell by 0.16 points. We had required precision to hold steady or improve, so the rule remains in the evaluation scripts.
+
+Recall fell short of the 60% target on both Docker and the 20 new projects. The default CLI still uses constrained generation. For long reports, [review the ranked excerpts](#try-ranking-and-abstention). To reduce false positives, try `xgrammar_issue.steps` and check short reports where a single sentence may contain the entire procedure.
 
 [Usage and reproduction](docs/STEP_REPRODUCTION.md) · [Per-project results and failures](docs/STEP_RESULTS.md) · [Acceptance criteria](docs/STEP_PLAN.md)
 
@@ -257,7 +274,7 @@ uv pip install '.[test]'
 
 ### Check a token that crosses grammar rules
 
-This example runs with just the core installed. A small custom vocabulary stores two long byte strings as individual tokens. Two mask queries show how `]}` behaves after the observed behavior array and the steps array. These IDs are indices in the example vocabulary and are unrelated to Qwen’s token IDs.
+This example reproduces Figure 3 with two mask queries. Two long JSON fragments each occupy a single vocabulary slot. In this vocabulary, `]}` has ID 2 and the end-of-sequence token has ID 3.
 
 ```bash
 .venv/bin/python - <<'PY'
@@ -287,7 +304,7 @@ assert session.terminated
 PY
 ```
 
-The commands print `False` and then `True`. Replace `"adaptive"` with `"fixed"` or `"scan"` in the constructor to check the same example under all three implementations.
+The example prints `False` and then `True`. After the first field, `}` would end the object too early. After the last field, `]}` completes the JSON. Replace `"adaptive"` with `"fixed"` or `"scan"` to check the other implementations.
 
 ### Extract example issues with Qwen
 
@@ -315,7 +332,7 @@ Run the same inputs with step refinement and save the results to a separate file
   --device auto --refine-steps
 ```
 
-Successful records now include `step_source`. A value of `section` means the program used an explicit steps section. With `filtered_model`, it removed diagnostic blocks. With `model`, it kept the original selections. Compare `reproduction_steps` for `export-utf8` in both files to inspect the IDs and character ranges.
+Compare `export-utf8` in the two files. Its step IDs change from `[2, 3]` to `[1, 2]`. The new `step_source` field records how the program chose the quotes. `section` uses an explicit steps section, `filtered_model` removes diagnostic blocks, and `model` keeps the original selections.
 
 <details>
 <summary><strong>Check the step quotes and offsets in both outputs</strong></summary>
@@ -348,7 +365,7 @@ PY
 
 Run from the repository root, set `--input` to your UTF-8 JSONL file and choose a different file for `--output`. Each nonempty line needs an `id` (a nonempty string or integer) and a `body` (the original text). The `url` is optional. The output retains the ID and line number. The three fields are `observed_behavior`, `expected_behavior` and `reproduction_steps`. An empty list means no evidence was selected for that field.
 
-- `status: ok` means that the structure and references passed validation. Field assignments still need review. A `needs_review` record retains `line_number` and `errors`, and the batch continues. Exit code `0` means the batch completed. Check each record individually.
+- `status: ok` means the structure and references passed validation. If a record fails, the program marks it `needs_review`, retains `line_number` and `errors`, and continues. Exit code `0` indicates batch completion. Check `status` for individual records.
 - `--device auto` uses CUDA if available and falls back to CPU. The default `--max-input-tokens` is 8192. Reports over the limit go to review in full. The default `--max-new-tokens` is 192.
 - `--mode` supports `adaptive` (default), `fixed`, `scan` and `prompt`. The first two use `--cache-policy eager` by default. Use `lazy` to build entries on demand for short runs.
 
@@ -365,9 +382,9 @@ XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q
 
 ### Try ranking and abstention
 
-First [install the inference dependencies and download the model](#extract-example-issues-with-qwen). The commands below run on CPU. The repository includes [trained ranking heads](results/ranking) and [step selection parameters](results/steps/parameters.json), so you can skip training. The three [illustrative examples](examples/triage.jsonl) are excluded from evaluation.
+After [installing the inference dependencies and downloading the model](#extract-example-issues-with-qwen), you can run all three modules on CPU. They load the [trained ranking heads](results/ranking) and [step selection parameters](results/steps/parameters.json) from the repository. The [example file](examples/triage.jsonl) contains three reports about CSV exports.
 
-**Read one report.** The following commands save the body of the first example as Markdown. You can also set `--input` to your own UTF-8 text file.
+Save the first report as Markdown to see the 300 characters the ranker recommends reading first. To use your own report, pass a UTF-8 text file to `--input`.
 
 ```bash
 model=models/Qwen2.5-0.5B-Instruct
@@ -382,9 +399,9 @@ PY
   --model-dir "$model" --head results/ranking/qwen24_structure.npz
 ```
 
-The first two excerpts in `reading_order` are `Click Export and choose CSV.` and `Open a saved report.` This is the suggested review order. Use the original offsets to reconstruct the action sequence. If the 300-character budget cuts the final excerpt short, the output marks it as `partial`.
+The user opens the report before exporting it. In `reading_order`, `Click Export and choose CSV.` comes before `Open a saved report.` because it scored higher. Sort by `start` to restore the original order. The final excerpt has `partial` set to true if it was cut short at 300 characters.
 
-**Compare automatic extraction on a batch.** Continue in the same shell. Both runs read the same JSONL file and write separate new files. The snippet prints only the steps. Each output file retains all three fields and the original offsets.
+Continue in the same shell to compare both methods on the three reports. Both JSONL outputs retain the three fields and the original offsets. The last snippet prints just the steps for each record.
 
 ```bash
 .venv/bin/python -m xgrammar_issue.ranking --model-dir "$model" \
@@ -412,7 +429,7 @@ PY
 | `export-trace` | Treats a log inspection command as a trigger | `below_report_threshold` removes the false positive |
 | `export-one` | Finds the sentence describing how clicking Export closes the window | `below_report_threshold` misses that action |
 
-The other reason for an empty list is `below_span_threshold`. The report passed, but no single span scored high enough. You can still review the original text using the reading suggestions.
+A `step_decision` of `below_span_threshold` means the report passed the check but no span reached the extraction threshold. In either case, the `reading` module can show the ranked excerpts.
 
 ## Project structure
 
@@ -437,11 +454,11 @@ XGrammar-Issue-Extractor/
 └── pyproject.toml          Python dependencies, packaging and CLI registration
 ```
 
-**Where to start reading the code**
+**Reading the source**
 
-- **Reproduce the paper.** Start with [matcher.cpp](src/native/matcher.cpp) to see when a token depends on the calling rule. Then follow [token_decoder.cpp](src/native/token_decoder.cpp) through storage selection, deferred checks and mask generation. [replay_masks.py](benchmarks/replay_masks.py) compares the masks with a full vocabulary scan.
-- **Trace one issue.** [cli.py](src/xgrammar_issue/cli.py) reads each record and [extraction.py](src/xgrammar_issue/extraction.py) coordinates extraction. [evidence.py](src/xgrammar_issue/evidence.py) splits the source into blocks. Once [inference.py](src/xgrammar_issue/inference.py) generates IDs, the evidence module retrieves the original quotes and offsets.
-- **Compare reading and abstention.** [ranking](src/xgrammar_issue/ranking) scores spans directly. [reading.py](src/xgrammar_issue/reading.py) shows the highest-ranked excerpts first, while [steps](src/xgrammar_issue/steps) decides which spans to quote as actions. Try both on the [same examples](examples/triage.jsonl).
+- [matcher.cpp](src/native/matcher.cpp) identifies tokens that need a stack check. [token_decoder.cpp](src/native/token_decoder.cpp) chooses the cache encoding, rechecks deferred tokens and builds the mask. [replay_masks.py](benchmarks/replay_masks.py) compares the result with a full scan bit by bit.
+- [cli.py](src/xgrammar_issue/cli.py) passes each issue to [extraction.py](src/xgrammar_issue/extraction.py). [evidence.py](src/xgrammar_issue/evidence.py) splits the body into blocks and retrieves the quotes once [inference.py](src/xgrammar_issue/inference.py) has generated the IDs.
+- [ranking](src/xgrammar_issue/ranking) scores spans. [reading.py](src/xgrammar_issue/reading.py) orders excerpts by score, while [steps](src/xgrammar_issue/steps) selects actions in context. Compare the two on the [same examples](examples/triage.jsonl).
 
 [Examples](examples) · [Setup scripts](scripts) · [Benchmarks](benchmarks) · [Results](results) · [Tests](tests) · [Documentation](docs)
 
@@ -456,11 +473,11 @@ saved=results/course
   --capture "$saved/cold.json.gz" | cmp - "$saved/system.json"
 ```
 
-To recompute extraction scores, rebuild the report bodies and character ranges from BEE annotations. Follow [data preparation and splitting](docs/EXPERIMENTS.md#数据划分和离线复算) to create both splits. Then use the [reproduction guide](docs/REPRODUCTION.md) to check input hashes, field scores and confidence intervals. The repository contains IDs, offsets and timings. The corresponding scripts and download instructions provide the original reports and model weights.
+Rebuild the report bodies and character ranges from BEE annotations by following the [data preparation and split instructions](docs/EXPERIMENTS.md#数据划分和离线复算). Once both splits are ready, use the [reproduction guide](docs/REPRODUCTION.md) to check input hashes, field scores and confidence intervals.
 
 For new measurements, run [mask replay](benchmarks/replay_masks.py), [cold-start timing](benchmarks/capture_issues.py) and [extraction evaluation](benchmarks/study_issues.py). The guide specifies thread counts, execution order and output budgets. Two-pass draft generation is an experimental comparison. The standard CLI uses one generation pass.
 
-You can recompute stages 2 and 3 from archived scores without running Qwen again. Follow the rows in order and reuse the same temporary directory. The detailed guides are in Chinese.
+For ranking, abstention and recall analysis, reuse the archived scores. Prepare the data in the order below, using the same temporary directory throughout. The detailed guides are in Chinese.
 
 | Scope | Instructions | Archive |
 | --- | --- | --- |
