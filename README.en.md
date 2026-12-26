@@ -31,13 +31,13 @@
 
 ## Overview
 
-We reproduced the **adaptive token mask cache** from Section 3.1 of [XGrammar](https://arxiv.org/abs/2411.15100) and used it to extract evidence from GitHub issues. The [command-line tool](#quick-start) returns the steps to reproduce a bug, the observed behavior and the expected behavior. Each quote includes its character offsets in the original report.
+We reproduced the **adaptive token mask cache** from Section 3.1 of [XGrammar](https://arxiv.org/abs/2411.15100) in C++17 and integrated Qwen2.5-0.5B-Instruct in Python. The [command-line tool](#quick-start) extracts steps to reproduce, observed behavior and expected behavior from GitHub issues. Each excerpt includes its character offsets in the original report.
 
-The program numbers paragraphs, list items and code blocks. Qwen2.5-0.5B-Instruct generates a JSON object that assigns block IDs to the three fields. At each step, the decoder checks which tokens can follow the current prefix. All three fields use arrays of IDs, so the same grammar rules recur and the decoder can reuse many of its decisions.
+At each step of JSON generation, the decoder checks which tokens the grammar allows. It caches decisions that a single rule can settle and rechecks only the candidates that depend on the surrounding rules. Across 7,291 replayed prefixes, the cached masks matched a full vocabulary scan bit for bit. Compared with fixed bitmaps, adaptive storage cut cache payload by **70.5% for JSON** and **84.8% for the Issue grammar**.
 
-We implemented the matcher and mask generator in C++17 and integrated Qwen in Python. Across 7,291 replayed prefixes, cached masks matched a full vocabulary scan bit for bit. Relative to fixed bitmaps, adaptive storage cut cache payload by **70.5% for JSON** and **84.8% for the Issue grammar**.
+For each issue, the program numbers the source blocks and asks Qwen to assign their IDs to three JSON fields. On 120 Docker reports, 36 outputs matched the required JSON structure with prompting alone. Constrained decoding raised that count to **119**.
 
-On 120 Docker reports, constrained decoding raised the number of structurally valid outputs from 36 to 119. Character-level F1 for steps barely changed, from 0.1228 to 0.1294. We also used Qwen to [rank excerpts from the report](#ranking-and-abstention) so maintainers could read likely triggers first.
+A command that starts a container may trigger a failure, while a command that retrieves logs helps diagnose it. To distinguish these actions, we trained an [evidence ranker](#ranking-and-abstention) on frozen Qwen representations and structural features such as section headings and lists. On a separate set of 101 Docker reports, the ranker achieved a character-level F1 of **0.4463** for steps to reproduce. The best of five rules scored **0.3048** on the same reports.
 
 ## Worked example
 
