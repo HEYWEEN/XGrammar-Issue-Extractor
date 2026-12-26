@@ -1,10 +1,20 @@
 <p align="center">
-  <img src="docs/figures/logo-horizontal.svg" width="430" alt="XGrammar Issue Extractor">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><img src="docs/figures/logo-horizontal.svg" width="430" alt="XGrammar Issue Extractor"></a>
 </p>
 
 <h1 align="center">XGrammar 自适应掩码缓存的复现<br>及其在 GitHub Issue 信息抽取中的应用</h1>
 
-<p align="center">《大模型技术基础》课程项目 · <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><strong>项目网站与交互演示</strong></a></p>
+<p align="center">《大模型技术基础》课程项目</p>
+
+<p align="center">
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><strong>项目网站</strong></a> ·
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/#case">抽取案例</a> ·
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/#lab">交互实验室</a>
+</p>
 
 | 组员与学号 | 论文调研与方案设计 | 工程实现与实验分工 |
 | --- | --- | --- |
@@ -58,7 +68,11 @@
 }
 ```
 
-![文件名乱码案例。模型选中了预期行为，显式步骤章节给出了两条实际操作。](docs/figures/issue-example.svg)
+<p align="center">
+  <img src="docs/figures/issue-example.svg" width="860" alt="文件名乱码案例。模型选中了预期行为，显式步骤章节给出了两条实际操作。">
+  <br>
+  <strong>图 1</strong>　按章节校正后，步骤从第 2、3 段改为第 1、2 段，去掉了描述预期结果的句子。
+</p>
 
 这条结果通过了结构校验，三个编号也都能在原文中找到。问题出在字段归类上。模型把创建报告的操作当成了实际行为，又把保留文件名的要求当成了第二个复现步骤。
 
@@ -70,7 +84,11 @@
 
 [语法模块](src/native/grammar.cpp)内置两套语法。通用 JSON 语法描述对象、数组、字符串、数值等合法结构，供论文实验重放使用。Issue 语法进一步规定了三个字段的顺序、名称和值类型，允许空数组，数组元素为非负整数。每份报告实际有多少个片段由应用层掌握，生成结束后再检查编号是否存在。
 
-![从原文编号到证据回填。C++ 解码器构造掩码，Python 将掩码应用到 Qwen 的候选分数。](docs/figures/method-overview.svg)
+<p align="center">
+  <img src="docs/figures/method-overview.svg" width="860" alt="从原文编号到证据回填。C++ 解码器构造掩码，Python 将掩码应用到 Qwen 的候选分数。">
+  <br>
+  <strong>图 2</strong>　掩码限定每一步可生成的 token。程序按 Qwen 输出的片段编号取回原文。
+</p>
 
 [解码器](src/native/token_decoder.cpp)为每份报告创建独立的解析会话。只要使用相同的语法和词表，会话之间就能共享缓存。模型给出下一步的候选分数后，[推理模块](src/xgrammar_issue/inference.py) 请求一张与词表等长的位掩码，把不允许的 token 分数设为 `−∞`。贪心解码从余下的候选中选择分数最高的一项。查询掩码不会改变解析状态，只有会话接受选中的 token 时，匹配器才读入它对应的字节。语法允许整个对象在当前位置结束时，掩码才会放行结束符。
 
@@ -80,7 +98,11 @@
 
 以 Qwen 词表中的 `]}` 为例。它是一个 token，却包含两个结构符号。读到 `]` 时，匹配器可以确定当前数组已经结束。接下来能否读入 `}`，要看这个数组属于哪个字段。
 
-![同一个 token 在不同的数组调用位置得到不同的判断。第一个字段后需要逗号，最后一个字段后可以结束对象。](docs/figures/stack-recheck.svg)
+<p align="center">
+  <img src="docs/figures/stack-recheck.svg" width="860" alt="同一个 token 在不同的数组调用位置得到不同的判断。第一个字段后需要逗号，最后一个字段后可以结束对象。">
+  <br>
+  <strong>图 3</strong>　同一个 <code>]}</code> 在首个字段后会过早关闭对象，在最后一个字段后才能通过。
+</p>
 
 在 Issue 语法中，`observed_behavior` 和 `reproduction_steps` 都是整数数组，共用同一条数组规则。前者结束后还要生成另外两个字段，紧接着写 `}` 会提前结束对象。后者已经是最后一个字段，可以直接关闭对象。如果仅按数组内的位置缓存一份固定答案，无论存允许还是拒绝，都会在另一个字段上出错。
 
@@ -90,7 +112,11 @@
 
 不同语法位置允许的 token 数量相差很大。例如，在数组的一项写完之后，接下来的合法分隔符很少。在 JSON 字符串内部，大量普通文本都能直接接续。因此，即使两处使用相同的词表，存下局部判断所需的空间也可以相差很大。
 
-![同一组 96 个普通 token 在三个语法位置的局部判断。左侧保存接受列表，中间保存拒绝列表，右侧保存位图。蓝色键表示单独保存的未决项。](docs/figures/cache-mechanism.svg)
+<p align="center">
+  <img src="docs/figures/cache-mechanism.svg" width="860" alt="同一组 96 个普通 token 在三个语法位置的局部判断。左侧保存接受列表，中间保存拒绝列表，右侧保存位图。蓝色键表示单独保存的未决项。">
+  <br>
+  <strong>图 4</strong>　每把键盘代表一个语法位置。按键的分布决定存接受列表、拒绝列表还是位图。
+</p>
 
 图中三把键盘代表三个语法位置，每把键盘上的 96 个按键对应同一组示例 token。以左图为例，只有两个 token 可以直接接受。每个编号占 4 字节，两个编号只需 8 字节。如果用位图，连同结束符位置一共需要 97 位，按整字节存储要占 13 字节。中图只有两个拒绝项，保存拒绝列表更省。右图中，接受和拒绝的数量都比较多，位图反而最小。
 
@@ -118,7 +144,11 @@ $$
 
 在这两组轨迹上，固定缓存、自适应缓存及各自的按需建表版本均与全扫描一致。下图展示全量建表时的测量结果。
 
-![固定缓存和自适应缓存的载荷、热态掩码耗时与全词表扫描对照。](docs/figures/cache-results.svg)
+<p align="center">
+  <img src="docs/figures/cache-results.svg" width="860" alt="固定缓存和自适应缓存的载荷、热态掩码耗时与全词表扫描对照。">
+  <br>
+  <strong>图 5</strong>　三种方法生成的掩码逐位一致。缓存缩短掩码生成时间，自适应表示进一步减小载荷。
+</p>
 
 **预计算减少了运行时需要匹配的 token 数。** 以 JSON 为例，全扫描每步检查 151,643 个普通 token，使用缓存后平均只需复查约 1,659 个。生成一张掩码的平均耗时从 146.184 ms 降到 1.083 ms。这里测量的是解码器生成掩码的时间，整次推理还要执行模型前向计算。
 
@@ -180,7 +210,11 @@ $$
 
 这让我们把任务拆成两个问题。**先读哪里**取决于片段的相对顺序，**能否引用**还需要判断证据是否充分。下图用一份简化的报告展示两种用法。两者都冻结 Qwen，每个窗口只做一次前向计算，直接读取隐藏层表示，无需生成编号。前面的掩码缓存只用于约束生成。
 
-![上方按分数推荐最多 300 个字符。下方先判断整篇报告，再结合邻段选出步骤，任一环节证据不足时都能留空。](docs/figures/evidence-ranking.svg)
+<p align="center">
+  <img src="docs/figures/evidence-ranking.svg" width="860" alt="上方按分数推荐最多 300 个字符。下方先判断整篇报告，再结合邻段选出步骤，任一环节证据不足时都能留空。">
+  <br>
+  <strong>图 6</strong>　上方推荐先读哪些片段。下方判断哪些操作可以引用，证据不足时将步骤留空。
+</p>
 
 ### 第二阶段，先读哪些句子
 
