@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XGrammar Issue Extractor · 交互实验室</title>
+  <meta name="description" content="跟着小猫侦探拆解 XGrammar 的自适应掩码缓存，动手复查跨规则 token，追踪一份 GitHub Issue 里的原文证据。">
+  <meta name="theme-color" content="#fffcf3">
+  <link rel="icon" href="site/inspector.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site/style.css">
+  <script defer src="site/demo-data.js"></script>
+  <script defer src="site/lab.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#lab">跳到交互实验室</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="XGrammar 首页"><img src="site/inspector.svg" alt=""><img src="site/brand.svg" alt="XGrammar"></a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#top" aria-current="location">首页</a><a href="#lab">交互实验室</a><a href="#case">抽取案例</a><a href="#results">实验结果</a>
+    </nav>
+    <a class="button github" href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.58.1.79-.25.79-.55v-2.14c-3.18.68-3.85-1.34-3.85-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.74 2.68 1.24 3.33.95.11-.74.4-1.24.73-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.3 3.15 1.18a10.93 10.93 0 0 1 5.73 0c2.18-1.48 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.18 3.08c0 4.4-2.68 5.36-5.23 5.65.41.36.78 1.06.78 2.13l-.01 3.13c0 .31.21.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg> GitHub</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg> <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="cover grid-paper" aria-label="项目介绍">
+    <div class="wrap intro">
+      <div class="pitch">
+        <div class="sticker"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M1 9 12 4 23 9 12 14zM5 11v5q7 6 14 0v-5M22 9v7"/></svg> 大模型技术基础 · 课程项目</div>
+        <h1><img src="site/title.svg" alt="XGrammar Issue Extractor"></h1>
+        <p>复现 XGrammar 的<strong>自适应掩码缓存</strong>，让 Qwen 从 <span style="white-space:nowrap">GitHub Issue</span> 中提取可回查的原文证据。</p>
+        <div class="actions">
+          <a href="#lab" class="button primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke-width="1.3"/></svg> 开始交互演示</a>
+          <a href="https://arxiv.org/abs/2411.15100" class="button"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg> 阅读论文</a>
+        </div>
+      </div>
+      <div class="illustration">
+        <img src="site/desk.svg" alt="戴格纹侦探帽的小黑猫正用放大镜检查笔记本上的 Issue，桌上放着猫爪咖啡。">
+        <button id="paw" aria-label="戳一戳电脑上的猫爪" title="戳一戳猫爪"></button>
+        <div id="bubble" role="status" hidden></div>
+      </div>
+    </div>
+  </section>
+  <section id="lab" class="dot-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><svg class="art" aria-hidden="true" viewBox="0 0 56 54" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V17q0-3 5-3h27q5 0 5 4v8" fill="#ABB8FF"/><rect x="4" y="23" width="48" height="23" rx="7" fill="#828DF4"/><rect x="4" y="20" width="48" height="22" rx="7" fill="#fffbed"/><path d="M18 27V11h5v16" fill="#ccd3ff"/><ellipse cx="20.5" cy="28" rx="8.5" ry="3.3" fill="#6469c0"/><path d="M18 26V11h5v15" fill="#d9deff"/><circle cx="20.5" cy="11" r="8.8" fill="#ff7796"/><path d="M16 10q1-3 4-3" stroke="white"/><ellipse cx="39" cy="29" rx="6" ry="3.5" fill="#ffde61"/><path d="M11 36h4m3 0h4m17 0h6M34 5l-2 5m11 0-6 4"/></svg> <span>交互实验室</span></h2>
+        <div class="tools" role="group" aria-label="解码实验">
+          <button aria-controls="cache" aria-pressed="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v13c0 4 17 4 17 0V5m-17 6c0 4 17 4 17 0"/></svg> 自适应缓存</button>
+          <button aria-controls="stack" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> 完整栈复查</button>
+          <button aria-controls="decode" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg> 逐步解码</button>
+        </div>
+      </div>
+      <noscript>需要在浏览器中启用 JavaScript 才能操作演示。也可以阅读<a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor#方法与实现">图解版说明</a>。</noscript>
+      <div class="console">
+        <article id="cache">
+          <div class="experiment">
+            <div class="machine">
+              <div class="row settings">
+                <div class="switch" id="preset" role="group" aria-label="语法位置">
+                  <button aria-pressed="true">数组项后</button>
+                  <button aria-pressed="false">字符串内</button>
+                  <button aria-pressed="false">整数内</button>
+                </div>
+                <button class="plain" id="reset" aria-label="重置键盘"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"/></svg> 重置</button>
+              </div>
+              <div class="zoom-controls">
+                <button class="plain" id="zoom" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> <span>放大键帽</span></button>
+                <div id="half" class="switch" role="group" aria-label="键盘分区" hidden>
+                  <button aria-pressed="true">0–47</button><button aria-pressed="false">48–95</button>
+                </div>
+              </div>
+              <div class="keyboard">
+                <i class="ear"></i><i class="ear"></i>
+                <div id="keys" role="group" aria-label="96 个 token 键帽，方向键移动，回车或空格切换判定"></div>
+                <div class="hardware" aria-hidden="true"><i></i><b>•  ω  •</b><i></i></div>
+              </div>
+              <div class="legend"><span><b class="allow">✓</b>接受 <strong id="n1"></strong></span><span><b class="block">×</b>拒绝 <strong id="n0"></strong></span><span><b class="wait">?</b>未决 <strong id="nu"></strong></span></div>
+              <p class="readout" id="keyinfo">点击键帽改变判定，看看空间开销如何变化。</p>
+            </div>
+            <div class="explanation">
+              <h3>怎么存最省空间？</h3>
+              <p id="why"></p>
+              <div class="costs" id="costs">
+                <div><span>接受列表</span><small></small><b></b></div>
+                <div><span>拒绝列表</span><small></small><b></b></div>
+                <div><span>位图</span><small></small><b></b></div>
+              </div>
+              <div class="bill" aria-live="polite"><div id="formula"></div><strong id="total"></strong></div>
+              <p class="note" id="pending"></p>
+            </div>
+          </div>
+        </article>
+        <article id="stack" hidden>
+          <div class="experiment">
+            <div>
+              <h3>同一个 <code>]}</code>，这次能通过吗？</h3>
+              <p>Qwen 把这两个符号合成一个 token。第一个符号关掉数组，第二个想把整个对象也关掉。</p>
+              <div class="switch" id="caller" role="group" aria-label="数组所属字段"><button aria-pressed="true">第一个字段</button><button aria-pressed="false">最后一个字段</button></div>
+              <pre id="prefix" aria-label="可能的 JSON 前缀"></pre>
+              <p class="note">切换字段，观察返回上层规则后的判断。</p>
+            </div>
+            <div class="trace">
+              <div class="token-pair"><kbd>]</kbd><kbd>}</kbd><span>一个未决 token</span></div>
+              <div class="frame"><kbd>]</kbd><div><b>数组规则</b><p>数组结束，弹栈，回到对象。</p></div></div>
+              <div class="frame" id="return"><kbd>}</kbd><div><b>对象规则</b><p id="need"></p></div></div>
+              <div class="verdict" id="verdict" role="status"></div>
+            </div>
+          </div>
+        </article>
+        <article id="decode" hidden>
+          <div class="experiment">
+            <div>
+              <h3>下一步写哪个 token？</h3>
+              <p>语法掩码把非法候选的分数设为 −∞。贪心解码从剩下的候选里挑分数最高的一个。</p>
+              <pre id="generated" aria-live="polite"></pre>
+              <div class="actions">
+                <button class="button primary" id="accept"></button>
+                <button class="plain" id="rewind"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"/></svg> 重来</button>
+              </div>
+              <p class="note">示例词表的掩码由项目解码器预先算出。分数仅作示意，网页不运行 Qwen。</p>
+            </div>
+            <div>
+              <div class="row"><b id="step"></b><span class="note">黄色行是本步选择</span></div>
+              <table class="scores"><thead><tr><th>Token</th><th>分数</th><th>掩码</th><th>处理后</th></tr></thead><tbody></tbody></table>
+              <p class="note" id="status"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="below"><a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor/blob/main/src/native/token_decoder.cpp"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg> 查看 C++ 实现</a><a id="figure" href="figures/cache-mechanism.svg"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M1 12Q12-4 23 12 12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg> 查看原理图</a></div>
+    </div>
+  </section>
+  <section id="case" class="grid-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><svg class="art" aria-hidden="true" viewBox="0 0 56 54" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="34" height="42" rx="4" fill="#fffdf7" transform="rotate(-7 27 25)"/><path d="M15 15l16-2m-15 9 13-2M17 29l7-1"/><path d="m40 35 10 10q4 5-2 7l-12-12" fill="#ffb233"/><circle cx="34" cy="31" r="13" fill="#9ba9ff"/><circle cx="34" cy="31" r="9" fill="#fff"/><path d="M29 30q1-4 5-4" stroke="#6473df"/></svg> <span>抽取案例</span></h2>
+        <div class="tools" id="refine" role="group" aria-label="校正方式">
+          <button aria-pressed="true">原始输出</button><button aria-pressed="false">开启步骤校正</button>
+        </div>
+      </div>
+      <div class="casework">
+        <div class="report">
+          <div class="tape" aria-hidden="true"></div>
+          <div class="row"><b lang="en">Issue · export-utf8</b><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.58.1.79-.25.79-.55v-2.14c-3.18.68-3.85-1.34-3.85-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.74 2.68 1.24 3.33.95.11-.74.4-1.24.73-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.3 3.15 1.18a10.93 10.93 0 0 1 5.73 0c2.18-1.48 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.18 3.08c0 4.4-2.68 5.36-5.23 5.65.41.36.78 1.06.78 2.13l-.01 3.13c0 .31.21.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></div>
+          <h3>导出后，München 变成了 MÃ¼nchen</h3>
+          <div id="source" lang="en"></div>
+        </div>
+        <div class="evidence">
+          <h3>哪两句才是复现步骤？</h3>
+          <p>模型只输出编号。点选一个字段，看看它引用了哪些原文片段。</p>
+          <div id="json" aria-label="抽取字段" role="group"></div>
+          <p id="offsets" class="note"></p>
+          <div id="quotes" lang="en"></div>
+          <div class="insight"><img src="site/inspector.svg" alt=""><p id="detail" aria-live="polite"></p></div>
+        </div>
+      </div>
+      <div class="below"><a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor/blob/main/examples/issues.jsonl"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg> 原始样例</a><a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor/blob/main/src/xgrammar_issue/step_policy.py"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg> 步骤校正代码</a></div>
+    </div>
+  </section>
+  <section id="results" class="dot-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><svg class="art" aria-hidden="true" viewBox="0 0 56 54" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44h48"/><rect x="8" y="24" width="10" height="20" rx="2" fill="#ff7996"/><rect x="22" y="16" width="10" height="28" rx="2" fill="#919fff"/><rect x="36" y="5" width="10" height="39" rx="2" fill="#ffde61"/><path d="M13 1Q12 11 4 12q8 0 9 10 1-10 9-10-8-1-9-11Z" fill="#ffde61"/></svg> <span>实验结果</span></h2>
+        <div class="tools" id="grammar" role="group" aria-label="实验语法"><button aria-pressed="true">通用 JSON</button><button aria-pressed="false">Issue 语法</button></div>
+      </div>
+      <article class="console results">
+        <div class="measure">
+          <div>
+            <h3>缓存能省多少空间？</h3>
+            <p id="saving" aria-live="polite"></p>
+            <div id="chart"></div>
+            <p class="note">只统计缓存数组的有效载荷，未计入对象和分配器开销。</p>
+          </div>
+          <div>
+            <h3>每步生成掩码需要多久？</h3>
+            <p id="replay"></p>
+            <div id="timing"></div>
+            <p class="note">计时不含模型前向计算。两种缓存均在重放前完成建表。</p>
+          </div>
+        </div>
+        <div class="finding">
+          <b>回到 120 份 Docker 缺陷报告</b>
+          <p>仅用提示时，有 <strong>36</strong> 份输出结构合格。加上语法约束后增至 <strong>119</strong> 份，其中 115 份同时通过编号校验。复现步骤的字符级 F1 从 0.1228 变为 0.1294，差值的 95% 置信区间包含零，目前还看不出稳定的语义改善。</p>
+        </div>
+      </article>
+      <div class="below"><span>Apple M4 Max · CPU FP32 · Qwen2.5-0.5B-Instruct</span><a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor/blob/main/docs/COURSE_RESULTS.md"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14"/></svg> 完整实验记录</a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="回到顶部"><img src="site/inspector.svg" alt=""><img src="site/brand.svg" alt="XGrammar"></a>
+    <span>何翌闻 · 陈旭枫 · 陈泽昊 · 李承垚</span>
+    <div><a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor#快速开始">快速开始</a><a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor/blob/main/docs/REPRODUCTION.md">复现指南</a><a href="https://github.com/HEYWEEN/XGrammar-Issue-Extractor"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.58.1.79-.25.79-.55v-2.14c-3.18.68-3.85-1.34-3.85-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.74 2.68 1.24 3.33.95.11-.74.4-1.24.73-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.3 3.15 1.18a10.93 10.93 0 0 1 5.73 0c2.18-1.48 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.18 3.08c0 4.4-2.68 5.36-5.23 5.65.41.36.78 1.06.78 2.13l-.01 3.13c0 .31.21.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg> GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>
