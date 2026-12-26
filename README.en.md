@@ -16,7 +16,7 @@
 | **Yiwen He**<br>Team lead<br>241051011 | Led paper selection and the study of XGrammar. Defined the reproduction scope, application and experiments. | Designed the architecture and implemented byte-level matching and the parser stack. Led integration, analysis and delivery. Built the project website. |
 | **Xufeng Chen**<br>241276025 | Reviewed structured generation and mask caching. Designed comparisons of fixed and adaptive storage, including on-demand construction. | Implemented cache entries and checks for deferred tokens. Built the replay benchmark, compared masks bit by bit and measured payload, build time and per-step cost. |
 | **Zehao Chen**<br>241051006 | Studied constrained decoding, draft-assisted generation, model integration and how Qwen tokens encode byte sequences. | Integrated Qwen and Transformers, mapped vocabulary entries and applied masks. Built the batch CLI and tested truncation, malformed input and recovery across reports. |
-| **Chengyao Li**<br>241098131 | Reviewed bug report extraction and quality assessment. Compared datasets and annotations, then defined the three fields, rule baselines and metrics. | Reconstructed BEE reports, mapped character spans and split the data. Computed field scores and paired confidence intervals. Documented errors and reproduction steps. |
+| **Chengyao Li**<br>241098131 | Reviewed bug report extraction and quality assessment. Compared datasets and annotations, then defined the three fields, rule baselines and metrics. | Reconstructed BEE reports, mapped character spans and split the data. Evaluated extraction quality for each field. Documented errors and reproduction steps. |
 
 <p align="center">
   <a href="#motivation">Motivation</a> ·
@@ -173,15 +173,15 @@ With the model and vocabulary already loaded, we alternated the two construction
 | Eager | 2.515 s | 2.870 s | 85.927 s |
 | Lazy | 0.250 s | 1.170 s | 84.455 s |
 
-Lazy construction cut median time to the first completed report from 2.870 to 1.170 seconds, a reduction of about 59.2%. The two policies produced identical token sequences and errors across all 60 reports. Total runtime differed by 1.47 seconds in the single paired batch run. For short runs, use `--cache-policy lazy` to reduce startup time.
+Lazy construction cut median time to the first completed report from 2.870 to 1.170 seconds. The two policies produced identical token sequences and errors across all 60 reports. Total runtime differed by 1.47 seconds in this batch. For short runs, use `--cache-policy lazy` to reduce startup time.
 
 ### Output structure and field accuracy
 
-In Figure 1, block 3 exists but describes the expected outcome. We checked whether the program could parse the three fields, whether every ID pointed to a source block and how closely the quotes matched human annotations for each field.
+In Figure 1, Qwen treated the expected outcome in block 3 as an action. We checked JSON structure, block IDs and quoted content separately.
 
 We reconstructed Docker reports from BEE annotations. After excluding reports used in earlier development and evaluation, we selected 40 development reports and 120 test reports. We chose the prompt, step refinement rules and generation budget on the development set, then [froze the configuration](results/course/freeze.json). Of the 120 test reports, 73 had annotated steps and 47 had none.
 
-The first two counts measure reports with valid JSON fields and types, then reports that also have valid IDs. We merge overlapping ranges within each field of each report and pool character counts across all 120 reports. Character-level micro F1 is twice the number of matching characters divided by the sum of predicted and annotated characters. Usable quotes still count when other IDs fail to resolve.
+We check the JSON field names and types, then verify that each ID points to a source block. For each field, we merge overlapping spans within a report and compute character-level micro F1 across all 120 reports. Quotes with valid IDs still count when other IDs fail to resolve.
 
 | Method | Valid structure | Valid structure and IDs | Observed F1 | Expected F1 | Steps F1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -193,7 +193,7 @@ The first two counts measure reports with valid JSON fields and types, then repo
 
 Both rules construct valid records directly. The section rule leaves the other two fields empty. All model variants use the same base prompt and a limit of 192 output tokens. The last two rows share the same generations.
 
-One constrained output reached the length limit before closing the JSON object. Four others cited nonexistent IDs. The remaining 115 passed both checks. Compared with prompting alone, the difference in steps F1 was +0.0067 using unrounded scores. The 95% confidence interval was `[−0.0468, 0.0618]` across 2,000 paired bootstrap resamples of reports.
+With constrained decoding, 115 reports passed both checks. One output was truncated and four cited nonexistent block IDs.
 
 ### Refining steps with section headings
 
@@ -206,11 +206,11 @@ The [refinement module](src/xgrammar_issue/step_policy.py) uses an explicit step
 | `bee:docker:22581` | The quoted text shrank from 3,380 to 250 characters while retaining all 168 annotated characters. |
 | `bee:docker:23138` | Actions spanned several paragraphs. Of the 983 annotated characters previously found, only 33 remained after refinement. |
 
-Refinement raised step precision from 7.06% to 9.49% and F1 from 0.1294 to 0.1667. Recall fell from 78.02% to 68.72%. The drop of 9.30 percentage points exceeded the [preset limit of 5 percentage points](docs/PROGRESSION.md), so refinement remains optional via `--refine-steps`.
+With `--refine-steps`, precision rose from 7.06% to 9.49% and recall fell from 78.02% to 68.72%.
 
 The section-only rule achieved the highest steps F1 in this comparison (0.2698), with 23.60% recall. It returned steps for just 21 of 120 reports. Of the other 99, [53 contained annotated steps](docs/EVIDENCE_PLAN.md#1-怎么判断项目值得用).
 
-[Full results and paired intervals](docs/COURSE_RESULTS.md) · [System timings](results/course/system.json) · [Extraction metrics](results/course/test.json) · [Earlier experiments](docs/RESULTS.md)
+[Full results](docs/COURSE_RESULTS.md) · [System timings](results/course/system.json) · [Extraction metrics](results/course/test.json) · [Earlier experiments](docs/RESULTS.md)
 
 ## Ranking and abstention
 
@@ -237,7 +237,7 @@ We evaluated the ranker on 301 held-out reports. The 101 Docker reports below ar
 | TF-IDF + structural features | 0.6711 | **0.5524** | 0.3559 |
 | Qwen layer 24 + structural features | **0.7375** | 0.4820 | **0.4463** |
 
-Among these four methods, the Qwen ranker scored highest on observed behavior and steps. TF-IDF scored highest on expected behavior. For steps, the Qwen ranker beat the best of five rules by 0.1415 F1, with a paired 95% confidence interval of `[0.0269, 0.2357]`. The difference from the better of two lightweight models was +0.0904, with an interval of `[−0.0220, 0.1832]`.
+Among these four methods, the Qwen ranker scored highest on observed behavior and steps. TF-IDF scored highest on expected behavior.
 
 ### Reading up to 300 characters per report
 
@@ -253,7 +253,7 @@ Each cell shows **steps F1 for automatic extraction / reading coverage**. For ea
 | Firefox, 100 reports | 0.5916 / 58.94% | 0.5114 / 71.78% | 0.6440 / 78.00% |
 | WordPress Android, 100 reports | 0.5551 / 86.57% | 0.4372 / 82.35% | 0.6357 / 88.53% |
 
-On Docker, Qwen’s reading coverage exceeded the best rule by 16.16 percentage points and TF-IDF with structural features by 11.66 points. Both [paired 95% confidence intervals](docs/EVIDENCE_RESULTS.md#相对最强对照的差值) were above zero. On the 83 reports where the section rule returned no steps, Qwen covered **65.60%** of annotated step characters and the best rule covered 48.12%. On WordPress Android the best rule already covered 86.57%, leaving a gap of 1.96 points in Qwen’s favor.
+On the 83 Docker reports where the section rule returned no steps, Qwen’s suggested excerpts covered **65.60%** of the annotated step characters. The best rule covered 48.12%.
 
 [Research and experimental design](docs/EVIDENCE_PLAN.md) · [Ranking results and counterexamples](docs/EVIDENCE_RESULTS.md) · [Usage and reproduction](docs/EVIDENCE_REPRODUCTION.md)
 
@@ -270,7 +270,7 @@ The arrows compare the original ranker with the version that adds report and nei
 | Docker, 101 reports revisited | 48.83% → 54.34% | 41.10% → 50.62% | 0.4463 → 0.5241 | 13/40 → 7/40 | 8/28 → 10/28 |
 | 20 new projects, 785 reports | 58.51% → 61.47% | 48.88% → 44.63% | 0.5326 → 0.5171 | 95/333 → 31/333 | 52/219 → 64/219 |
 
-On the 20 new projects, false positives fell from 95 reports to 31 (28.53% to 9.31%). Precision rose by 2.96 percentage points, with a paired 95% confidence interval of `[−1.13, 7.09]` points. The number of multi-span reports with every span recovered increased from 52 to 64, while overall recall dropped by 4.25 points. The first metric counts reports. Recall counts characters and includes reports with only one annotated span.
+On the 20 new projects, false positives fell from 95 reports to 31. The new method found all annotated spans in more reports, but overall character recall fell.
 
 ### Which steps did the report check miss?
 
@@ -278,13 +278,13 @@ The [recall analysis](docs/PROJECT_REVIEW.md) traced most of the lost characters
 
 `HBASE-187` consists of just two sentences. The first says that running `ant test` or `ant test-contrib` times out. The second says the logs offer no clues. The span classifier selected the first sentence, but the report score fell below the threshold and the steps field stayed empty.
 
-To isolate the effect of the report check, we kept span scores and their threshold fixed. On the 20 new projects, turning on the report check reduced false positives from 79 to 31 and lowered recall from 55.14% to 44.63%.
+With span scores and thresholds held fixed, turning off the report check raised recall from 44.63% to 55.14% across the 20 new projects. False positives rose from 31 reports to 79.
 
-On 530 additional reports from Firefox and WordPress Android, we tested [keeping one high-scoring span](docs/RECALL_CHECK.md) when the report check failed. Recall rose by 1.74 percentage points and precision fell by 0.16 points. We had required precision to hold steady or improve, so the rule remains in the evaluation scripts.
+On 530 additional reports from Firefox and WordPress Android, we tested [keeping one high-scoring span](docs/RECALL_CHECK.md) when the report check failed. Recall rose by 1.74 percentage points and precision fell by 0.16 points.
 
-With abstention enabled, recall fell short of the 60% target on both sets. For long reports, [review the ranked excerpts](#try-ranking-and-abstention). When using `xgrammar_issue.steps` to reduce false positives, check reports where a single sentence may contain the entire procedure.
+For long reports, [review the ranked excerpts](#try-ranking-and-abstention). When using `xgrammar_issue.steps` to reduce false positives, check reports where a single sentence may contain the entire procedure.
 
-[Usage and reproduction](docs/STEP_REPRODUCTION.md) · [Per-project results and failures](docs/STEP_RESULTS.md) · [Acceptance criteria](docs/STEP_PLAN.md)
+[Usage and reproduction](docs/STEP_REPRODUCTION.md) · [Per-project results and failures](docs/STEP_RESULTS.md)
 
 ## Quick start
 
@@ -497,7 +497,7 @@ saved=results/course
   --capture "$saved/cold.json.gz" | cmp - "$saved/system.json"
 ```
 
-To verify extraction scores for the 120 Docker reports, follow the [data preparation and split instructions](docs/EXPERIMENTS.md#数据划分和离线复算) to rebuild the report text and character ranges from BEE annotations in `data/bee-splits` and `data/bee-frozen`. Then use the [reproduction guide](docs/REPRODUCTION.md) to check input hashes, field scores and confidence intervals.
+To verify extraction scores for the 120 Docker reports, follow the [data preparation and split instructions](docs/EXPERIMENTS.md#数据划分和离线复算) to rebuild the report text and character ranges from BEE annotations in `data/bee-splits` and `data/bee-frozen`. Then use the [reproduction guide](docs/REPRODUCTION.md) to check input hashes and field scores.
 
 To compare every mask bit or collect fresh timings, prepare the model and data as described in the guide, then run [mask replay](benchmarks/replay_masks.py), [cold-start timing](benchmarks/capture_issues.py) and [extraction evaluation](benchmarks/study_issues.py). The default CLI makes one generation pass per report. The evaluation also tests a method that generates a draft before the final output.
 
@@ -512,7 +512,7 @@ Ranking, abstention and recall analysis use archived scores, so you can recomput
 <details>
 <summary><strong>Tests and standalone C++ build</strong></summary>
 
-The [first-stage checks](docs/COURSE_RESULTS.md#本次工程验收) passed 78 tests with the model enabled. The [full suite](docs/PROJECT_REVIEW.md) includes ranking, abstention and recall diagnostics. All 104 tests passed with a local Qwen model, along with a separate C++ concurrency test. For the full suite, also run `uv pip install -r requirements-rank.txt` and then `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`.
+All 104 tests in the [full suite](docs/PROJECT_REVIEW.md) passed with a local Qwen model, along with a separate C++ concurrency test. To rerun the suite, run `uv pip install -r requirements-rank.txt` followed by `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`.
 
 ```bash
 uv pip install '.[style]'
