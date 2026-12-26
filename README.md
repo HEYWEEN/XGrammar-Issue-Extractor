@@ -2,32 +2,174 @@
   <img src="docs/figures/logo-horizontal.svg" width="430" alt="XGrammar Issue Extractor">
 </p>
 
-<h1 align="center">自适应掩码缓存与 Issue 证据抽取</h1>
+<h1 align="center">XGrammar 自适应掩码缓存的复现<br>及其在 GitHub Issue 信息抽取中的应用</h1>
 
-<p align="center">
-  《大模型技术基础》课程项目 · 复现 XGrammar §3.1
-</p>
+<p align="center">《大模型技术基础》课程项目</p>
 
-| 姓名 | 学号 | 负责模块 |
+| 组员与学号 | 论文调研与方案设计 | 工程实现与实验分工 |
 | --- | --- | --- |
-| **何翌闻（组长）** | 241051011 | 主导系统设计、字节级语法匹配与核心解码器开发<br>统筹实验与集成，负责项目网站设计与开发（筹备中） |
-| 陈旭枫 | 241276025 | 掩码缓存、消融实验与性能测量 |
-| 陈泽昊 | 241051006 | Qwen 模型接入、本地命令行工具与集成测试 |
-| 李承垚 | 241098131 | 样本整理、抽取质量评估与复现文档 |
+| **何翌闻**<br>（组长）<br>241051011 | 组织选题调研与候选论文筛选，主导 XGrammar 原论文研读，确定核心复现范围、应用场景和实验方案。 | 主导系统架构设计，实现字节级语法匹配与解析栈，统筹模块集成、实验分析及项目交付。负责项目网站设计与开发（筹备中）。 |
+| **陈旭枫**<br>241276025 | 筛选结构化生成与掩码缓存相关论文，梳理 XGrammar 的消融实验，设计固定表示、自适应表示和按需建表的对照。 | 实现缓存条目构建与未决 token 复查，编写前缀重放基准，逐位核对掩码，测量缓存载荷、建表时间与逐步解码开销。 |
+| **陈泽昊**<br>241051006 | 整理约束解码与草稿辅助生成文献，比较模型接入方案，梳理 Qwen 分词规则及跨 token 的字节处理方式。 | 负责 Qwen 和 Transformers 接入、词表映射及逐步掩码应用，开发本地批处理工具，测试生成截断、异常输入和多条报告的连续处理。 |
+| **李承垚**<br>241098131 | 检索并整理缺陷报告信息抽取与质量评估文献，比较公开数据集和标注规范，确定三个字段的含义、规则基线与评价指标。 | 负责 BEE 报告重建、标注区间映射和数据划分，计算各字段指标与配对置信区间，整理误选、漏选案例和复现实验文档。 |
 
 <p align="center">
-  <a href="#快速开始">快速开始</a> · <a href="#方法">方法</a> · <a href="#实验结果">实验结果</a> · <a href="docs/REPRODUCTION.md">复现实验</a> · <a href="docs/DESIGN.md">技术设计</a>
+  <a href="#项目概述">项目概述</a> ·
+  <a href="#任务与示例">任务与示例</a> ·
+  <a href="#方法与实现">方法与实现</a> ·
+  <a href="#实验结果">实验结果</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#实验复现">实验复现</a>
 </p>
 
-## 从一个乱码文件名说起
+## 项目概述
 
-把名为 `München` 的报告导出为 CSV，下载的文件却叫 `MÃ¼nchen.csv`。我们请 Qwen 从[这份自编 Issue](examples/issues.jsonl) 里找出复现步骤。它给了两条，其中一条是“下载时应保留报告名”。
+维护者收到一份 GitHub 缺陷报告，通常要先还原用户做过哪些操作、程序出现了什么异常，以及用户期望得到什么结果。这些信息常常穿插在环境配置、命令和运行日志之间。例如，报告中可能先后出现启动容器和查看日志的两条命令。前者触发了故障，后者只是为了排查原因。如果把两条命令都列为复现步骤，就会把排查过程也带进来。
 
-![导出文件名乱码的例子。模型把预期结果选进了复现步骤，显式章节能找回两条操作。](docs/figures/issue-example.svg)
+我们把这项任务定义为**从原文中选择证据**。程序先给报告中的段落、列表项和代码块编号，由语言模型为实际行为、预期行为和复现步骤选择对应片段。程序根据选中的编号取回原文和字符位置。这样，抽取结果既可以交给下游程序处理，也可以逐条对照原报告核查。
 
-我们给原文分块编号，让 Qwen 只输出**实际行为、预期行为、复现步骤**三组编号，再由程序回填原文和字符位置。上例中，模型返回的 `[2, 3]` 符合 JSON 语法，但第 3 段写的是预期结果。加上 `--refine-steps` 后，程序从明确的步骤章节取回 `[1, 2]`，无需再次调用模型。
+要让程序直接读取这些编号，模型需要按约定的字段名和类型输出 JSON。约束解码在每一步生成前检查候选 token，把其中允许接在当前前缀后的候选标为 1，其余标为 0，得到一张随前缀变化的掩码。如果每一步都扫描本项目使用的 Qwen 词表，就要逐个检查 151,643 个普通 token。不同报告会反复用到相同的语法规则，这为复用已有判断提供了机会。
 
-生成时，我们用语法约束下一步能写什么。为降低每一步的计算开销，我们独立实现了 [XGrammar 论文](https://arxiv.org/abs/2411.15100) §3.1 的自适应 token 掩码缓存，并在 120 份带人工标注的 Docker 报告上分别检查输出结构和证据质量。
+本项目复现了 [XGrammar](https://arxiv.org/abs/2411.15100) 论文第 3.1 节的**自适应 token 掩码缓存**。我们用 C++17 实现语法匹配和掩码生成，在 Python 中接入 Qwen2.5-0.5B-Instruct，并提供处理本地 JSONL 文件的[命令行工具](#快速开始)。系统实验固定模型词表和生成前缀，测量缓存节省的计算量与存储空间。应用实验使用带人工标注的 Docker 缺陷报告，分别评估输出格式、引用位置和字段归类。
+
+我们在两套语法下共重放了 7,291 个前缀。缓存与全词表扫描给出了逐位相同的掩码。与固定位图相比，自适应表示在通用 JSON 和 Issue 两套语法下分别节省了 **70.5%** 和 **84.8%** 的缓存载荷。在 120 份测试报告上，约束解码使结构合格的输出从 **36 份增加到 119 份**，但复现步骤的字符级 F1 只从 0.1228 升到 0.1294。
+
+## 任务与示例
+
+[示例文件](examples/issues.jsonl)中的第一份报告 `export-utf8` 描述了一个文件名编码问题。用户创建名为 `München` 的报告，将其导出为 CSV，下载的文件名变成了 `MÃ¼nchen.csv`。去掉 Markdown 章节标题后，正文可分成四个片段。
+
+| 片段编号 | 原文 | 字符区间 | 对应字段 |
+| ---: | --- | --- | --- |
+| 1 | 1. Create a report named ‘München’. | `[23, 58)` | 复现步骤 |
+| 2 | 2. Export it as CSV. | `[59, 79)` | 复现步骤 |
+| 3 | The download should preserve the report name. | `[103, 148)` | 预期行为 |
+| 4 | The filename is MÃ¼nchen.csv. | `[170, 199)` | 实际行为 |
+
+表中的字符区间以原始正文为准，从 0 开始计数，包含左端点、不包含右端点。下面列出本地 Qwen 在默认约束下实际选出的编号，省略了程序回填的引文和位置。
+
+```json
+{
+  "observed_behavior": [1],
+  "expected_behavior": [],
+  "reproduction_steps": [2, 3]
+}
+```
+
+![文件名乱码案例。模型选中了预期行为，显式步骤章节给出了两条实际操作。](docs/figures/issue-example.svg)
+
+这条结果通过了结构校验，三个编号也都能在原文中找到。问题出在字段归类上。模型把创建报告的操作当成了实际行为，又把保留文件名的要求当成了第二个复现步骤。
+
+这份报告恰好有明确的 `Steps to reproduce` 标题。开启 `--refine-steps` 后，程序优先采用这个章节里的两条操作，将步骤改为 `[1, 2]`。它复用同一次生成的结果，**只校正步骤字段**。实际行为仍然错选了第 1 段，预期行为仍为空。这个例子也说明了为什么评测时需要把语法检查、编号校验和人工标注比较分开。
+
+## 方法与实现
+
+### 约束解码流程
+
+[语法模块](src/native/grammar.cpp)内置两套语法。通用 JSON 语法描述对象、数组、字符串、数值等合法结构，供论文实验重放使用。Issue 语法进一步规定了三个字段的顺序、名称和值类型，允许空数组，数组元素为非负整数。每份报告实际有多少个片段由应用层掌握，生成结束后再检查编号是否存在。
+
+![从原文编号到证据回填。C++ 解码器构造掩码，Python 将掩码应用到 Qwen 的候选分数。](docs/figures/method-overview.svg)
+
+[解码器](src/native/token_decoder.cpp)为每份报告创建独立的解析会话。只要使用相同的语法和词表，会话之间就能共享缓存。模型给出下一步的候选分数后，[推理模块](src/xgrammar_issue/inference.py) 请求一张与词表等长的位掩码，把不允许的 token 分数设为 `−∞`。贪心解码从余下的候选中选择分数最高的一项。查询掩码不会改变解析状态，只有会话接受选中的 token 时，匹配器才读入它对应的字节。语法允许整个对象在当前位置结束时，掩码才会放行结束符。
+
+### 语法状态与跨规则匹配
+
+把一个已经生成的前缀记为 `p`。对于候选 token `t`，只要拼接后的字节串 `p + t` 还能补全为符合语法的输出，掩码中与 `t` 对应的位就应当为 1。全词表扫描直接按这个定义判断每个候选。要把结果缓存下来，关键是找出哪些判断只依赖当前规则，哪些还需要知道外层规则的状态。
+
+以 Qwen 词表中的 `]}` 为例。它是一个 token，却包含两个结构符号。读到 `]` 时，匹配器可以确定当前数组已经结束。接下来能否读入 `}`，要看这个数组属于哪个字段。
+
+![同一个 token 在不同的数组调用位置得到不同的判断。第一个字段后需要逗号，最后一个字段后可以结束对象。](docs/figures/stack-recheck.svg)
+
+在 Issue 语法中，`observed_behavior` 和 `reproduction_steps` 都是整数数组，共用同一条数组规则。前者结束后还要生成另外两个字段，紧接着写 `}` 会提前结束对象。后者已经是最后一个字段，可以直接关闭对象。如果仅按数组内的位置缓存一份固定答案，无论存允许还是拒绝，都会在另一个字段上出错。
+
+为此，[匹配器](src/native/matcher.cpp) 用有限状态图描述每条规则，用栈记录子规则结束后应当返回的位置。建表时，从当前节点出发试读 token 的字节。能够在局部确认的结果直接记为接受或拒绝。如果在 token 中途需要返回上层规则，且局部路径无法独立给出接受结论，就把它列为**未决项**。运行时，解码器用当前完整栈复查这些项，再对各条活跃路径允许的 token 取并集。
+
+### 自适应缓存表示
+
+不同语法位置允许的 token 数量相差很大。例如，在数组的一项写完之后，接下来的合法分隔符很少。在 JSON 字符串内部，大量普通文本都能直接接续。因此，即使两处使用相同的词表，存下局部判断所需的空间也可以相差很大。
+
+![同一组 96 个普通 token 在三个语法位置的局部判断。左侧保存接受列表，中间保存拒绝列表，右侧保存位图。蓝色键表示单独保存的未决项。](docs/figures/cache-mechanism.svg)
+
+图中三把键盘代表三个语法位置，每把键盘上的 96 个按键对应同一组示例 token。以左图为例，只有两个 token 可以直接接受。每个编号占 4 字节，两个编号只需 8 字节。如果用位图，连同结束符位置一共需要 97 位，按整字节存储要占 13 字节。中图只有两个拒绝项，保存拒绝列表更省。右图中，接受和拒绝的数量都比较多，位图反而最小。
+
+[缓存编译器](src/native/token_decoder.cpp) 对每个节点单独比较这三种表示。设词表共有 `V` 个位置，能直接接受、直接拒绝和需要复查的普通 token 数分别为 `A`、`R` 和 `U`，则一个节点的有效载荷为
+
+$$
+B = \min\left(4A,\;4R,\;\left\lceil V/8 \right\rceil\right) + 4U \quad \text{bytes}.
+$$
+
+三种表示都要保存同一份未决列表，所以选择表示时只比较前三项。图中的两个蓝色键额外占用 8 字节，三个节点最终分别占用 16、16 和 21 字节。实际运行时，拒绝列表模式会先从候选集合中移除拒绝项和未决项，再把通过完整栈复查的未决项加回来。
+
+### 建表时机与会话共享
+
+自适应表示决定每个节点存什么。另一项可以独立选择的策略是何时建表。默认的 `eager` 模式在创建解码器时遍历所有可建表节点。对于只处理一两份报告的请求，有些节点可能始终不会被访问。我们增加了 `lazy` 模式，在节点第一次参与掩码计算时才构建条目，之后不同会话可以共享它。两种建表时机都适用于固定和自适应表示。
+
+论文复现的重点是局部分类、未决项复查和存储表示选择。按需建表、Issue 专用语法以及步骤校正属于本项目的扩展。更详细的接口、并发控制和跨 token 的 UTF-8 处理见[技术设计](docs/DESIGN.md)。
+
+## 实验结果
+
+实验使用 `0.3.0.dev2` 版本，运行环境为 Apple M4 Max、64 GiB 内存、macOS 15.7.3。模型推理采用 Qwen2.5-0.5B-Instruct、CPU FP32、5 线程和单条贪心解码。原论文表 3 使用 Llama-3.1 8B 的词表，本项目改用 Qwen 的词表，并增加了固定位图对照，以区分预计算和自适应存储各自带来的收益。
+
+### 掩码一致性与缓存开销
+
+我们先固定模型已经生成的内容，再用不同的解码器逐步重放相同的前缀。通用 JSON 语法使用 100 条参考输出，共 6,814 个前缀。Issue 语法使用 15 份开发报告的生成记录，共 477 个前缀。每套语法预热一轮，随后计时三轮。每一步都以全词表扫描为参照，比较整张掩码，并检查下一 token 的接受情况和序列终止状态。
+
+在这两组轨迹上，固定缓存、自适应缓存及各自的按需建表版本均与全扫描一致。下图展示全量建表时的测量结果。
+
+![固定缓存和自适应缓存的载荷、热态掩码耗时与全词表扫描对照。](docs/figures/cache-results.svg)
+
+**预计算减少了运行时需要匹配的 token 数。** 以 JSON 为例，全扫描每步检查 151,643 个普通 token，使用缓存后平均只需复查约 1,659 个。生成一张掩码的平均耗时从 146.184 ms 降到 1.083 ms。这里测量的是解码器生成掩码的时间，整次推理还要执行模型前向计算。
+
+**自适应表示的主要收益是减少存储。** 固定与自适应缓存需要复查相同的 token，JSON 掩码平均耗时分别为 1.084 ms 和 1.083 ms。将存储方式从统一的位图改为逐节点选择后，JSON 的缓存载荷从 1,152,756 字节降至 339,940 字节，Issue 的缓存载荷从 1,643,304 字节降至 249,348 字节。这里统计数组中有效元素占用的空间，未计入对象和内存分配器开销。
+
+### 首条响应与批处理
+
+实际使用还要考虑构建缓存的时间。我们在模型和词表已经就绪的条件下，交替使用两种策略创建解码器，固定第一份报告，分别测量五次冷启动。第一轮继续处理完整的 60 份报告，另外四轮只处理第一份。
+
+| 自适应缓存策略 | 首个 token 耗时中位数 | 首份报告完成时间中位数 | 60 份报告总耗时 |
+| --- | ---: | ---: | ---: |
+| 全量建表 | 2.515 s | 2.870 s | 85.927 s |
+| 按需建表 | 0.250 s | 1.170 s | 84.455 s |
+
+按需建表把首份报告的完成时间缩短了约 59.2%。两种策略在 60 份报告上生成的 token 序列和错误信息相同。完整批次只做了一次配对测量，两次总耗时相差约 1.47 秒，尚不足以判断批量吞吐量有稳定差异。命令行默认全量建表，偶尔处理少量报告时可以选择 `--cache-policy lazy`。
+
+### Issue 信息抽取质量
+
+我们根据 BEE 提供的人工标注重建 Docker 缺陷报告。排除早期开发和评测使用的样本后，另取 40 份开发报告和 120 份测试报告。在开发集上确定提示词、步骤校正规则和生成预算，再按[冻结配置](results/course/freeze.json)运行测试。120 份测试报告中，73 份标有复现步骤，47 份没有步骤标注。
+
+对每份报告，先检查输出能否解析为具有指定字段和类型的 JSON，再检查各个编号能否映射回原文。两项都满足才计为完整通过。为了衡量模型是否选对了内容，我们分别合并每个字段内重叠的字符区间，计算预测区间与标注区间的交集，跨报告汇总后计算字符级 micro F1。全部 120 份报告都计入评估，部分失败记录中仍然有效的引文也参与评分。
+
+| 方法 | 结构通过 | 完整通过 | 实际行为 F1 | 预期行为 F1 | 复现步骤 F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 各字段取正文首块 | 120 | 120 | 0.3646 | 0.0630 | 0.2050 |
+| 仅提取明确的步骤章节 | 120 | 120 | 0.0000 | 0.0000 | 0.2698 |
+| Qwen 仅提示 | 36 | 33 | 0.0893 | 0.0330 | 0.1228 |
+| Qwen 约束解码（默认） | 119 | 115 | 0.1047 | 0.0474 | 0.1294 |
+| Qwen 约束解码 + 步骤校正 | 119 | 115 | 0.1047 | 0.0474 | 0.1667 |
+
+两种规则直接组装符合格式的记录。纯步骤章节规则只查找复现步骤，另外两个字段始终为空。各模型方案使用相同的基础提示和 192 个输出 token 的上限，最后两行复用同一份生成结果。
+
+约束解码把结构通过数从 36 提高到 119。其中 4 份引用了不存在的片段编号，最终有 115 份完整通过。像文件名示例那样，模型即使引用了有效编号，仍可能把预期行为归为复现步骤。按未舍入的分数计算，约束解码相对仅提示的步骤 F1 提高了 0.0067。按报告进行 2,000 次配对重采样，差值的 95% 区间为 `[−0.0468, 0.0618]`，现有数据还不能说明约束解码能稳定提高步骤抽取质量。
+
+### 步骤校正的效果与局限
+
+默认模型倾向于多选。它覆盖了 78.02% 的标注步骤字符，但选出的字符中只有 7.06% 落在步骤标注内。47 份没有步骤标注的报告中，模型在 45 份里给出了步骤。为减少这类误选，[步骤校正模块](src/xgrammar_issue/step_policy.py) 先检查有没有明确的步骤章节。没有可用章节时，再从模型选择中排除成片的调用栈、键值表和十六进制转储。
+
+在文件名示例中，章节边界正好划出了两条操作。实际报告里的章节边界与操作范围未必重合。
+
+| 测试报告 | 校正前后的变化 |
+| --- | --- |
+| `bee:docker:22581` | 步骤引文从 3,380 个字符缩短到 250 个字符，仍覆盖全部 168 个标注字符。 |
+| `bee:docker:23138` | 操作分散在多个段落。改用显式章节后，原本命中的 983 个标注字符只保留了 33 个。 |
+
+在全部测试报告中，校正后的步骤精确率为 9.49%，F1 为 0.1667，召回率则从 78.02% 降至 68.72%。召回率下降了 9.30 个百分点，超过[预先设定的 5 个百分点上限](docs/PROGRESSION.md)，因此步骤校正保留为可选功能。纯步骤章节规则在这组比较中取得最高的步骤 F1，但只在 21 份报告里给出结果，召回率为 23.60%。
+
+### 结论
+
+在相同的生成前缀上，缓存省去了大部分重复的词表匹配，自适应表示进一步减少了存储这些判断所需的空间。对于 Issue 抽取，最直接的收益是更多输出可以被程序解析并映射回原文。当前版本仍会把诊断输出和预期描述混入复现步骤，尤其容易在报告缺少步骤时给出错误候选。
+
+因此，我们将工具用于整理待核对的候选引文。如果模型同时选中了开头提到的启动容器和查看日志两条命令，维护者可以根据字符位置回到原文，结合命令前后的描述判断哪一条触发了故障。现有评估只覆盖 Docker 语料。要判断工具能否实际减少阅读量，还需要固定展示给维护者的字符数，比较不同方法覆盖了多少关键操作，并记录维护者完成核查的时间。
+
+[完整结果与配对区间](docs/COURSE_RESULTS.md) · [系统计时](results/course/system.json) · [应用指标](results/course/test.json) · [历史实验](docs/RESULTS.md)
 
 ## 快速开始
 
@@ -41,7 +183,41 @@ uv pip install '.[test]'
 .venv/bin/python -m pytest -q
 ```
 
-### 试跑两条示例
+### 验证跨规则 token 的掩码
+
+安装好核心模块后，下面的例子就可以直接运行。示例使用一个特制的小词表，把两段较长的字节串分别放进独立的词表项。这样只需要查询两次掩码，就能观察同一个 `]}` 在实际行为数组和复现步骤数组末尾的差别。这里的编号是示例词表下标，与 Qwen 的真实词表编号无关。
+
+```bash
+.venv/bin/python - <<'PY'
+from xgrammar_issue import CompiledDecoder
+
+vocab = [
+    b'{"observed_behavior":[1',
+    b'],"expected_behavior":[],"reproduction_steps":[1',
+    b']}',
+    None,  # 结束符
+]
+decoder = CompiledDecoder("issue", vocab, [3], "adaptive")
+session = decoder.new_session()
+
+def can_close():
+    token_id = 2  # 这个示例词表中 ]} 的编号
+    byte, bit = divmod(token_id, 8)
+    return bool(session.mask().bits[byte] & (1 << bit))
+
+session.accept(0)
+print(can_close())  # False
+session.accept(1)
+print(can_close())  # True
+session.accept(2)
+session.accept(3)
+assert session.terminated
+PY
+```
+
+命令依次打印 `False` 和 `True`。把构造函数中的 `"adaptive"` 换为 `"fixed"` 或 `"scan"`，可以用同一段代码核对三种实现。
+
+### 用 Qwen 抽取示例报告
 
 安装推理依赖，下载并校验约 1 GB 的 Qwen2.5-0.5B-Instruct 权重。已有相同版本的本地模型时，可以跳过下载并替换 `--model-dir`。
 
@@ -59,18 +235,46 @@ cat results/raw/example.jsonl
 {"id": 2, "start": 59, "end": 79, "text": "2. Export it as CSV."}
 ```
 
-要复现漫画中的校正，可以单独运行下面的命令。成功记录里的 `step_source` 会标明步骤来自显式章节、模型原选或过滤后的模型选择。校正仅改动复现步骤，命令和日志混排时可能漏掉操作。
+在同一批输入上启用步骤校正，使用另一份文件保存结果。
 
 ```bash
 .venv/bin/xgrammar-issue --model-dir models/Qwen2.5-0.5B-Instruct \
   --input examples/issues.jsonl --output results/raw/refined.jsonl \
-  --device cpu --cache-policy lazy --refine-steps
+  --device auto --refine-steps
 ```
+
+成功记录会新增 `step_source` 字段。`section` 表示采用了明确的步骤章节，`filtered_model` 表示删除了模型选中的诊断块，`model` 表示沿用模型的选择。对于 `export-utf8`，可以对照两份输出中的 `reproduction_steps`，检查编号和字符区间。
+
+<details>
+<summary><strong>核对两份输出中的步骤和原文位置</strong></summary>
+
+```bash
+.venv/bin/python - <<'PY'
+import json
+from pathlib import Path
+
+def first_record(path):
+    with Path(path).open(encoding="utf-8") as stream:
+        return json.loads(next(stream))
+
+issue = first_record("examples/issues.jsonl")
+for name in ("example", "refined"):
+    result = first_record(f"results/raw/{name}.jsonl")
+    assert result["id"] == issue["id"]
+    print(name, result["status"], result.get("step_source", "model"))
+    for span in result["reproduction_steps"]:
+        start, end = span["start"], span["end"]
+        assert issue["body"][start:end] == span["text"]
+        print(span["id"], start, end, span["text"])
+PY
+```
+
+</details>
 
 <details>
 <summary><strong>换用自己的 Issue、选择设备与处理失败记录</strong></summary>
 
-输入是 UTF-8 JSONL。每个非空行提供 `id`（非空字符串或整数）、`body`（原始正文），还可附上 `url`。输出保留输入 ID 和行号，三个证据字段分别为 `observed_behavior`、`expected_behavior` 和 `reproduction_steps`。空列表表示没有选出证据。
+从仓库根目录运行命令时，把 `--input` 换成自己的文件路径，`--output` 指向另一份文件。输入格式为 UTF-8 JSONL。每个非空行提供 `id`（非空字符串或整数）、`body`（原始正文），还可附上 `url`。输出保留输入 ID 和行号，三个证据字段分别为 `observed_behavior`、`expected_behavior` 和 `reproduction_steps`。空列表表示没有选出证据。
 
 - `status: ok` 表示结构和引文通过校验，字段归类仍需核对。`needs_review` 记录保留 `line_number` 与 `errors`，后续输入继续处理。退出码 `0` 表示批处理完成，自动化调用仍需检查每条记录。
 - `--device auto` 优先使用 CUDA，否则使用 CPU。`--max-input-tokens` 默认为 8192，超出预算的报告整条进入复核。`--max-new-tokens` 默认为 192。
@@ -87,60 +291,9 @@ XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q
 
 </details>
 
-## 方法
+## 实验复现
 
-生成每个 token 前，C++ 匹配器给出当前语法允许的候选集合。Python 将不合法候选的分数置为 `−∞`，Qwen 在剩余候选中贪心选择。会话接受所选 token 后才推进解析状态，单独查询掩码不会改变状态。
-
-![从原文编号到证据回填。缓存与完整栈复查产生逐步掩码，掩码作用于 Qwen logits，接受 token 后更新会话。](docs/figures/method-overview.svg)
-
-### 一个语法节点要存哪些 token？
-
-在本项目的 Qwen 词表上，全扫描每一步都要尝试 151,643 个普通 token。我们把能在当前规则内判定的结果按节点缓存。[缓存编译器](src/native/token_decoder.cpp) 比较接受列表、拒绝列表和位图的字节数，每个节点只存占用最少的一种。需要知道上层规则的 token 单独保存，生成时再查。
-
-![三个示例节点共享 96 个普通 token。允许项少时存接受列表，拒绝项少时存拒绝列表，二者接近时存位图。蓝色键始终进入未决列表。](docs/figures/cache-mechanism.svg)
-
-每把键盘展示 96 个普通 token，位图还要为结束符留一位。左图只需记住两个接受项，两个 32 位编号占 8 字节，少于存储 97 位所需的 13 字节。图中每个节点还要为两个蓝色未决编号另存 8 字节。**自适应的是存储表示**，全量建表和按需建表则决定何时付出构建成本。
-
-### 为什么同一个 token 有时能通过，有时会被拒绝？
-
-Qwen 的一个 token 可以同时写出 `]` 和 `}`。第一个字符结束数组，第二个字符是否合法，取决于[调用这个数组的规则](src/native/grammar.cpp)。在 `observed_behavior` 后还要写逗号和下一个字段。在最后的 `reproduction_steps` 后，右花括号就可以结束整个对象。
-
-![复查 Qwen token 13989。关闭第一个数组后不能立即关闭对象，关闭最后一个数组后可以。](docs/figures/stack-recheck.svg)
-
-运行时，[匹配器](src/native/matcher.cpp) 用完整栈复查未决项，解码器将各活跃路径允许的候选取并集。[模型接口](src/xgrammar_issue/inference.py) 应用掩码，[证据模块](src/xgrammar_issue/evidence.py) 再检查输出编号能否回指原文。完整接口和边界条件见[技术设计](docs/DESIGN.md)。
-
-## 实验结果
-
-`0.3.0.dev2` 在 Apple M4 Max 上使用 Qwen2.5-0.5B-Instruct，CPU FP32、5 线程、单条贪心解码。以下是用 Qwen 词表进行的组件复现，原论文表 3 使用 Llama 词表。详见[实验方案](docs/EXPERIMENTS.md)与[冻结配置](results/course/freeze.json)。
-
-### 缓存节省了多少空间？
-
-在 6,814 个 JSON 前缀和 477 个 Issue 前缀上，固定与自适应缓存各配合两种建表时机，掩码均与全扫描逐位一致，下一 token 和终止状态也一致。
-
-![全量建表时，相对固定表示，JSON 和 Issue 自适应缓存载荷分别减少 70.5% 和 84.8%，两种缓存的热态掩码时间接近。](docs/figures/cache-results.svg)
-
-- **扫描与缓存。** JSON 的平均掩码耗时从 146.184 ms 降至 1.083 ms。这个计时只覆盖掩码计算，模型前向计算另计。
-- **固定与自适应。** 两者热态平均耗时接近。自适应表示把 JSON 和 Issue 的缓存有效载荷分别压缩了 **70.5%** 和 **84.8%**，未计入对象和分配器开销。
-- **全量与按需。** 权重和词表就绪后，五次冷启动中首条完成时间的中位数从 2.87 秒降到 1.17 秒。60 条批处理只测了一对，分别耗时 85.93 秒和 84.46 秒，暂时保留全量默认值。
-
-### 输出合法，证据就选对了吗？
-
-我们从 BEE 的人工标注中重建了 120 份 Docker 报告，用来评估抽取质量。结构通过要求输出符合三字段格式，完整通过还要求编号和引文有效。步骤指标按原文字符区间的重叠计算，汇总全部报告，保留失败记录。
-
-| 方法 | 结构通过 | 完整通过 | 步骤精确率 | 步骤召回率 | 步骤 micro F1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 仅提示 | 36/120 | 33/120 | 8.82% | 20.21% | 0.1228 |
-| 约束单轮（默认） | 119/120 | 115/120 | 7.06% | **78.02%** | 0.1294 |
-| 约束单轮 + 步骤校正 | 119/120 | 115/120 | 9.49% | 68.72% | 0.1667 |
-| 仅按步骤标题提取 | 120/120 | 120/120 | **31.51%** | 23.60% | **0.2698** |
-
-约束解码让更多输出通过结构检查，但默认方案在 47 份没有步骤标注的报告中仍有 45 份误报。校正减少了多选，召回率却下降 9.30 个百分点，因此需要显式开启。仅提取明确步骤章节的规则在这组比较中 F1 最高，却只在 21 份报告中找到了步骤。当前工具适合提供**可回到原文复核的候选证据**。
-
-[完整结果与失败案例](docs/COURSE_RESULTS.md) · [系统计时](results/course/system.json) · [应用指标和配对区间](results/course/test.json) · [历史实验](docs/RESULTS.md)
-
-## 复现与开发
-
-安装测试依赖后，以下命令从归档的计时记录重算系统表，无需下载模型。最后一行没有输出且退出码为 0，表示与仓库保存的结果逐字节一致。应用指标复算、数据准备和重新推理的命令见[复现说明](docs/REPRODUCTION.md)。
+安装测试依赖后，以下命令从归档的计时记录重算系统表，无需下载模型。最后一行没有输出且退出码为 0，表示与仓库保存的结果逐字节一致。
 
 ```bash
 saved=results/course
@@ -148,6 +301,10 @@ saved=results/course
   --json "$saved/json.json.gz" --issue "$saved/issue.json.gz" \
   --capture "$saved/cold.json.gz" | cmp - "$saved/system.json"
 ```
+
+复算抽取指标需要从 BEE 标注包重建正文和字符区间。先按[数据准备与划分](docs/EXPERIMENTS.md#数据划分和离线复算)生成两套划分，再按[实验复现说明](docs/REPRODUCTION.md)核对输入摘要、字段得分与置信区间。仓库保存了编号、区间和计时记录，原始报告正文和模型权重由对应脚本或下载命令获取。
+
+重新测量性能时，可以分别运行[掩码重放](benchmarks/replay_masks.py)、[冷启动计时](benchmarks/capture_issues.py)和[应用评测](benchmarks/study_issues.py)。复现说明列出了线程设置、运行顺序和输出预算。两轮草稿生成仅作为研究对照，日常使用的 CLI 保持单轮生成。
 
 <details>
 <summary><strong>代码结构、测试与 C++ 独立构建</strong></summary>
@@ -171,8 +328,14 @@ ctest --test-dir build -C Release --output-on-failure
 
 ## 参考资料与许可
 
-- Dong 等人的 [XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models](https://arxiv.org/abs/2411.15100)（MLSys 2025）。项目独立实现其 §3.1，参考的[官方实现](https://github.com/mlc-ai/xgrammar)采用 Apache-2.0。
-- 按需编译参考 [XGrammar-2](https://arxiv.org/abs/2601.04426)。开发集试验参考 [DCCD](https://proceedings.mlr.press/v306/reddy26a.html) 的草稿条件解码与 [ImproBR](https://arxiv.org/abs/2604.26142) 的字段检查思路。以上扩展为本项目自行实现。
-- 参考评测使用 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)。模型卡标注 Apache-2.0。
-- [BEE](https://github.com/sea-lab-wm/bee-tool) 提供 Bug 报告结构化方法和[评测标注](https://github.com/sea-lab-wm/bee-tool/tree/master/fse20-evaluation/data)。BEE 代码采用 GPL-3.0，本项目使用作者发布的标注进行评估。
-- JSON 重放使用 [NousResearch/json-mode-eval](https://huggingface.co/datasets/NousResearch/json-mode-eval)。数据集版本、样本来源及获取方式见[实验方案](docs/EXPERIMENTS.md)。模型权重和数据正文从各自来源下载。
+### 论文与相关工作
+
+- Dong 等，[XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models](https://arxiv.org/abs/2411.15100)，MLSys 2025。本项目独立实现第 3.1 节的缓存机制，参照表 3 设计消融实验。[官方实现](https://github.com/mlc-ai/xgrammar)采用 Apache-2.0 许可。
+- [XGrammar-2: Dynamic and Efficient Structured Generation Engine for Agentic LLMs](https://arxiv.org/abs/2601.04426)。按需建表实验参考了其中的动态编译思路。
+- [The Hidden Cost of Structured Generation in LLMs: Draft-Conditioned Constrained Decoding](https://proceedings.mlr.press/v306/reddy26a.html) 和 [ImproBR: Bug Report Improver Using LLMs](https://arxiv.org/abs/2604.26142)。前者为草稿辅助解码提供了实验思路，后者用于设计缺陷报告的字段检查对照。
+
+### 模型与数据
+
+- [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) 提供本项目的模型和分词器，模型卡标注 Apache-2.0 许可。[下载脚本](scripts/fetch_qwen.py)固定文件版本并核对 SHA-256。
+- [NousResearch/json-mode-eval](https://huggingface.co/datasets/NousResearch/json-mode-eval) 提供通用 JSON 语法重放使用的参考输出。
+- [BEE](https://github.com/sea-lab-wm/bee-tool) 提供缺陷报告信息识别方法与 [FSE 2020 评测标注](https://github.com/sea-lab-wm/bee-tool/tree/master/fse20-evaluation/data)。BEE 代码采用 GPL-3.0 许可。本项目使用其公开标注重建报告文本和字段区间，数据版本与筛选方法见[实验方案](docs/EXPERIMENTS.md)。
