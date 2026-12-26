@@ -1,0 +1,21 @@
+encoder_load_s 3.8028419580004993
+accumulo 39 8.834
+amq 40 24.061
+argouml 52 14.952
+cassandra 35 10.176
+cb 40 12.908
+continuum 39 22.191
+drill 41 43.903
+groovy 41 9.57
+hadoop 34 7.773
+hbase 37 12.086
+hive 32 9.63
+jedit 54 12.209
+mahout 30 7.183
+mng 41 16.682
+myfaces 41 10.082
+openjpa 42 13.384
+pdfbox 32 19.104
+spark 34 12.209
+wicket 40 6.58
+ww 41 19.323

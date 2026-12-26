@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "benchmarks/step_data.py": "760517a46cffd9a3346c9f734c72d80bf879fc820ffc283369cdb28a2c80b90f",
+    "benchmarks/step_errors.py": "3a760f3a090bac23a1b7b25f8b5e40c578945ae11aea28c5c7b6f369eca03838",
+    "benchmarks/step_fit.py": "df61f5fbea329f58db5c6df37d3c8852d03ca1d30c67a3c34e40a076b7cf6a92",
+    "benchmarks/step_folds.py": "a28744cda6dc7b95c18fd2b8e096d1ddf44ff420827e78ccf8377fb14f0c89cd",
+    "benchmarks/step_metrics.py": "0c7f2964950f63d5dda9798c07ccd4c6e8479739bb5bf63de3358d3f7a36f800",
+    "benchmarks/step_report.py": "a4bf39c5beecd3ace5affffd6a83fe19e8b78efd390c9d71210f833239446379",
+    "benchmarks/step_study.py": "8c339c87e2834080a3d481c8de388d52de5bb1d8b64afa956073069c17bb7b57",
+    "benchmarks/test_step_metrics.py": "60d54d254c8f4310e0c42eaa40753a5690cc9cf631f523a8e3e3f7874aa73213",
+    "docs/STEP_PLAN.md": "00e1a9568554bb4887b346b7217a572860ea0c53b19dbce13dcf39bd9b3216fc",
+    "results/ranking/docker.json.gz": "555f68b3fa8525ed1fe59fc472f09e7d8e600660f127276abe1cfa464cae32d6",
+    "results/ranking/freeze.json": "74ebbfdb03da1adc9124e30a40f9817b0746ebec3549b19f9b6a214bbd516162",
+    "src/xgrammar_issue/steps/__init__.py": "ab318700dea8efa0a018f6c7c0bacd3a52a2d90db1a67bcf9e3bbb53516bf546",
+    "src/xgrammar_issue/steps/__main__.py": "1b0f1f3bcc71c48ef2e4c6e790139ea4e909e5073a917e63393170470b7bdb37",
+    "src/xgrammar_issue/steps/context.py": "5aba2812869f6420b3963a31558e5a8a193438e5c16d06a6b0e3cf448df04882",
+    "src/xgrammar_issue/steps/decision.py": "c61a98826ce856cd840426757e5af1a8142c99b3a98052cbf0f52c72580ae241",
+    "src/xgrammar_issue/steps/extractor.py": "f30bc6e50d95ffc1daba585ba65e826e889b363ba34409e5c263a4a88264286a",
+    "tests/test_steps.py": "db86673156c6997953524693f41e0fdc46606e21a5255b5f5950613d723ce94d"
+  },
+  "parameters": "ce85b2e78ea36b434eba18910537b9ee09e33663c8ea187ed7f75f30c092f535",
+  "projects": [
+    "accumulo",
+    "amq",
+    "argouml",
+    "cassandra",
+    "cb",
+    "continuum",
+    "drill",
+    "groovy",
+    "hadoop",
+    "hbase",
+    "hive",
+    "jedit",
+    "mahout",
+    "mng",
+    "myfaces",
+    "openjpa",
+    "pdfbox",
+    "spark",
+    "wicket",
+    "ww"
+  ],
+  "python": "3.12.14",
+  "system": "macOS-15.7.3-arm64-arm-64bit",
+  "threads": "5",
+  "packages": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.10.0",
+    "transformers": "4.57.3"
+  }
+}
