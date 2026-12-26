@@ -1,0 +1,18 @@
+encoder_load_s 0.7425429160011845
+generator_load_s 2.7551207920005254
+docker 20 79
+docker 40 25
+docker 60 14
+docker 80 5
+docker 100 39
+docker 101 5
+firefox 20 17
+firefox 40 7
+firefox 60 15
+firefox 80 7
+firefox 100 9
+wordpress-android 20 18
+wordpress-android 40 2
+wordpress-android 60 1
+wordpress-android 80 19
+wordpress-android 100 7

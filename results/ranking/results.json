@@ -1,0 +1,3495 @@
+{
+  "winner": "qwen24_structure",
+  "gates": {
+    "quality": false,
+    "beats_rules": false,
+    "added_llm_value": false,
+    "three_field_floor": true
+  },
+  "groups": {
+    "docker": {
+      "methods": {
+        "first_block": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 6944,
+              "predicted": 17255,
+              "gold": 23856,
+              "precision": 0.4024340770791075,
+              "recall": 0.29107981220657275,
+              "f1": 0.3378171292354844
+            },
+            "expected_behavior": {
+              "matched": 955,
+              "predicted": 17255,
+              "gold": 5383,
+              "precision": 0.05534627644161113,
+              "recall": 0.17741036596693294,
+              "f1": 0.08437141090202314
+            },
+            "reproduction_steps": {
+              "matched": 2255,
+              "predicted": 17255,
+              "gold": 9811,
+              "precision": 0.13068675746160532,
+              "recall": 0.22984405259402713,
+              "f1": 0.166629719943841
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 40,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 303,
+          "coverage": {
+            "150": 0.17296911629803283,
+            "300": 0.342472734685557,
+            "600": 0.5053511364794618
+          }
+        },
+        "headings": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 1305,
+              "predicted": 10511,
+              "gold": 23856,
+              "precision": 0.12415564646560746,
+              "recall": 0.05470321931589537,
+              "f1": 0.07594494718770914
+            },
+            "expected_behavior": {
+              "matched": 367,
+              "predicted": 1666,
+              "gold": 5383,
+              "precision": 0.22028811524609843,
+              "recall": 0.06817759613598365,
+              "f1": 0.10412824514115478
+            },
+            "reproduction_steps": {
+              "matched": 1264,
+              "predicted": 2782,
+              "gold": 9811,
+              "precision": 0.4543493889288282,
+              "recall": 0.1288349811436143,
+              "f1": 0.20074644643849757
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 0,
+          "empty_steps": 93,
+          "review": 0,
+          "spans": 53,
+          "coverage": {
+            "150": 0.221588013454286,
+            "300": 0.39333401284272757,
+            "600": 0.5453062888594434
+          }
+        },
+        "section_only": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 23856,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "expected_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 5383,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reproduction_steps": {
+              "matched": 2334,
+              "predicted": 8126,
+              "gold": 9811,
+              "precision": 0.28722618754614815,
+              "recall": 0.23789623891550302,
+              "f1": 0.2602441879913029
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 0,
+          "empty_steps": 83,
+          "review": 0,
+          "spans": 35,
+          "coverage": {
+            "150": 0.27815717052288247,
+            "300": 0.4794618285597798,
+            "600": 0.6398939965345021
+          }
+        },
+        "section_else_first": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 5682,
+              "predicted": 13026,
+              "gold": 23856,
+              "precision": 0.43620451404882543,
+              "recall": 0.23817907444668007,
+              "f1": 0.3081177810313974
+            },
+            "expected_behavior": {
+              "matched": 955,
+              "predicted": 13026,
+              "gold": 5383,
+              "precision": 0.07331490864424996,
+              "recall": 0.17741036596693294,
+              "f1": 0.10375359878320387
+            },
+            "reproduction_steps": {
+              "matched": 3860,
+              "predicted": 21152,
+              "gold": 9811,
+              "precision": 0.18248865355521937,
+              "recall": 0.39343593925186016,
+              "f1": 0.2493298452992281
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 40,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 284,
+          "coverage": {
+            "150": 0.27815717052288247,
+            "300": 0.4794618285597798,
+            "600": 0.6398939965345021
+          }
+        },
+        "actions": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 5728,
+              "predicted": 15515,
+              "gold": 23856,
+              "precision": 0.3691911053818885,
+              "recall": 0.24010731052984574,
+              "f1": 0.2909755911711666
+            },
+            "expected_behavior": {
+              "matched": 2173,
+              "predicted": 4243,
+              "gold": 5383,
+              "precision": 0.5121376384633514,
+              "recall": 0.40367824633104216,
+              "f1": 0.4514855599418242
+            },
+            "reproduction_steps": {
+              "matched": 6440,
+              "predicted": 32450,
+              "gold": 9811,
+              "precision": 0.19845916795069338,
+              "recall": 0.6564060748139843,
+              "f1": 0.3047727218948913
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 29,
+          "empty_steps": 13,
+          "review": 0,
+          "spans": 905,
+          "coverage": {
+            "150": 0.27907450820507596,
+            "300": 0.4885332789725818,
+            "600": 0.7397818774844562
+          }
+        },
+        "qwen24_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 18444,
+              "predicted": 26164,
+              "gold": 23856,
+              "precision": 0.7049380828619477,
+              "recall": 0.7731388329979879,
+              "f1": 0.7374650139944022
+            },
+            "expected_behavior": {
+              "matched": 2431,
+              "predicted": 4704,
+              "gold": 5383,
+              "precision": 0.5167942176870748,
+              "recall": 0.45160691064462194,
+              "f1": 0.4820065430752454
+            },
+            "reproduction_steps": {
+              "matched": 4032,
+              "predicted": 8257,
+              "gold": 9811,
+              "precision": 0.48831294659077146,
+              "recall": 0.41096728162266843,
+              "f1": 0.44631392517157403
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 13,
+          "empty_steps": 43,
+          "review": 0,
+          "spans": 518,
+          "coverage": {
+            "150": 0.413413515441851,
+            "300": 0.6500866374477627,
+            "600": 0.8593415553970034
+          }
+        },
+        "qwen16": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 15766,
+              "predicted": 19100,
+              "gold": 23856,
+              "precision": 0.8254450261780105,
+              "recall": 0.6608819584171697,
+              "f1": 0.7340534500419034
+            },
+            "expected_behavior": {
+              "matched": 2411,
+              "predicted": 3465,
+              "gold": 5383,
+              "precision": 0.6958152958152958,
+              "recall": 0.44789151031023594,
+              "f1": 0.5449819168173599
+            },
+            "reproduction_steps": {
+              "matched": 3768,
+              "predicted": 6376,
+              "gold": 9811,
+              "precision": 0.5909661229611042,
+              "recall": 0.3840587096116604,
+              "f1": 0.46555878173843207
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 10,
+          "empty_steps": 44,
+          "review": 0,
+          "spans": 368,
+          "coverage": {
+            "150": 0.4169809397614922,
+            "300": 0.6675160534094384,
+            "600": 0.8697380491285293
+          }
+        },
+        "qwen16_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 16102,
+              "predicted": 19663,
+              "gold": 23856,
+              "precision": 0.8188984386919596,
+              "recall": 0.6749664654594232,
+              "f1": 0.7399986212918496
+            },
+            "expected_behavior": {
+              "matched": 2710,
+              "predicted": 4761,
+              "gold": 5383,
+              "precision": 0.5692081495484141,
+              "recall": 0.503436745309307,
+              "f1": 0.5343059936908517
+            },
+            "reproduction_steps": {
+              "matched": 3213,
+              "predicted": 5130,
+              "gold": 9811,
+              "precision": 0.6263157894736842,
+              "recall": 0.3274895525430639,
+              "f1": 0.4300916939963858
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 7,
+          "empty_steps": 53,
+          "review": 0,
+          "spans": 371,
+          "coverage": {
+            "150": 0.42880440322087454,
+            "300": 0.6457038018550606,
+            "600": 0.8487412088472123
+          }
+        },
+        "qwen24": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 18662,
+              "predicted": 27347,
+              "gold": 23856,
+              "precision": 0.6824148901159176,
+              "recall": 0.7822769953051644,
+              "f1": 0.7289416635743999
+            },
+            "expected_behavior": {
+              "matched": 2356,
+              "predicted": 4624,
+              "gold": 5383,
+              "precision": 0.509515570934256,
+              "recall": 0.43767415939067433,
+              "f1": 0.47087039072649145
+            },
+            "reproduction_steps": {
+              "matched": 3841,
+              "predicted": 7865,
+              "gold": 9811,
+              "precision": 0.4883661792752702,
+              "recall": 0.39149933747834065,
+              "f1": 0.43460058836840915
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 15,
+          "empty_steps": 39,
+          "review": 0,
+          "spans": 525,
+          "coverage": {
+            "150": 0.4092345326674141,
+            "300": 0.6341861176230761,
+            "600": 0.8506778106207318
+          }
+        },
+        "structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 10057,
+              "predicted": 18713,
+              "gold": 23856,
+              "precision": 0.537433869502485,
+              "recall": 0.4215710932260228,
+              "f1": 0.47250346496276635
+            },
+            "expected_behavior": {
+              "matched": 2173,
+              "predicted": 4477,
+              "gold": 5383,
+              "precision": 0.485369667187849,
+              "recall": 0.40367824633104216,
+              "f1": 0.4407707910750507
+            },
+            "reproduction_steps": {
+              "matched": 3415,
+              "predicted": 10330,
+              "gold": 9811,
+              "precision": 0.33059051306873183,
+              "recall": 0.3480786871878504,
+              "f1": 0.33910927957896825
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 14,
+          "empty_steps": 40,
+          "review": 0,
+          "spans": 458,
+          "coverage": {
+            "150": 0.3158699419019468,
+            "300": 0.5228824788502701,
+            "600": 0.7574151462643971
+          }
+        },
+        "tfidf": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 16417,
+              "predicted": 25069,
+              "gold": 23856,
+              "precision": 0.6548725517571503,
+              "recall": 0.6881706908115359,
+              "f1": 0.6711088400613183
+            },
+            "expected_behavior": {
+              "matched": 2544,
+              "predicted": 3828,
+              "gold": 5383,
+              "precision": 0.664576802507837,
+              "recall": 0.472598922533903,
+              "f1": 0.5523830203018131
+            },
+            "reproduction_steps": {
+              "matched": 3114,
+              "predicted": 7688,
+              "gold": 9811,
+              "precision": 0.40504682622268473,
+              "recall": 0.31739883803893587,
+              "f1": 0.3559060517743871
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 14,
+          "empty_steps": 42,
+          "review": 0,
+          "spans": 463,
+          "coverage": {
+            "150": 0.36041178269289575,
+            "300": 0.5334828254000612,
+            "600": 0.7799408826827031
+          }
+        },
+        "original": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 3377,
+              "predicted": 19390,
+              "gold": 23856,
+              "precision": 0.1741619391438886,
+              "recall": 0.14155767940979208,
+              "f1": 0.1561762937612727
+            },
+            "expected_behavior": {
+              "matched": 95,
+              "predicted": 14209,
+              "gold": 5383,
+              "precision": 0.006685903300724893,
+              "recall": 0.017648151588333643,
+              "f1": 0.009697835851367905
+            },
+            "reproduction_steps": {
+              "matched": 7978,
+              "predicted": 134793,
+              "gold": 9811,
+              "precision": 0.059187049772614304,
+              "recall": 0.8131688920599327,
+              "f1": 0.11034272910846173
+            }
+          },
+          "reports": 101,
+          "negative": 40,
+          "fp": 36,
+          "empty_steps": 0,
+          "review": 7,
+          "spans": 979,
+          "coverage": {
+            "150": 0.16715931097747427,
+            "300": 0.32942615431658345,
+            "600": 0.4571399449597391
+          }
+        }
+      },
+      "comparisons": {
+        "rules": {
+          "f1": {
+            "vs": "actions",
+            "delta": 0.14154120327668274,
+            "ci": [
+              0.02691454363317874,
+              0.2357014613612074
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "actions",
+            "delta": 0.16155335847518093,
+            "ci": [
+              0.03212158880911615,
+              0.24974575848428784
+            ],
+            "valid": 2000
+          }
+        },
+        "light": {
+          "f1": {
+            "vs": "tfidf",
+            "delta": 0.09040787339718692,
+            "ci": [
+              -0.022011087140533372,
+              0.1832490888465036
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "tfidf",
+            "delta": 0.11660381204770154,
+            "ci": [
+              0.016875925266829194,
+              0.20303999362711453
+            ],
+            "valid": 2000
+          }
+        }
+      },
+      "latency": {
+        "qwen24_structure": {
+          "median_ms": 237.262667,
+          "p95_ms": 1286.559459,
+          "total_s": 51.337281006999994
+        },
+        "structure": {
+          "median_ms": 0.408041,
+          "p95_ms": 1.560208,
+          "total_s": 0.058962706000000004
+        },
+        "tfidf": {
+          "median_ms": 2.243458,
+          "p95_ms": 6.370792,
+          "total_s": 0.29001425500000005
+        },
+        "actions": {
+          "median_ms": 0.368208,
+          "p95_ms": 1.460125,
+          "total_s": 0.05453067200000001
+        },
+        "original": {
+          "median_ms": 883.680625,
+          "p95_ms": 3148.360791,
+          "total_s": 129.658496455
+        }
+      },
+      "candidates": 5297,
+      "errors": {
+        "unknown_segment_id": 11,
+        "input_too_long": 1,
+        "generation_truncated": 1
+      },
+      "without_section": {
+        "methods": {
+          "first_block": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 5682,
+                "predicted": 13026,
+                "gold": 18457,
+                "precision": 0.43620451404882543,
+                "recall": 0.3078506799588232,
+                "f1": 0.3609567067941429
+              },
+              "expected_behavior": {
+                "matched": 955,
+                "predicted": 13026,
+                "gold": 4126,
+                "precision": 0.07331490864424996,
+                "recall": 0.23145904023267086,
+                "f1": 0.11135727611940298
+              },
+              "reproduction_steps": {
+                "matched": 1526,
+                "predicted": 13026,
+                "gold": 6619,
+                "precision": 0.11715031475510518,
+                "recall": 0.23054842121166338,
+                "f1": 0.15535759735301605
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 40,
+            "empty_steps": 0,
+            "review": 0,
+            "spans": 249,
+            "coverage": {
+              "150": 0.22495845293851036,
+              "300": 0.3811754041395981,
+              "600": 0.570478924308808
+            }
+          },
+          "headings": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 492,
+                "predicted": 9172,
+                "gold": 18457,
+                "precision": 0.05364151766245094,
+                "recall": 0.026656553069296204,
+                "f1": 0.03561475261500597
+              },
+              "expected_behavior": {
+                "matched": 104,
+                "predicted": 1240,
+                "gold": 4126,
+                "precision": 0.08387096774193549,
+                "recall": 0.025206010664081433,
+                "f1": 0.03876257920238539
+              },
+              "reproduction_steps": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 6619,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 0,
+            "empty_steps": 83,
+            "review": 0,
+            "spans": 28,
+            "coverage": {
+              "150": 0.22495845293851036,
+              "300": 0.3811754041395981,
+              "600": 0.570478924308808
+            }
+          },
+          "section_only": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 18457,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "expected_behavior": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 4126,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reproduction_steps": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 6619,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 0,
+            "empty_steps": 83,
+            "review": 0,
+            "spans": 0,
+            "coverage": {
+              "150": 0.22495845293851036,
+              "300": 0.3811754041395981,
+              "600": 0.570478924308808
+            }
+          },
+          "section_else_first": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 5682,
+                "predicted": 13026,
+                "gold": 18457,
+                "precision": 0.43620451404882543,
+                "recall": 0.3078506799588232,
+                "f1": 0.3609567067941429
+              },
+              "expected_behavior": {
+                "matched": 955,
+                "predicted": 13026,
+                "gold": 4126,
+                "precision": 0.07331490864424996,
+                "recall": 0.23145904023267086,
+                "f1": 0.11135727611940298
+              },
+              "reproduction_steps": {
+                "matched": 1526,
+                "predicted": 13026,
+                "gold": 6619,
+                "precision": 0.11715031475510518,
+                "recall": 0.23054842121166338,
+                "f1": 0.15535759735301605
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 40,
+            "empty_steps": 0,
+            "review": 0,
+            "spans": 249,
+            "coverage": {
+              "150": 0.22495845293851036,
+              "300": 0.3811754041395981,
+              "600": 0.570478924308808
+            }
+          },
+          "actions": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 4658,
+                "predicted": 12248,
+                "gold": 18457,
+                "precision": 0.38030698889614634,
+                "recall": 0.25237037438370263,
+                "f1": 0.30340335450252404
+              },
+              "expected_behavior": {
+                "matched": 1697,
+                "predicted": 3391,
+                "gold": 4126,
+                "precision": 0.5004423473901504,
+                "recall": 0.4112942317014057,
+                "f1": 0.45150991086869763
+              },
+              "reproduction_steps": {
+                "matched": 3602,
+                "predicted": 20904,
+                "gold": 6619,
+                "precision": 0.1723115193264447,
+                "recall": 0.5441909654026288,
+                "f1": 0.2617447225956473
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 29,
+            "empty_steps": 13,
+            "review": 0,
+            "spans": 558,
+            "coverage": {
+              "150": 0.27768545097446745,
+              "300": 0.481190512161958,
+              "600": 0.714760537845596
+            }
+          },
+          "qwen24_structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 14642,
+                "predicted": 20956,
+                "gold": 18457,
+                "precision": 0.698702042374499,
+                "recall": 0.793303353741128,
+                "f1": 0.7430035774998097
+              },
+              "expected_behavior": {
+                "matched": 1890,
+                "predicted": 4032,
+                "gold": 4126,
+                "precision": 0.46875,
+                "recall": 0.45807077072224917,
+                "f1": 0.4633488600147095
+              },
+              "reproduction_steps": {
+                "matched": 2051,
+                "predicted": 4773,
+                "gold": 6619,
+                "precision": 0.4297087785459878,
+                "recall": 0.30986553860099714,
+                "f1": 0.36007724719101125
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 13,
+            "empty_steps": 41,
+            "review": 0,
+            "spans": 374,
+            "coverage": {
+              "150": 0.41894546003928085,
+              "300": 0.6559903308656897,
+              "600": 0.877625018885028
+            }
+          },
+          "qwen16": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 12450,
+                "predicted": 15282,
+                "gold": 18457,
+                "precision": 0.8146839418924224,
+                "recall": 0.6745408246193856,
+                "f1": 0.7380183170811228
+              },
+              "expected_behavior": {
+                "matched": 1686,
+                "predicted": 2340,
+                "gold": 4126,
+                "precision": 0.7205128205128205,
+                "recall": 0.4086282113427048,
+                "f1": 0.5214970615527375
+              },
+              "reproduction_steps": {
+                "matched": 2110,
+                "predicted": 4085,
+                "gold": 6619,
+                "precision": 0.5165238678090576,
+                "recall": 0.31877927179332227,
+                "f1": 0.39424514200298955
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 10,
+            "empty_steps": 39,
+            "review": 0,
+            "spans": 262,
+            "coverage": {
+              "150": 0.41048496751775193,
+              "300": 0.6561414110892884,
+              "600": 0.8835171476053785
+            }
+          },
+          "qwen16_structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 12736,
+                "predicted": 15702,
+                "gold": 18457,
+                "precision": 0.8111068653674691,
+                "recall": 0.6900363005905619,
+                "f1": 0.745689276618168
+              },
+              "expected_behavior": {
+                "matched": 1928,
+                "predicted": 3444,
+                "gold": 4126,
+                "precision": 0.5598141695702671,
+                "recall": 0.46728065923412504,
+                "f1": 0.5093791281373844
+              },
+              "reproduction_steps": {
+                "matched": 1706,
+                "predicted": 2923,
+                "gold": 6619,
+                "precision": 0.5836469380773178,
+                "recall": 0.257742861459435,
+                "f1": 0.3575770278767554
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 7,
+            "empty_steps": 48,
+            "review": 0,
+            "spans": 266,
+            "coverage": {
+              "150": 0.41924762048647835,
+              "300": 0.6242634839099562,
+              "600": 0.8632723976431486
+            }
+          },
+          "qwen24": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 14922,
+                "predicted": 22087,
+                "gold": 18457,
+                "precision": 0.6756010322814325,
+                "recall": 0.8084737497968251,
+                "f1": 0.7360891870560379
+              },
+              "expected_behavior": {
+                "matched": 1796,
+                "predicted": 3926,
+                "gold": 4126,
+                "precision": 0.4574630667345899,
+                "recall": 0.435288414929714,
+                "f1": 0.446100347739692
+              },
+              "reproduction_steps": {
+                "matched": 2000,
+                "predicted": 4683,
+                "gold": 6619,
+                "precision": 0.42707666026051677,
+                "recall": 0.3021604471974619,
+                "f1": 0.3539196602371262
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 15,
+            "empty_steps": 38,
+            "review": 0,
+            "spans": 386,
+            "coverage": {
+              "150": 0.4103338872941532,
+              "300": 0.6250188850279499,
+              "600": 0.8703731681522888
+            }
+          },
+          "structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 8283,
+                "predicted": 15049,
+                "gold": 18457,
+                "precision": 0.5504020200677786,
+                "recall": 0.4487728233190659,
+                "f1": 0.4944189100459619
+              },
+              "expected_behavior": {
+                "matched": 1697,
+                "predicted": 3625,
+                "gold": 4126,
+                "precision": 0.46813793103448276,
+                "recall": 0.4112942317014057,
+                "f1": 0.4378789833569862
+              },
+              "reproduction_steps": {
+                "matched": 1369,
+                "predicted": 5303,
+                "gold": 6619,
+                "precision": 0.2581557608900622,
+                "recall": 0.20682882610666264,
+                "f1": 0.22965945311189398
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 14,
+            "empty_steps": 40,
+            "review": 0,
+            "spans": 260,
+            "coverage": {
+              "150": 0.32180087626529685,
+              "300": 0.5015863423477867,
+              "600": 0.7362139295966158
+            }
+          },
+          "tfidf": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 13335,
+                "predicted": 20636,
+                "gold": 18457,
+                "precision": 0.6462008141112618,
+                "recall": 0.7224901121525709,
+                "f1": 0.6822193231524826
+              },
+              "expected_behavior": {
+                "matched": 1833,
+                "predicted": 3083,
+                "gold": 4126,
+                "precision": 0.5945507622445669,
+                "recall": 0.4442559379544353,
+                "f1": 0.5085310029130253
+              },
+              "reproduction_steps": {
+                "matched": 1589,
+                "predicted": 4518,
+                "gold": 6619,
+                "precision": 0.3517042939353696,
+                "recall": 0.24006647529838343,
+                "f1": 0.2853551225644249
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 14,
+            "empty_steps": 40,
+            "review": 0,
+            "spans": 334,
+            "coverage": {
+              "150": 0.34839099561867354,
+              "300": 0.5073273908445385,
+              "600": 0.7495089892733041
+            }
+          },
+          "original": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 2576,
+                "predicted": 15942,
+                "gold": 18457,
+                "precision": 0.16158574833772424,
+                "recall": 0.13956764371241265,
+                "f1": 0.14977179569173524
+              },
+              "expected_behavior": {
+                "matched": 95,
+                "predicted": 13767,
+                "gold": 4126,
+                "precision": 0.00690055930849132,
+                "recall": 0.023024721279689773,
+                "f1": 0.010618677695188062
+              },
+              "reproduction_steps": {
+                "matched": 6101,
+                "predicted": 109572,
+                "gold": 6619,
+                "precision": 0.05568028328405067,
+                "recall": 0.9217404441758574,
+                "f1": 0.10501673967863259
+              }
+            },
+            "reports": 83,
+            "negative": 40,
+            "fp": 36,
+            "empty_steps": 0,
+            "review": 6,
+            "spans": 843,
+            "coverage": {
+              "150": 0.2012388578335096,
+              "300": 0.36319685753134917,
+              "600": 0.5150324822480737
+            }
+          }
+        },
+        "comparisons": {
+          "rules": {
+            "f1": {
+              "vs": "actions",
+              "delta": 0.09833252459536396,
+              "ci": [
+                -0.04180906003275845,
+                0.24066981662727596
+              ],
+              "valid": 2000
+            },
+            "coverage300": {
+              "vs": "actions",
+              "delta": 0.17479981870373168,
+              "ci": [
+                0.031409522251308934,
+                0.3122462020353913
+              ],
+              "valid": 2000
+            }
+          },
+          "light": {
+            "f1": {
+              "vs": "tfidf",
+              "delta": 0.07472212462658634,
+              "ci": [
+                -0.06879107414038858,
+                0.21847993343814764
+              ],
+              "valid": 2000
+            },
+            "coverage300": {
+              "vs": "tfidf",
+              "delta": 0.1486629400211512,
+              "ci": [
+                0.027237770156613158,
+                0.25581559522795605
+              ],
+              "valid": 2000
+            }
+          }
+        }
+      }
+    },
+    "firefox": {
+      "methods": {
+        "first_block": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 983,
+              "predicted": 18782,
+              "gold": 19300,
+              "precision": 0.052337344265786394,
+              "recall": 0.05093264248704663,
+              "f1": 0.05162543984034452
+            },
+            "expected_behavior": {
+              "matched": 243,
+              "predicted": 18782,
+              "gold": 5069,
+              "precision": 0.012937919284421255,
+              "recall": 0.04793844939830341,
+              "f1": 0.020376504129805878
+            },
+            "reproduction_steps": {
+              "matched": 554,
+              "predicted": 18782,
+              "gold": 12939,
+              "precision": 0.02949632626983282,
+              "recall": 0.042816291830898835,
+              "f1": 0.0349295419438227
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 30,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 300,
+          "coverage": {
+            "150": 0.05549115078445011,
+            "300": 0.21214931602133086,
+            "600": 0.62068166009738
+          }
+        },
+        "headings": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 2892,
+              "predicted": 3073,
+              "gold": 19300,
+              "precision": 0.9410999023755288,
+              "recall": 0.14984455958549223,
+              "f1": 0.2585259017565816
+            },
+            "expected_behavior": {
+              "matched": 2613,
+              "predicted": 6029,
+              "gold": 5069,
+              "precision": 0.43340520816055733,
+              "recall": 0.5154862892089169,
+              "f1": 0.47089565687511264
+            },
+            "reproduction_steps": {
+              "matched": 6477,
+              "predicted": 8956,
+              "gold": 12939,
+              "precision": 0.7232023224653863,
+              "recall": 0.5005796429399489,
+              "f1": 0.5916419273806806
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 4,
+          "empty_steps": 40,
+          "review": 0,
+          "spans": 211,
+          "coverage": {
+            "150": 0.44261534894504984,
+            "300": 0.566813509544787,
+            "600": 0.8252569750367107
+          }
+        },
+        "section_only": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 19300,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "expected_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 5069,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reproduction_steps": {
+              "matched": 5132,
+              "predicted": 9280,
+              "gold": 12939,
+              "precision": 0.5530172413793103,
+              "recall": 0.3966303423757632,
+              "f1": 0.4619469823124353
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 4,
+          "empty_steps": 53,
+          "review": 0,
+          "spans": 67,
+          "coverage": {
+            "150": 0.3263003323286189,
+            "300": 0.47043821006260145,
+            "600": 0.7598732514104645
+          }
+        },
+        "section_else_first": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 966,
+              "predicted": 9372,
+              "gold": 19300,
+              "precision": 0.10307298335467349,
+              "recall": 0.05005181347150259,
+              "f1": 0.0673828125
+            },
+            "expected_behavior": {
+              "matched": 243,
+              "predicted": 9372,
+              "gold": 5069,
+              "precision": 0.025928297055057618,
+              "recall": 0.04793844939830341,
+              "f1": 0.03365417907347137
+            },
+            "reproduction_steps": {
+              "matched": 5603,
+              "predicted": 18652,
+              "gold": 12939,
+              "precision": 0.3003967402959468,
+              "recall": 0.43303191900455984,
+              "f1": 0.35472128137760756
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 30,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 226,
+          "coverage": {
+            "150": 0.3263003323286189,
+            "300": 0.47043821006260145,
+            "600": 0.7598732514104645
+          }
+        },
+        "actions": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 3356,
+              "predicted": 14256,
+              "gold": 19300,
+              "precision": 0.23540965207631875,
+              "recall": 0.1738860103626943,
+              "f1": 0.2000238407438312
+            },
+            "expected_behavior": {
+              "matched": 2738,
+              "predicted": 9415,
+              "gold": 5069,
+              "precision": 0.29081253319171535,
+              "recall": 0.5401459854014599,
+              "f1": 0.37807235570284453
+            },
+            "reproduction_steps": {
+              "matched": 8324,
+              "predicted": 18933,
+              "gold": 12939,
+              "precision": 0.439655627739925,
+              "recall": 0.6433263776180539,
+              "f1": 0.5223393574297188
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 14,
+          "empty_steps": 21,
+          "review": 0,
+          "spans": 703,
+          "coverage": {
+            "150": 0.39454362779194685,
+            "300": 0.5893809413401345,
+            "600": 0.8027668289666898
+          }
+        },
+        "qwen24_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 16444,
+              "predicted": 25997,
+              "gold": 19300,
+              "precision": 0.632534523214217,
+              "recall": 0.8520207253886011,
+              "f1": 0.7260524979579221
+            },
+            "expected_behavior": {
+              "matched": 2471,
+              "predicted": 3697,
+              "gold": 5069,
+              "precision": 0.6683797673789559,
+              "recall": 0.4874728743341882,
+              "f1": 0.5637691079169519
+            },
+            "reproduction_steps": {
+              "matched": 8699,
+              "predicted": 14076,
+              "gold": 12939,
+              "precision": 0.6180022733731174,
+              "recall": 0.6723085246155035,
+              "f1": 0.6440125856005923
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 10,
+          "empty_steps": 23,
+          "review": 0,
+          "spans": 751,
+          "coverage": {
+            "150": 0.5485740783677254,
+            "300": 0.7800448257206893,
+            "600": 0.9020017002859572
+          }
+        },
+        "qwen16": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 15302,
+              "predicted": 20740,
+              "gold": 19300,
+              "precision": 0.737801350048216,
+              "recall": 0.7928497409326425,
+              "f1": 0.7643356643356644
+            },
+            "expected_behavior": {
+              "matched": 2816,
+              "predicted": 4201,
+              "gold": 5069,
+              "precision": 0.6703165912877886,
+              "recall": 0.5555336358256067,
+              "f1": 0.6075512405609493
+            },
+            "reproduction_steps": {
+              "matched": 7231,
+              "predicted": 10341,
+              "gold": 12939,
+              "precision": 0.6992553911613963,
+              "recall": 0.5588530798361543,
+              "f1": 0.6212199312714777
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 8,
+          "empty_steps": 26,
+          "review": 0,
+          "spans": 633,
+          "coverage": {
+            "150": 0.5421593631656233,
+            "300": 0.7801993971713425,
+            "600": 0.9074117010588144
+          }
+        },
+        "qwen16_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 15562,
+              "predicted": 20733,
+              "gold": 19300,
+              "precision": 0.7505908455119857,
+              "recall": 0.806321243523316,
+              "f1": 0.7774585966577573
+            },
+            "expected_behavior": {
+              "matched": 3279,
+              "predicted": 5908,
+              "gold": 5069,
+              "precision": 0.5550101557210562,
+              "recall": 0.6468731505227856,
+              "f1": 0.5974309920743373
+            },
+            "reproduction_steps": {
+              "matched": 6381,
+              "predicted": 9179,
+              "gold": 12939,
+              "precision": 0.695173766205469,
+              "recall": 0.4931602133086019,
+              "f1": 0.576996111764174
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 8,
+          "empty_steps": 28,
+          "review": 0,
+          "spans": 648,
+          "coverage": {
+            "150": 0.5355127907875415,
+            "300": 0.7775716825102403,
+            "600": 0.9146765592395084
+          }
+        },
+        "qwen24": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 16933,
+              "predicted": 30561,
+              "gold": 19300,
+              "precision": 0.5540721835018487,
+              "recall": 0.8773575129533678,
+              "f1": 0.6792081987926436
+            },
+            "expected_behavior": {
+              "matched": 1997,
+              "predicted": 2942,
+              "gold": 5069,
+              "precision": 0.6787899388171312,
+              "recall": 0.3939633063720655,
+              "f1": 0.49856447384845837
+            },
+            "reproduction_steps": {
+              "matched": 8705,
+              "predicted": 14107,
+              "gold": 12939,
+              "precision": 0.6170695399447083,
+              "recall": 0.6727722389674627,
+              "f1": 0.6437181098868594
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 9,
+          "empty_steps": 24,
+          "review": 0,
+          "spans": 794,
+          "coverage": {
+            "150": 0.5484967926423989,
+            "300": 0.7886235412319345,
+            "600": 0.9006878429554062
+          }
+        },
+        "structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 7167,
+              "predicted": 15037,
+              "gold": 19300,
+              "precision": 0.4766243266609031,
+              "recall": 0.37134715025906734,
+              "f1": 0.41745056353204996
+            },
+            "expected_behavior": {
+              "matched": 2738,
+              "predicted": 9415,
+              "gold": 5069,
+              "precision": 0.29081253319171535,
+              "recall": 0.5401459854014599,
+              "f1": 0.37807235570284453
+            },
+            "reproduction_steps": {
+              "matched": 3292,
+              "predicted": 6480,
+              "gold": 12939,
+              "precision": 0.5080246913580246,
+              "recall": 0.25442460777494397,
+              "f1": 0.3390493846233071
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 8,
+          "empty_steps": 42,
+          "review": 0,
+          "spans": 452,
+          "coverage": {
+            "150": 0.3820233402890486,
+            "300": 0.6290285184326455,
+            "600": 0.8793569827652833
+          }
+        },
+        "tfidf": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 12722,
+              "predicted": 21622,
+              "gold": 19300,
+              "precision": 0.5883822033114421,
+              "recall": 0.6591709844559586,
+              "f1": 0.6217682420214066
+            },
+            "expected_behavior": {
+              "matched": 2899,
+              "predicted": 7216,
+              "gold": 5069,
+              "precision": 0.4017461197339246,
+              "recall": 0.5719076740974551,
+              "f1": 0.47195767195767196
+            },
+            "reproduction_steps": {
+              "matched": 6234,
+              "predicted": 11441,
+              "gold": 12939,
+              "precision": 0.5448824403461235,
+              "recall": 0.4817992116856017,
+              "f1": 0.511402789171452
+            }
+          },
+          "reports": 100,
+          "negative": 30,
+          "fp": 11,
+          "empty_steps": 28,
+          "review": 0,
+          "spans": 616,
+          "coverage": {
+            "150": 0.4527397789628256,
+            "300": 0.717829816832831,
+            "600": 0.8805935543705078
+          }
+        }
+      },
+      "comparisons": {
+        "rules": {
+          "f1": {
+            "vs": "headings",
+            "delta": 0.052370658219911714,
+            "ci": [
+              -0.05010164610975342,
+              0.15318773015275133
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "actions",
+            "delta": 0.19066388438055482,
+            "ci": [
+              0.11404290711555728,
+              0.24839535041265556
+            ],
+            "valid": 2000
+          }
+        },
+        "light": {
+          "f1": {
+            "vs": "tfidf",
+            "delta": 0.13260979642914028,
+            "ci": [
+              0.06574006387781443,
+              0.2000775490487562
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "tfidf",
+            "delta": 0.06221500888785836,
+            "ci": [
+              0.019519703763290076,
+              0.10891632429264037
+            ],
+            "valid": 2000
+          }
+        }
+      },
+      "latency": {
+        "qwen24_structure": {
+          "median_ms": 152.78125,
+          "p95_ms": 435.42379344999995,
+          "total_s": 20.450624248
+        },
+        "structure": {
+          "median_ms": 0.23056300000000002,
+          "p95_ms": 0.4974312499999998,
+          "total_s": 0.026641045000000002
+        },
+        "tfidf": {
+          "median_ms": 1.6002295000000002,
+          "p95_ms": 2.7588354499999994,
+          "total_s": 0.17798563
+        },
+        "actions": {
+          "median_ms": 0.19860450000000002,
+          "p95_ms": 0.45059824999999987,
+          "total_s": 0.023314168000000003
+        }
+      },
+      "candidates": 1594,
+      "errors": {},
+      "without_section": {
+        "methods": {
+          "first_block": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 966,
+                "predicted": 9372,
+                "gold": 8792,
+                "precision": 0.10307298335467349,
+                "recall": 0.10987261146496816,
+                "f1": 0.10636423695221317
+              },
+              "expected_behavior": {
+                "matched": 243,
+                "predicted": 9372,
+                "gold": 2325,
+                "precision": 0.025928297055057618,
+                "recall": 0.10451612903225807,
+                "f1": 0.041549115157732755
+              },
+              "reproduction_steps": {
+                "matched": 471,
+                "predicted": 9372,
+                "gold": 4289,
+                "precision": 0.05025608194622279,
+                "recall": 0.10981580788062485,
+                "f1": 0.068955420540224
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 26,
+            "empty_steps": 0,
+            "review": 0,
+            "spans": 159,
+            "coverage": {
+              "150": 0.14012590347400328,
+              "300": 0.2790860340405689,
+              "600": 0.715551410585218
+            }
+          },
+          "headings": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 745,
+                "predicted": 870,
+                "gold": 8792,
+                "precision": 0.8563218390804598,
+                "recall": 0.08473612374886261,
+                "f1": 0.1542123783895674
+              },
+              "expected_behavior": {
+                "matched": 753,
+                "predicted": 1801,
+                "gold": 2325,
+                "precision": 0.4181010549694614,
+                "recall": 0.32387096774193547,
+                "f1": 0.36500242365487157
+              },
+              "reproduction_steps": {
+                "matched": 1411,
+                "predicted": 1624,
+                "gold": 4289,
+                "precision": 0.8688423645320197,
+                "recall": 0.3289811144788995,
+                "f1": 0.4772535092169795
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 0,
+            "empty_steps": 40,
+            "review": 0,
+            "spans": 58,
+            "coverage": {
+              "150": 0.4397295406854745,
+              "300": 0.5495453485660994,
+              "600": 0.831196083003031
+            }
+          },
+          "section_only": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 8792,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "expected_behavior": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 2325,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reproduction_steps": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 4289,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 0,
+            "empty_steps": 53,
+            "review": 0,
+            "spans": 0,
+            "coverage": {
+              "150": 0.14012590347400328,
+              "300": 0.2790860340405689,
+              "600": 0.715551410585218
+            }
+          },
+          "section_else_first": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 966,
+                "predicted": 9372,
+                "gold": 8792,
+                "precision": 0.10307298335467349,
+                "recall": 0.10987261146496816,
+                "f1": 0.10636423695221317
+              },
+              "expected_behavior": {
+                "matched": 243,
+                "predicted": 9372,
+                "gold": 2325,
+                "precision": 0.025928297055057618,
+                "recall": 0.10451612903225807,
+                "f1": 0.041549115157732755
+              },
+              "reproduction_steps": {
+                "matched": 471,
+                "predicted": 9372,
+                "gold": 4289,
+                "precision": 0.05025608194622279,
+                "recall": 0.10981580788062485,
+                "f1": 0.068955420540224
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 26,
+            "empty_steps": 0,
+            "review": 0,
+            "spans": 159,
+            "coverage": {
+              "150": 0.14012590347400328,
+              "300": 0.2790860340405689,
+              "600": 0.715551410585218
+            }
+          },
+          "actions": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 1266,
+                "predicted": 10582,
+                "gold": 8792,
+                "precision": 0.11963711963711963,
+                "recall": 0.14399454049135577,
+                "f1": 0.13069061628987302
+              },
+              "expected_behavior": {
+                "matched": 1466,
+                "predicted": 7132,
+                "gold": 2325,
+                "precision": 0.2055524397083567,
+                "recall": 0.6305376344086021,
+                "f1": 0.3100348947869303
+              },
+              "reproduction_steps": {
+                "matched": 1243,
+                "predicted": 4060,
+                "gold": 4289,
+                "precision": 0.3061576354679803,
+                "recall": 0.2898111447889951,
+                "f1": 0.2977602108036891
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 10,
+            "empty_steps": 21,
+            "review": 0,
+            "spans": 219,
+            "coverage": {
+              "150": 0.27232455117743065,
+              "300": 0.3732804849615295,
+              "600": 0.7031942177663791
+            }
+          },
+          "qwen24_structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 7477,
+                "predicted": 11708,
+                "gold": 8792,
+                "precision": 0.6386231636487871,
+                "recall": 0.8504322111010009,
+                "f1": 0.7294634146341463
+              },
+              "expected_behavior": {
+                "matched": 1260,
+                "predicted": 2095,
+                "gold": 2325,
+                "precision": 0.6014319809069213,
+                "recall": 0.5419354838709678,
+                "f1": 0.5701357466063348
+              },
+              "reproduction_steps": {
+                "matched": 2807,
+                "predicted": 4647,
+                "gold": 4289,
+                "precision": 0.6040456208306434,
+                "recall": 0.6544649102354861,
+                "f1": 0.6282452999104745
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 6,
+            "empty_steps": 22,
+            "review": 0,
+            "spans": 282,
+            "coverage": {
+              "150": 0.5992072744229424,
+              "300": 0.7999533690837025,
+              "600": 0.9377477267428305
+            }
+          },
+          "qwen16": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 7030,
+                "predicted": 9578,
+                "gold": 8792,
+                "precision": 0.7339736897055753,
+                "recall": 0.7995905368516834,
+                "f1": 0.7653783342406096
+              },
+              "expected_behavior": {
+                "matched": 1212,
+                "predicted": 1919,
+                "gold": 2325,
+                "precision": 0.631578947368421,
+                "recall": 0.5212903225806451,
+                "f1": 0.5711592836946278
+              },
+              "reproduction_steps": {
+                "matched": 2386,
+                "predicted": 3517,
+                "gold": 4289,
+                "precision": 0.678419107193631,
+                "recall": 0.5563068314292375,
+                "f1": 0.6113246220855753
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 5,
+            "empty_steps": 25,
+            "review": 0,
+            "spans": 247,
+            "coverage": {
+              "150": 0.5705292608999767,
+              "300": 0.7771042200979249,
+              "600": 0.9470739100023315
+            }
+          },
+          "qwen16_structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 7185,
+                "predicted": 9510,
+                "gold": 8792,
+                "precision": 0.7555205047318612,
+                "recall": 0.8172202001819836,
+                "f1": 0.7851600917932466
+              },
+              "expected_behavior": {
+                "matched": 1403,
+                "predicted": 2970,
+                "gold": 2325,
+                "precision": 0.4723905723905724,
+                "recall": 0.6034408602150537,
+                "f1": 0.5299338999055713
+              },
+              "reproduction_steps": {
+                "matched": 2069,
+                "predicted": 3093,
+                "gold": 4289,
+                "precision": 0.6689298415777563,
+                "recall": 0.48239682909769177,
+                "f1": 0.5605526957464102
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 5,
+            "empty_steps": 26,
+            "review": 0,
+            "spans": 253,
+            "coverage": {
+              "150": 0.5723944975518769,
+              "300": 0.7880624854278386,
+              "600": 0.9531359291210072
+            }
+          },
+          "qwen24": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 7507,
+                "predicted": 15460,
+                "gold": 8792,
+                "precision": 0.4855756791720569,
+                "recall": 0.8538444040036397,
+                "f1": 0.6190829622299192
+              },
+              "expected_behavior": {
+                "matched": 820,
+                "predicted": 1503,
+                "gold": 2325,
+                "precision": 0.5455755156353959,
+                "recall": 0.35268817204301073,
+                "f1": 0.4284221525600836
+              },
+              "reproduction_steps": {
+                "matched": 3017,
+                "predicted": 4845,
+                "gold": 4289,
+                "precision": 0.6227038183694531,
+                "recall": 0.7034273723478667,
+                "f1": 0.6606087146923583
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 6,
+            "empty_steps": 22,
+            "review": 0,
+            "spans": 316,
+            "coverage": {
+              "150": 0.6034040568897179,
+              "300": 0.7985544415947773,
+              "600": 0.9377477267428305
+            }
+          },
+          "structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 2614,
+                "predicted": 7613,
+                "gold": 8792,
+                "precision": 0.343360042033364,
+                "recall": 0.2973157415832575,
+                "f1": 0.3186833282535812
+              },
+              "expected_behavior": {
+                "matched": 1466,
+                "predicted": 7132,
+                "gold": 2325,
+                "precision": 0.2055524397083567,
+                "recall": 0.6305376344086021,
+                "f1": 0.3100348947869303
+              },
+              "reproduction_steps": {
+                "matched": 484,
+                "predicted": 956,
+                "gold": 4289,
+                "precision": 0.5062761506276151,
+                "recall": 0.1128468174399627,
+                "f1": 0.18455672068636797
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 4,
+            "empty_steps": 42,
+            "review": 0,
+            "spans": 148,
+            "coverage": {
+              "150": 0.315458148752623,
+              "300": 0.5204010258801586,
+              "600": 0.86710188855211
+            }
+          },
+          "tfidf": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 5445,
+                "predicted": 9891,
+                "gold": 8792,
+                "precision": 0.5505004549590536,
+                "recall": 0.6193130118289354,
+                "f1": 0.5828828346625274
+              },
+              "expected_behavior": {
+                "matched": 1466,
+                "predicted": 4408,
+                "gold": 2325,
+                "precision": 0.33257713248638837,
+                "recall": 0.6305376344086021,
+                "f1": 0.4354671023317986
+              },
+              "reproduction_steps": {
+                "matched": 1541,
+                "predicted": 3145,
+                "gold": 4289,
+                "precision": 0.48998410174880763,
+                "recall": 0.35929121007227793,
+                "f1": 0.41458165186978746
+              }
+            },
+            "reports": 53,
+            "negative": 26,
+            "fp": 7,
+            "empty_steps": 27,
+            "review": 0,
+            "spans": 225,
+            "coverage": {
+              "150": 0.4614129167638144,
+              "300": 0.7388668687339707,
+              "600": 0.9377477267428305
+            }
+          }
+        },
+        "comparisons": {
+          "rules": {
+            "f1": {
+              "vs": "headings",
+              "delta": 0.150991790693495,
+              "ci": [
+                -0.09567561672691886,
+                0.3412313172857716
+              ],
+              "valid": 2000
+            },
+            "coverage300": {
+              "vs": "headings",
+              "delta": 0.25040802051760314,
+              "ci": [
+                0.131800767867365,
+                0.34115941948274703
+              ],
+              "valid": 2000
+            }
+          },
+          "light": {
+            "f1": {
+              "vs": "tfidf",
+              "delta": 0.21366364804068705,
+              "ci": [
+                0.10752347200266127,
+                0.33473703308970615
+              ],
+              "valid": 2000
+            },
+            "coverage300": {
+              "vs": "tfidf",
+              "delta": 0.06108650034973184,
+              "ci": [
+                0.0027345874965535315,
+                0.15222731294679984
+              ],
+              "valid": 2000
+            }
+          }
+        }
+      }
+    },
+    "wordpress-android": {
+      "methods": {
+        "first_block": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 8671,
+              "predicted": 28727,
+              "gold": 12752,
+              "precision": 0.3018414731785428,
+              "recall": 0.6799717691342535,
+              "f1": 0.4180910822343837
+            },
+            "expected_behavior": {
+              "matched": 2307,
+              "predicted": 28727,
+              "gold": 3583,
+              "precision": 0.0803077244404219,
+              "recall": 0.6438738487301144,
+              "f1": 0.14280408542246983
+            },
+            "reproduction_steps": {
+              "matched": 3770,
+              "predicted": 28727,
+              "gold": 6798,
+              "precision": 0.1312354231211056,
+              "recall": 0.5545748749632244,
+              "f1": 0.21224489795918366
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 61,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 300,
+          "coverage": {
+            "150": 0.5776699029126213,
+            "300": 0.7802294792586054,
+            "600": 0.8789349808767285
+          }
+        },
+        "headings": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 468,
+              "predicted": 1711,
+              "gold": 12752,
+              "precision": 0.2735242548217417,
+              "recall": 0.036700125470514426,
+              "f1": 0.06471686372121967
+            },
+            "expected_behavior": {
+              "matched": 682,
+              "predicted": 686,
+              "gold": 3583,
+              "precision": 0.9941690962099126,
+              "recall": 0.19034328774769746,
+              "f1": 0.3195127664558445
+            },
+            "reproduction_steps": {
+              "matched": 159,
+              "predicted": 253,
+              "gold": 6798,
+              "precision": 0.6284584980237155,
+              "recall": 0.023389232127096204,
+              "f1": 0.04509998581761452
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 0,
+          "empty_steps": 99,
+          "review": 0,
+          "spans": 18,
+          "coverage": {
+            "150": 0.5663430420711975,
+            "300": 0.7750809061488673,
+            "600": 0.8748161223889379
+          }
+        },
+        "section_only": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 12752,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "expected_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 3583,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reproduction_steps": {
+              "matched": 159,
+              "predicted": 253,
+              "gold": 6798,
+              "precision": 0.6284584980237155,
+              "recall": 0.023389232127096204,
+              "f1": 0.04509998581761452
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 0,
+          "empty_steps": 99,
+          "review": 0,
+          "spans": 5,
+          "coverage": {
+            "150": 0.5663430420711975,
+            "300": 0.7750809061488673,
+            "600": 0.8748161223889379
+          }
+        },
+        "section_else_first": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 8671,
+              "predicted": 28708,
+              "gold": 12752,
+              "precision": 0.30204124285913336,
+              "recall": 0.6799717691342535,
+              "f1": 0.41828268210323205
+            },
+            "expected_behavior": {
+              "matched": 2307,
+              "predicted": 28708,
+              "gold": 3583,
+              "precision": 0.08036087501741675,
+              "recall": 0.6438738487301144,
+              "f1": 0.14288811123842557
+            },
+            "reproduction_steps": {
+              "matched": 3929,
+              "predicted": 28961,
+              "gold": 6798,
+              "precision": 0.13566520493076897,
+              "recall": 0.5779641070903206,
+              "f1": 0.21974887440923963
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 61,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 302,
+          "coverage": {
+            "150": 0.5804648426007649,
+            "300": 0.7802294792586054,
+            "600": 0.8789349808767285
+          }
+        },
+        "actions": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 3373,
+              "predicted": 6689,
+              "gold": 12752,
+              "precision": 0.5042607265660038,
+              "recall": 0.26450752823086576,
+              "f1": 0.3469986111825523
+            },
+            "expected_behavior": {
+              "matched": 2159,
+              "predicted": 3143,
+              "gold": 3583,
+              "precision": 0.6869233216671969,
+              "recall": 0.6025676807144851,
+              "f1": 0.6419863217365448
+            },
+            "reproduction_steps": {
+              "matched": 3906,
+              "predicted": 7275,
+              "gold": 6798,
+              "precision": 0.5369072164948454,
+              "recall": 0.5745807590467784,
+              "f1": 0.5551055212108292
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 14,
+          "empty_steps": 57,
+          "review": 0,
+          "spans": 203,
+          "coverage": {
+            "150": 0.6403353927625772,
+            "300": 0.8656957928802589,
+            "600": 0.9068843777581642
+          }
+        },
+        "qwen24_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 10953,
+              "predicted": 15952,
+              "gold": 12752,
+              "precision": 0.6866223671013039,
+              "recall": 0.8589240903387704,
+              "f1": 0.7631688963210702
+            },
+            "expected_behavior": {
+              "matched": 2484,
+              "predicted": 3485,
+              "gold": 3583,
+              "precision": 0.7127690100430416,
+              "recall": 0.6932737929109685,
+              "f1": 0.7028862478777589
+            },
+            "reproduction_steps": {
+              "matched": 4557,
+              "predicted": 7540,
+              "gold": 6798,
+              "precision": 0.6043766578249337,
+              "recall": 0.6703442188879082,
+              "f1": 0.6356535081601339
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 12,
+          "empty_steps": 57,
+          "review": 0,
+          "spans": 338,
+          "coverage": {
+            "150": 0.6590173580464843,
+            "300": 0.8852603706972639,
+            "600": 0.9592527213886437
+          }
+        },
+        "qwen16": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 9542,
+              "predicted": 11053,
+              "gold": 12752,
+              "precision": 0.8632950330227087,
+              "recall": 0.7482747804265998,
+              "f1": 0.8016803192606595
+            },
+            "expected_behavior": {
+              "matched": 2088,
+              "predicted": 2471,
+              "gold": 3583,
+              "precision": 0.8450020234722785,
+              "recall": 0.5827518838961764,
+              "f1": 0.6897918731417245
+            },
+            "reproduction_steps": {
+              "matched": 4458,
+              "predicted": 6995,
+              "gold": 6798,
+              "precision": 0.637312365975697,
+              "recall": 0.6557811120917917,
+              "f1": 0.6464148481113609
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 11,
+          "empty_steps": 56,
+          "review": 0,
+          "spans": 248,
+          "coverage": {
+            "150": 0.6276846131215064,
+            "300": 0.8146513680494263,
+            "600": 0.9733745219182113
+          }
+        },
+        "qwen16_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 9787,
+              "predicted": 11464,
+              "gold": 12752,
+              "precision": 0.8537159804605722,
+              "recall": 0.7674874529485571,
+              "f1": 0.8083085563263958
+            },
+            "expected_behavior": {
+              "matched": 2623,
+              "predicted": 3206,
+              "gold": 3583,
+              "precision": 0.8181534622582658,
+              "recall": 0.7320680993580798,
+              "f1": 0.7727205774046251
+            },
+            "reproduction_steps": {
+              "matched": 4215,
+              "predicted": 6075,
+              "gold": 6798,
+              "precision": 0.6938271604938272,
+              "recall": 0.6200353045013239,
+              "f1": 0.6548590072244233
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 8,
+          "empty_steps": 59,
+          "review": 0,
+          "spans": 253,
+          "coverage": {
+            "150": 0.6210650191232715,
+            "300": 0.8298028832009414,
+            "600": 0.9758752574286554
+          }
+        },
+        "qwen24": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 11176,
+              "predicted": 16536,
+              "gold": 12752,
+              "precision": 0.675858732462506,
+              "recall": 0.8764115432873275,
+              "f1": 0.7631794591641627
+            },
+            "expected_behavior": {
+              "matched": 2067,
+              "predicted": 2940,
+              "gold": 3583,
+              "precision": 0.7030612244897959,
+              "recall": 0.5768908735696344,
+              "f1": 0.6337574735551127
+            },
+            "reproduction_steps": {
+              "matched": 4846,
+              "predicted": 8151,
+              "gold": 6798,
+              "precision": 0.5945282787388051,
+              "recall": 0.7128567225654604,
+              "f1": 0.6483376814502643
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 14,
+          "empty_steps": 54,
+          "review": 0,
+          "spans": 344,
+          "coverage": {
+            "150": 0.6413651073845249,
+            "300": 0.863930567814063,
+            "600": 0.963077375698735
+          }
+        },
+        "structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 6139,
+              "predicted": 10302,
+              "gold": 12752,
+              "precision": 0.5959037080178606,
+              "recall": 0.4814146800501882,
+              "f1": 0.5325756918539082
+            },
+            "expected_behavior": {
+              "matched": 2159,
+              "predicted": 3143,
+              "gold": 3583,
+              "precision": 0.6869233216671969,
+              "recall": 0.6025676807144851,
+              "f1": 0.6419863217365448
+            },
+            "reproduction_steps": {
+              "matched": 2395,
+              "predicted": 4159,
+              "gold": 6798,
+              "precision": 0.5758595816301996,
+              "recall": 0.35230950279493967,
+              "f1": 0.43716345715067995
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 8,
+          "empty_steps": 64,
+          "review": 0,
+          "spans": 196,
+          "coverage": {
+            "150": 0.5747278611356281,
+            "300": 0.823477493380406,
+            "600": 0.9158576051779935
+          }
+        },
+        "tfidf": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 9889,
+              "predicted": 12493,
+              "gold": 12752,
+              "precision": 0.7915632754342432,
+              "recall": 0.7754861982434128,
+              "f1": 0.7834422657952069
+            },
+            "expected_behavior": {
+              "matched": 1923,
+              "predicted": 2827,
+              "gold": 3583,
+              "precision": 0.6802263883975946,
+              "recall": 0.5367010884733464,
+              "f1": 0.6
+            },
+            "reproduction_steps": {
+              "matched": 1656,
+              "predicted": 2978,
+              "gold": 6798,
+              "precision": 0.5560779046339825,
+              "recall": 0.2436010591350397,
+              "f1": 0.33878887070376434
+            }
+          },
+          "reports": 100,
+          "negative": 61,
+          "fp": 6,
+          "empty_steps": 68,
+          "review": 0,
+          "spans": 211,
+          "coverage": {
+            "150": 0.5461900558987938,
+            "300": 0.8140629596940276,
+            "600": 0.9455722271256252
+          }
+        }
+      },
+      "comparisons": {
+        "rules": {
+          "f1": {
+            "vs": "actions",
+            "delta": 0.08054798694930465,
+            "ci": [
+              -0.0581119413059582,
+              0.22583275549279902
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "actions",
+            "delta": 0.019564577817005047,
+            "ci": [
+              -0.019299634656220713,
+              0.06651998566845507
+            ],
+            "valid": 2000
+          }
+        },
+        "light": {
+          "f1": {
+            "vs": "structure",
+            "delta": 0.19849005100945394,
+            "ci": [
+              -0.0036534427108168644,
+              0.38266586432938204
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "structure",
+            "delta": 0.06178287731685794,
+            "ci": [
+              -0.006244853073763604,
+              0.09927837078569625
+            ],
+            "valid": 2000
+          }
+        }
+      },
+      "latency": {
+        "qwen24_structure": {
+          "median_ms": 111.075729,
+          "p95_ms": 272.71407644999994,
+          "total_s": 15.964072288999997
+        },
+        "structure": {
+          "median_ms": 0.139354,
+          "p95_ms": 0.3689455499999999,
+          "total_s": 0.018367919
+        },
+        "tfidf": {
+          "median_ms": 1.255854,
+          "p95_ms": 2.54661635,
+          "total_s": 0.156127704
+        },
+        "actions": {
+          "median_ms": 0.0987915,
+          "p95_ms": 0.3419681,
+          "total_s": 0.015502413999999996
+        }
+      },
+      "candidates": 853,
+      "errors": {},
+      "without_section": {
+        "methods": {
+          "first_block": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 8671,
+                "predicted": 28708,
+                "gold": 12658,
+                "precision": 0.30204124285913336,
+                "recall": 0.6850213303839469,
+                "f1": 0.41923318667504716
+              },
+              "expected_behavior": {
+                "matched": 2307,
+                "predicted": 28708,
+                "gold": 3489,
+                "precision": 0.08036087501741675,
+                "recall": 0.6612209802235598,
+                "f1": 0.14330527688915115
+              },
+              "reproduction_steps": {
+                "matched": 3770,
+                "predicted": 28708,
+                "gold": 6639,
+                "precision": 0.13132227950397102,
+                "recall": 0.567856604910378,
+                "f1": 0.21331371827877896
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 61,
+            "empty_steps": 0,
+            "review": 0,
+            "spans": 297,
+            "coverage": {
+              "150": 0.5717728573580358,
+              "300": 0.7749661093538184,
+              "600": 0.8760355475222172
+            }
+          },
+          "headings": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 468,
+                "predicted": 1711,
+                "gold": 12658,
+                "precision": 0.2735242548217417,
+                "recall": 0.03697266550797915,
+                "f1": 0.06514023244484654
+              },
+              "expected_behavior": {
+                "matched": 682,
+                "predicted": 686,
+                "gold": 3489,
+                "precision": 0.9941690962099126,
+                "recall": 0.19547148179994267,
+                "f1": 0.3267065868263473
+              },
+              "reproduction_steps": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 6639,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 0,
+            "empty_steps": 99,
+            "review": 0,
+            "spans": 13,
+            "coverage": {
+              "150": 0.5573128483205302,
+              "300": 0.7696942310588945,
+              "600": 0.871818044886278
+            }
+          },
+          "section_only": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 12658,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "expected_behavior": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 3489,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "reproduction_steps": {
+                "matched": 0,
+                "predicted": 0,
+                "gold": 6639,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 0,
+            "empty_steps": 99,
+            "review": 0,
+            "spans": 0,
+            "coverage": {
+              "150": 0.5573128483205302,
+              "300": 0.7696942310588945,
+              "600": 0.871818044886278
+            }
+          },
+          "section_else_first": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 8671,
+                "predicted": 28708,
+                "gold": 12658,
+                "precision": 0.30204124285913336,
+                "recall": 0.6850213303839469,
+                "f1": 0.41923318667504716
+              },
+              "expected_behavior": {
+                "matched": 2307,
+                "predicted": 28708,
+                "gold": 3489,
+                "precision": 0.08036087501741675,
+                "recall": 0.6612209802235598,
+                "f1": 0.14330527688915115
+              },
+              "reproduction_steps": {
+                "matched": 3770,
+                "predicted": 28708,
+                "gold": 6639,
+                "precision": 0.13132227950397102,
+                "recall": 0.567856604910378,
+                "f1": 0.21331371827877896
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 61,
+            "empty_steps": 0,
+            "review": 0,
+            "spans": 297,
+            "coverage": {
+              "150": 0.5717728573580358,
+              "300": 0.7749661093538184,
+              "600": 0.8760355475222172
+            }
+          },
+          "actions": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 3373,
+                "predicted": 6689,
+                "gold": 12658,
+                "precision": 0.5042607265660038,
+                "recall": 0.2664717964923369,
+                "f1": 0.34868455057631675
+              },
+              "expected_behavior": {
+                "matched": 2065,
+                "predicted": 3049,
+                "gold": 3489,
+                "precision": 0.6772712364709741,
+                "recall": 0.591860131842935,
+                "f1": 0.6316916488222698
+              },
+              "reproduction_steps": {
+                "matched": 3747,
+                "predicted": 7003,
+                "gold": 6639,
+                "precision": 0.5350564043981151,
+                "recall": 0.5643922277451423,
+                "f1": 0.5493329423838147
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 14,
+            "empty_steps": 57,
+            "review": 0,
+            "spans": 196,
+            "coverage": {
+              "150": 0.6377466485916554,
+              "300": 0.8624792890495556,
+              "600": 0.9046543154089471
+            }
+          },
+          "qwen24_structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 10859,
+                "predicted": 15858,
+                "gold": 12658,
+                "precision": 0.6847647874889645,
+                "recall": 0.857876441775952,
+                "f1": 0.7616075185860569
+              },
+              "expected_behavior": {
+                "matched": 2484,
+                "predicted": 3485,
+                "gold": 3489,
+                "precision": 0.7127690100430416,
+                "recall": 0.7119518486672399,
+                "f1": 0.7123601950100373
+              },
+              "reproduction_steps": {
+                "matched": 4487,
+                "predicted": 7470,
+                "gold": 6639,
+                "precision": 0.600669344042838,
+                "recall": 0.6758547974092484,
+                "f1": 0.6360479126798497
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 12,
+            "empty_steps": 57,
+            "review": 0,
+            "spans": 334,
+            "coverage": {
+              "150": 0.652206657629161,
+              "300": 0.8825124265702666,
+              "600": 0.9582768489230306
+            }
+          },
+          "qwen16": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 9542,
+                "predicted": 11053,
+                "gold": 12658,
+                "precision": 0.8632950330227087,
+                "recall": 0.7538315689682414,
+                "f1": 0.8048585044915861
+              },
+              "expected_behavior": {
+                "matched": 2088,
+                "predicted": 2471,
+                "gold": 3489,
+                "precision": 0.8450020234722785,
+                "recall": 0.5984522785898538,
+                "f1": 0.7006711409395974
+              },
+              "reproduction_steps": {
+                "matched": 4388,
+                "predicted": 6925,
+                "gold": 6639,
+                "precision": 0.6336462093862816,
+                "recall": 0.6609429130893206,
+                "f1": 0.6470067826599823
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 11,
+            "empty_steps": 56,
+            "review": 0,
+            "spans": 245,
+            "coverage": {
+              "150": 0.6229853893658683,
+              "300": 0.8102123813827383,
+              "600": 0.9727368579605362
+            }
+          },
+          "qwen16_structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 9787,
+                "predicted": 11464,
+                "gold": 12658,
+                "precision": 0.8537159804605722,
+                "recall": 0.7731869173645126,
+                "f1": 0.8114584196998591
+              },
+              "expected_behavior": {
+                "matched": 2529,
+                "predicted": 3112,
+                "gold": 3489,
+                "precision": 0.8126606683804627,
+                "recall": 0.7248495270851246,
+                "f1": 0.76624753825178
+              },
+              "reproduction_steps": {
+                "matched": 4145,
+                "predicted": 6005,
+                "gold": 6639,
+                "precision": 0.6902581182348043,
+                "recall": 0.6243410152131345,
+                "f1": 0.6556469471686175
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 8,
+            "empty_steps": 59,
+            "review": 0,
+            "spans": 249,
+            "coverage": {
+              "150": 0.6253953908721193,
+              "300": 0.8257267660792288,
+              "600": 0.9752974845609278
+            }
+          },
+          "qwen24": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 11082,
+                "predicted": 16442,
+                "gold": 12658,
+                "precision": 0.6740055954263472,
+                "recall": 0.87549375888766,
+                "f1": 0.7616494845360825
+              },
+              "expected_behavior": {
+                "matched": 2067,
+                "predicted": 2940,
+                "gold": 3489,
+                "precision": 0.7030612244897959,
+                "recall": 0.592433361994841,
+                "f1": 0.6430237984134392
+              },
+              "reproduction_steps": {
+                "matched": 4788,
+                "predicted": 8093,
+                "gold": 6639,
+                "precision": 0.5916223897195106,
+                "recall": 0.7211929507455942,
+                "f1": 0.6500135758892207
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 14,
+            "empty_steps": 54,
+            "review": 0,
+            "spans": 341,
+            "coverage": {
+              "150": 0.6341316463322789,
+              "300": 0.8606717879198674,
+              "600": 0.9621931013706884
+            }
+          },
+          "structure": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 6045,
+                "predicted": 10189,
+                "gold": 12658,
+                "precision": 0.5932868780056925,
+                "recall": 0.4775635961447306,
+                "f1": 0.5291723202170964
+              },
+              "expected_behavior": {
+                "matched": 2065,
+                "predicted": 3049,
+                "gold": 3489,
+                "precision": 0.6772712364709741,
+                "recall": 0.591860131842935,
+                "f1": 0.6316916488222698
+              },
+              "reproduction_steps": {
+                "matched": 2236,
+                "predicted": 3887,
+                "gold": 6639,
+                "precision": 0.5752508361204013,
+                "recall": 0.33679771049856905,
+                "f1": 0.42485274558236746
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 8,
+            "empty_steps": 64,
+            "review": 0,
+            "spans": 187,
+            "coverage": {
+              "150": 0.5800572375357734,
+              "300": 0.8192498870311794,
+              "600": 0.9138424461515289
+            }
+          },
+          "tfidf": {
+            "fields": {
+              "observed_behavior": {
+                "matched": 9795,
+                "predicted": 12399,
+                "gold": 12658,
+                "precision": 0.789983063150254,
+                "recall": 0.7738189287407173,
+                "f1": 0.7818174561998643
+              },
+              "expected_behavior": {
+                "matched": 1923,
+                "predicted": 2827,
+                "gold": 3489,
+                "precision": 0.6802263883975946,
+                "recall": 0.5511607910576096,
+                "f1": 0.6089297023432553
+              },
+              "reproduction_steps": {
+                "matched": 1525,
+                "predicted": 2753,
+                "gold": 6639,
+                "precision": 0.5539411551035234,
+                "recall": 0.22970326856454285,
+                "f1": 0.3247444633730835
+              }
+            },
+            "reports": 99,
+            "negative": 61,
+            "fp": 6,
+            "empty_steps": 68,
+            "review": 0,
+            "spans": 206,
+            "coverage": {
+              "150": 0.5458653411658382,
+              "300": 0.8096098810061756,
+              "600": 0.944268715167947
+            }
+          }
+        },
+        "comparisons": {
+          "rules": {
+            "f1": {
+              "vs": "actions",
+              "delta": 0.08671497029603503,
+              "ci": [
+                -0.05953237761060221,
+                0.22553734116672985
+              ],
+              "valid": 2000
+            },
+            "coverage300": {
+              "vs": "actions",
+              "delta": 0.02003313752071101,
+              "ci": [
+                -0.019136727269344057,
+                0.0689284720296318
+              ],
+              "valid": 2000
+            }
+          },
+          "light": {
+            "f1": {
+              "vs": "structure",
+              "delta": 0.21119516709748226,
+              "ci": [
+                -0.008494569863694915,
+                0.38712926644511964
+              ],
+              "valid": 2000
+            },
+            "coverage300": {
+              "vs": "structure",
+              "delta": 0.06326253953908723,
+              "ci": [
+                -0.00912170650497431,
+                0.09608796431158931
+              ],
+              "valid": 2000
+            }
+          }
+        }
+      }
+    },
+    "transfer": {
+      "methods": {
+        "first_block": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 9654,
+              "predicted": 47509,
+              "gold": 32052,
+              "precision": 0.20320360352775263,
+              "recall": 0.30119805316360915,
+              "f1": 0.24268171591608953
+            },
+            "expected_behavior": {
+              "matched": 2550,
+              "predicted": 47509,
+              "gold": 8652,
+              "precision": 0.05367404070807637,
+              "recall": 0.2947295423023578,
+              "f1": 0.09081034881857517
+            },
+            "reproduction_steps": {
+              "matched": 4324,
+              "predicted": 47509,
+              "gold": 19737,
+              "precision": 0.09101433412616557,
+              "recall": 0.2190809140193545,
+              "f1": 0.12860244475507837
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 91,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 600,
+          "coverage": {
+            "150": 0.2353447839083954,
+            "300": 0.40781273749810004,
+            "600": 0.7096316562800831
+          }
+        },
+        "headings": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 3360,
+              "predicted": 4784,
+              "gold": 32052,
+              "precision": 0.7023411371237458,
+              "recall": 0.10482965181579933,
+              "f1": 0.1824302312954718
+            },
+            "expected_behavior": {
+              "matched": 3295,
+              "predicted": 6715,
+              "gold": 8652,
+              "precision": 0.49069247952345496,
+              "recall": 0.3808368007397134,
+              "f1": 0.42884102297130217
+            },
+            "reproduction_steps": {
+              "matched": 6636,
+              "predicted": 9209,
+              "gold": 19737,
+              "precision": 0.7205994136171137,
+              "recall": 0.3362213102295182,
+              "f1": 0.45850894769570927
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 4,
+          "empty_steps": 139,
+          "review": 0,
+          "spans": 229,
+          "coverage": {
+            "150": 0.4852307848203881,
+            "300": 0.638546891624867,
+            "600": 0.8423265947205756
+          }
+        },
+        "section_only": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 32052,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "expected_behavior": {
+              "matched": 0,
+              "predicted": 0,
+              "gold": 8652,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reproduction_steps": {
+              "matched": 5291,
+              "predicted": 9533,
+              "gold": 19737,
+              "precision": 0.5550194062729467,
+              "recall": 0.26807518873182345,
+              "f1": 0.361530577382986
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 4,
+          "empty_steps": 152,
+          "review": 0,
+          "spans": 72,
+          "coverage": {
+            "150": 0.40897806150884125,
+            "300": 0.5753660637381568,
+            "600": 0.7994629376298323
+          }
+        },
+        "section_else_first": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 9637,
+              "predicted": 38080,
+              "gold": 32052,
+              "precision": 0.2530724789915966,
+              "recall": 0.30066766504430303,
+              "f1": 0.27482461643757483
+            },
+            "expected_behavior": {
+              "matched": 2550,
+              "predicted": 38080,
+              "gold": 8652,
+              "precision": 0.06696428571428571,
+              "recall": 0.2947295423023578,
+              "f1": 0.10913292818625353
+            },
+            "reproduction_steps": {
+              "matched": 9532,
+              "predicted": 47613,
+              "gold": 19737,
+              "precision": 0.20019742507298427,
+              "recall": 0.4829508030602422,
+              "f1": 0.2830586488492947
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 91,
+          "empty_steps": 0,
+          "review": 0,
+          "spans": 528,
+          "coverage": {
+            "150": 0.4138420225971526,
+            "300": 0.5771393828849369,
+            "600": 0.8008815929472565
+          }
+        },
+        "actions": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 6729,
+              "predicted": 20945,
+              "gold": 32052,
+              "precision": 0.32126999283838625,
+              "recall": 0.20994009734181954,
+              "f1": 0.25393890220201143
+            },
+            "expected_behavior": {
+              "matched": 4897,
+              "predicted": 12558,
+              "gold": 8652,
+              "precision": 0.38995062908106387,
+              "recall": 0.5659963014331947,
+              "f1": 0.46176331918906177
+            },
+            "reproduction_steps": {
+              "matched": 12230,
+              "predicted": 26208,
+              "gold": 19737,
+              "precision": 0.46665140415140416,
+              "recall": 0.6196483761463242,
+              "f1": 0.5323756665578409
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 28,
+          "empty_steps": 78,
+          "review": 0,
+          "spans": 906,
+          "coverage": {
+            "150": 0.4792014997213356,
+            "300": 0.684551856918478,
+            "600": 0.8386279576430056
+          }
+        },
+        "qwen24_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 27397,
+              "predicted": 41949,
+              "gold": 32052,
+              "precision": 0.6531025769386636,
+              "recall": 0.854767253213528,
+              "f1": 0.7404494533857651
+            },
+            "expected_behavior": {
+              "matched": 4955,
+              "predicted": 7182,
+              "gold": 8652,
+              "precision": 0.6899192425508215,
+              "recall": 0.5726999537679149,
+              "f1": 0.6258683844890741
+            },
+            "reproduction_steps": {
+              "matched": 13256,
+              "predicted": 21616,
+              "gold": 19737,
+              "precision": 0.6132494448556625,
+              "recall": 0.6716319602776512,
+              "f1": 0.6411143085144971
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 22,
+          "empty_steps": 80,
+          "review": 0,
+          "spans": 1089,
+          "coverage": {
+            "150": 0.5866139737548767,
+            "300": 0.8162841363935756,
+            "600": 0.9217206262349901
+          }
+        },
+        "qwen16": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 24844,
+              "predicted": 31793,
+              "gold": 32052,
+              "precision": 0.7814298745006762,
+              "recall": 0.775115437414202,
+              "f1": 0.7782598480695434
+            },
+            "expected_behavior": {
+              "matched": 4904,
+              "predicted": 6672,
+              "gold": 8652,
+              "precision": 0.7350119904076738,
+              "recall": 0.5668053629218678,
+              "f1": 0.6400417645523362
+            },
+            "reproduction_steps": {
+              "matched": 11689,
+              "predicted": 17336,
+              "gold": 19737,
+              "precision": 0.6742616520535303,
+              "recall": 0.5922379287632366,
+              "f1": 0.6305936935235886
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 19,
+          "empty_steps": 82,
+          "review": 0,
+          "spans": 881,
+          "coverage": {
+            "150": 0.5716167603992501,
+            "300": 0.7920656634746922,
+            "600": 0.9301312256168617
+          }
+        },
+        "qwen16_structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 25349,
+              "predicted": 32197,
+              "gold": 32052,
+              "precision": 0.7873093766499984,
+              "recall": 0.7908710844877075,
+              "f1": 0.7890862114585441
+            },
+            "expected_behavior": {
+              "matched": 5902,
+              "predicted": 9114,
+              "gold": 8652,
+              "precision": 0.6475751590958965,
+              "recall": 0.6821544151641239,
+              "f1": 0.6644151750534729
+            },
+            "reproduction_steps": {
+              "matched": 10596,
+              "predicted": 15254,
+              "gold": 19737,
+              "precision": 0.6946374721384555,
+              "recall": 0.536859705122359,
+              "f1": 0.6056414506587409
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 16,
+          "empty_steps": 87,
+          "review": 0,
+          "spans": 901,
+          "coverage": {
+            "150": 0.5649794801641587,
+            "300": 0.7955616355069159,
+            "600": 0.9357551806252217
+          }
+        },
+        "qwen24": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 28109,
+              "predicted": 47097,
+              "gold": 32052,
+              "precision": 0.5968320699832261,
+              "recall": 0.8769811556221141,
+              "f1": 0.7102806099887554
+            },
+            "expected_behavior": {
+              "matched": 4064,
+              "predicted": 5882,
+              "gold": 8652,
+              "precision": 0.6909214552873172,
+              "recall": 0.46971798428109107,
+              "f1": 0.5592404018164304
+            },
+            "reproduction_steps": {
+              "matched": 13551,
+              "predicted": 22258,
+              "gold": 19737,
+              "precision": 0.6088148081588642,
+              "recall": 0.686578507371941,
+              "f1": 0.6453625431598999
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 23,
+          "empty_steps": 78,
+          "review": 0,
+          "spans": 1138,
+          "coverage": {
+            "150": 0.5804833561331509,
+            "300": 0.814561483508132,
+            "600": 0.9221766225870193
+          }
+        },
+        "structure": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 13306,
+              "predicted": 25339,
+              "gold": 32052,
+              "precision": 0.5251193811910494,
+              "recall": 0.4151379009110196,
+              "f1": 0.46369639838999144
+            },
+            "expected_behavior": {
+              "matched": 4897,
+              "predicted": 12558,
+              "gold": 8652,
+              "precision": 0.38995062908106387,
+              "recall": 0.5659963014331947,
+              "f1": 0.46176331918906177
+            },
+            "reproduction_steps": {
+              "matched": 5687,
+              "predicted": 10639,
+              "gold": 19737,
+              "precision": 0.5345427201804681,
+              "recall": 0.28813902822110754,
+              "f1": 0.374440347642876
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 16,
+          "empty_steps": 106,
+          "review": 0,
+          "spans": 648,
+          "coverage": {
+            "150": 0.44839641282869735,
+            "300": 0.6960024319805441,
+            "600": 0.8919288645690835
+          }
+        },
+        "tfidf": {
+          "fields": {
+            "observed_behavior": {
+              "matched": 22611,
+              "predicted": 34115,
+              "gold": 32052,
+              "precision": 0.6627876300747472,
+              "recall": 0.7054473979782853,
+              "f1": 0.683452476309943
+            },
+            "expected_behavior": {
+              "matched": 4822,
+              "predicted": 10043,
+              "gold": 8652,
+              "precision": 0.48013541770387336,
+              "recall": 0.5573277854831253,
+              "f1": 0.5158598555763573
+            },
+            "reproduction_steps": {
+              "matched": 7890,
+              "predicted": 14419,
+              "gold": 19737,
+              "precision": 0.547194673694431,
+              "recall": 0.39975680194558444,
+              "f1": 0.4619978920248273
+            }
+          },
+          "reports": 200,
+          "negative": 91,
+          "fp": 17,
+          "empty_steps": 96,
+          "review": 0,
+          "spans": 827,
+          "coverage": {
+            "150": 0.48492678725236865,
+            "300": 0.7509753255307291,
+            "600": 0.902974109540457
+          }
+        }
+      },
+      "comparisons": {
+        "rules": {
+          "f1": {
+            "vs": "actions",
+            "delta": 0.10873864195665628,
+            "ci": [
+              0.03668737241268549,
+              0.18479834979344414
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "actions",
+            "delta": 0.13173227947509758,
+            "ci": [
+              0.08014888790825701,
+              0.1832811554532683
+            ],
+            "valid": 2000
+          }
+        },
+        "light": {
+          "f1": {
+            "vs": "tfidf",
+            "delta": 0.17911641648966986,
+            "ci": [
+              0.10754668579064905,
+              0.2534014760815185
+            ],
+            "valid": 2000
+          },
+          "coverage300": {
+            "vs": "tfidf",
+            "delta": 0.06530881086284646,
+            "ci": [
+              0.031201818787251798,
+              0.10196282644705193
+            ],
+            "valid": 2000
+          }
+        }
+      }
+    }
+  }
+}

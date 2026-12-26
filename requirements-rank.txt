@@ -1,0 +1,4 @@
+# For fitting and evaluating rankers. Runtime Qwen needs only the inference extra.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
