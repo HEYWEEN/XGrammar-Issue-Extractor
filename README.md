@@ -25,6 +25,7 @@
   <a href="#实验结果">实验结果</a> ·
   <a href="#证据排名与拒答">证据排名与拒答</a> ·
   <a href="#快速开始">快速开始</a> ·
+  <a href="#项目结构">项目结构</a> ·
   <a href="#实验复现">实验复现</a>
 </p>
 
@@ -413,6 +414,37 @@ PY
 
 还有一种留空原因 `below_span_threshold`，表示整篇通过，但没有单个片段过线。遇到空结果，仍可用阅读建议回查原文。
 
+## 项目结构
+
+```text
+XGrammar-Issue-Extractor/
+├── src/
+│   ├── native/             C++17 语法匹配、解析栈、掩码缓存与 Python 绑定
+│   └── xgrammar_issue/     Python 包与命令行入口
+│       ├── cli.py          命令行入口与批处理
+│       ├── extraction.py   校验输入、切分原文并解析生成结果
+│       ├── inference.py    将语法掩码应用到 Qwen 的候选分数
+│       ├── ranking/        用冻结的 Qwen 给原文片段打分
+│       ├── reading.py      按字符预算返回建议阅读的引文
+│       └── steps/          判断整篇是否有步骤，再结合前后文选段
+├── examples/               本地可运行的 JSONL 样例
+├── scripts/                下载模型和示例报告，导出网站演示数据
+├── benchmarks/             数据划分、掩码重放、分类器训练与评测
+├── results/                运行记录、分类器参数、校验清单与评测结果
+├── tests/                  Python 测试与 C++ 并发测试
+├── docs/                   技术设计、复现实验说明、插图与项目网站
+├── CMakeLists.txt          C++ 核心、Python 绑定与独立测试的构建配置
+└── pyproject.toml          Python 依赖、打包配置与命令行注册
+```
+
+**从哪里开始读源码**
+
+- **论文复现。** 先看 [matcher.cpp](src/native/matcher.cpp) 如何判断一个 token 是否需要查看外层规则，再看 [token_decoder.cpp](src/native/token_decoder.cpp) 如何选择缓存表示、复查未决项并生成掩码。用 [replay_masks.py](benchmarks/replay_masks.py) 对照全词表扫描。
+- **跟一份 Issue 走一遍。** [cli.py](src/xgrammar_issue/cli.py) 逐行读取输入，[extraction.py](src/xgrammar_issue/extraction.py) 组织抽取流程。[evidence.py](src/xgrammar_issue/evidence.py) 先给原文分块，等 [inference.py](src/xgrammar_issue/inference.py) 生成编号后，再按字符位置取回引文。
+- **辅助阅读与拒答。** [ranking](src/xgrammar_issue/ranking) 直接给片段打分。[reading.py](src/xgrammar_issue/reading.py) 先展示排名靠前的片段，[steps](src/xgrammar_issue/steps) 判断哪些片段能作为步骤引用。可以用[同一组样例](examples/triage.jsonl)比较两个入口。
+
+[样例](examples) · [准备脚本](scripts) · [实验与评测](benchmarks) · [结果归档](results) · [测试](tests) · [技术文档](docs)
+
 ## 实验复现
 
 安装测试依赖后，以下命令从归档的计时记录重算系统表，无需下载模型。最后一行没有输出且退出码为 0，表示与仓库保存的结果逐字节一致。
@@ -437,13 +469,9 @@ saved=results/course
 | 召回损失及 530 份报告的补救实验 | [重建保留集并核查](docs/PROJECT_REVIEW.md#四工程收尾与复算) | [诊断结果](results/diagnostics/diagnosis.json) |
 
 <details>
-<summary><strong>代码结构、测试与 C++ 独立构建</strong></summary>
+<summary><strong>测试与 C++ 独立构建</strong></summary>
 
-- [src/native](src/native) 实现字节级语法图、解析栈、缓存与 Python 绑定。
-- [src/xgrammar_issue](src/xgrammar_issue) 处理原文分块、约束推理、引文校验和 CLI。
-- [ranking](src/xgrammar_issue/ranking) 给原文打分，[reading.py](src/xgrammar_issue/reading.py) 按字符预算返回引文，[steps](src/xgrammar_issue/steps) 判断整篇是否有步骤并结合前后文选择片段。
-- [tests](tests) 和 [benchmarks](benchmarks) 中的测试由 pytest 自动发现。公开样例与模型获取脚本在 [scripts](scripts)。
-- [第一阶段验收](docs/COURSE_RESULTS.md#本次工程验收)启用模型后 78 项通过。[当前完整验收](docs/PROJECT_REVIEW.md)包括排名、拒答和召回诊断，启用本地模型后 104 项通过，另有独立的 C++ 并发测试。完整测试需额外安装 `uv pip install -r requirements-rank.txt`，运行 `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`。
+[第一阶段验收](docs/COURSE_RESULTS.md#本次工程验收)启用模型后 78 项通过。[当前完整验收](docs/PROJECT_REVIEW.md)包括排名、拒答和召回诊断，启用本地模型后 104 项通过，另有独立的 C++ 并发测试。完整测试需额外安装 `uv pip install -r requirements-rank.txt`，运行 `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`。
 
 ```bash
 uv pip install '.[style]'

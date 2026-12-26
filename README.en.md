@@ -25,6 +25,7 @@
   <a href="#results">Results</a> ·
   <a href="#ranking-and-abstention">Ranking and abstention</a> ·
   <a href="#quick-start">Quick start</a> ·
+  <a href="#project-structure">Project structure</a> ·
   <a href="#reproducing-the-experiments">Reproduction</a>
 </p>
 
@@ -413,6 +414,37 @@ PY
 
 The other reason for an empty list is `below_span_threshold`. The report passed, but no single span scored high enough. You can still review the original text using the reading suggestions.
 
+## Project structure
+
+```text
+XGrammar-Issue-Extractor/
+├── src/
+│   ├── native/             C++17 matcher, parser stack, mask cache and Python bindings
+│   └── xgrammar_issue/     Python package and CLI
+│       ├── cli.py          CLI and batch processing
+│       ├── extraction.py   Validate input, segment text and resolve generated IDs
+│       ├── inference.py    Apply grammar masks to Qwen scores
+│       ├── ranking/        Score source spans with frozen Qwen features
+│       ├── reading.py      Return excerpts within a character budget
+│       └── steps/          Check the report and select steps in context
+├── examples/               JSONL inputs for local runs
+├── scripts/                Fetch models and reports, export website demo data
+├── benchmarks/             Data splits, mask replay, classifier training and evaluation
+├── results/                Run records, classifier parameters, checksums and metrics
+├── tests/                  Python tests and a C++ concurrency test
+├── docs/                   Design notes, reproduction guides, figures and project site
+├── CMakeLists.txt          Build the C++ core, Python bindings and standalone tests
+└── pyproject.toml          Python dependencies, packaging and CLI registration
+```
+
+**Where to start reading the code**
+
+- **Reproduce the paper.** Start with [matcher.cpp](src/native/matcher.cpp) to see when a token depends on the calling rule. Then follow [token_decoder.cpp](src/native/token_decoder.cpp) through storage selection, deferred checks and mask generation. [replay_masks.py](benchmarks/replay_masks.py) compares the masks with a full vocabulary scan.
+- **Trace one issue.** [cli.py](src/xgrammar_issue/cli.py) reads each record and [extraction.py](src/xgrammar_issue/extraction.py) coordinates extraction. [evidence.py](src/xgrammar_issue/evidence.py) splits the source into blocks. Once [inference.py](src/xgrammar_issue/inference.py) generates IDs, the evidence module retrieves the original quotes and offsets.
+- **Compare reading and abstention.** [ranking](src/xgrammar_issue/ranking) scores spans directly. [reading.py](src/xgrammar_issue/reading.py) shows the highest-ranked excerpts first, while [steps](src/xgrammar_issue/steps) decides which spans to quote as actions. Try both on the [same examples](examples/triage.jsonl).
+
+[Examples](examples) · [Setup scripts](scripts) · [Benchmarks](benchmarks) · [Results](results) · [Tests](tests) · [Documentation](docs)
+
 ## Reproducing the experiments
 
 With the test dependencies installed, recompute the system table directly from archived timing records. This requires no model download. If the final command prints nothing and exits with code 0, the output matches the stored file byte for byte.
@@ -437,13 +469,9 @@ You can recompute stages 2 and 3 from archived scores without running Qwen again
 | Recall loss and the follow-up on 530 reports | [Rebuild and verify the held-out set](docs/PROJECT_REVIEW.md#四工程收尾与复算) | [Diagnostics](results/diagnostics/diagnosis.json) |
 
 <details>
-<summary><strong>Source layout, tests and standalone C++ build</strong></summary>
+<summary><strong>Tests and standalone C++ build</strong></summary>
 
-- [src/native](src/native) implements the byte-level grammar graph, parser stack, cache and Python bindings.
-- [src/xgrammar_issue](src/xgrammar_issue) handles segmentation, constrained inference, quote validation and the CLI.
-- [ranking](src/xgrammar_issue/ranking) scores candidate spans. [reading.py](src/xgrammar_issue/reading.py) returns quotes within a character budget. [steps](src/xgrammar_issue/steps) checks for evidence at the report level and selects spans in context.
-- pytest discovers tests in [tests](tests) and [benchmarks](benchmarks). The [scripts](scripts) directory includes the public issue and model downloaders.
-- The [first-stage checks](docs/COURSE_RESULTS.md#本次工程验收) passed 78 tests with the model enabled. The [full suite](docs/PROJECT_REVIEW.md) includes ranking, abstention and recall diagnostics. All 104 tests passed with a local Qwen model, along with a separate C++ concurrency test. For the full suite, also run `uv pip install -r requirements-rank.txt` and then `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`.
+The [first-stage checks](docs/COURSE_RESULTS.md#本次工程验收) passed 78 tests with the model enabled. The [full suite](docs/PROJECT_REVIEW.md) includes ranking, abstention and recall diagnostics. All 104 tests passed with a local Qwen model, along with a separate C++ concurrency test. For the full suite, also run `uv pip install -r requirements-rank.txt` and then `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`.
 
 ```bash
 uv pip install '.[style]'
