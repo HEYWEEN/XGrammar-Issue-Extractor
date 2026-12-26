@@ -18,6 +18,7 @@
   <a href="#任务与示例">任务与示例</a> ·
   <a href="#方法与实现">方法与实现</a> ·
   <a href="#实验结果">实验结果</a> ·
+  <a href="#证据排名与拒答">证据排名与拒答</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#实验复现">实验复现</a>
 </p>
@@ -33,6 +34,8 @@
 本项目复现了 [XGrammar](https://arxiv.org/abs/2411.15100) 论文第 3.1 节的**自适应 token 掩码缓存**。我们用 C++17 实现语法匹配和掩码生成，在 Python 中接入 Qwen2.5-0.5B-Instruct，并提供处理本地 JSONL 文件的[命令行工具](#快速开始)。系统实验固定模型词表和生成前缀，测量缓存节省的计算量与存储空间。应用实验使用带人工标注的 Docker 缺陷报告，分别评估输出格式、引用位置和字段归类。
 
 我们在两套语法下共重放了 7,291 个前缀。缓存与全词表扫描给出了逐位相同的掩码。与固定位图相比，自适应表示在通用 JSON 和 Issue 两套语法下分别节省了 **70.5%** 和 **84.8%** 的缓存载荷。在 120 份测试报告上，约束解码使结构合格的输出从 **36 份增加到 119 份**，但复现步骤的字符级 F1 只从 0.1228 升到 0.1294。
+
+为了让维护者更快找到复现步骤，我们又做了两组[应用实验](#证据排名与拒答)。在另留的 101 份 Docker 报告上，每份最多读 300 个字符，Qwen 推荐的片段覆盖了 **65.01%** 的步骤标注字符，最强规则覆盖 48.85%，TF-IDF 加结构特征覆盖 53.35%。在 20 个新项目上，我们又加入了整篇判断和邻段选择。误报从 95 份降到 31 份，召回率也从 48.88% 降到 44.63%。需要尽量找全线索时，建议[先看阅读建议](#试用证据排名与拒答)，再回到原文核对。
 
 ## 任务与示例
 
@@ -163,13 +166,52 @@ $$
 
 在全部测试报告中，校正后的步骤精确率为 9.49%，F1 为 0.1667，召回率则从 78.02% 降至 68.72%。召回率下降了 9.30 个百分点，超过[预先设定的 5 个百分点上限](docs/PROGRESSION.md)，因此步骤校正保留为可选功能。纯步骤章节规则在这组比较中取得最高的步骤 F1，但只在 21 份报告里给出结果，召回率为 23.60%。
 
-### 结论
+### 第一阶段小结
 
 在相同的生成前缀上，缓存省去了大部分重复的词表匹配，自适应表示进一步减少了存储这些判断所需的空间。对于 Issue 抽取，最直接的收益是更多输出可以被程序解析并映射回原文。当前版本仍会把诊断输出和预期描述混入复现步骤，尤其容易在报告缺少步骤时给出错误候选。
 
-因此，我们将工具用于整理待核对的候选引文。如果模型同时选中了开头提到的启动容器和查看日志两条命令，维护者可以根据字符位置回到原文，结合命令前后的描述判断哪一条触发了故障。现有评估只覆盖 Docker 语料。要判断工具能否实际减少阅读量，还需要固定展示给维护者的字符数，比较不同方法覆盖了多少关键操作，并记录维护者完成核查的时间。
+因此，我们将工具用于整理待核对的候选引文。如果模型同时选中了开头提到的启动容器和查看日志两条命令，维护者可以根据字符位置回到原文，结合命令前后的描述判断哪一条触发了故障。首轮评估只覆盖 Docker 语料。
 
 [完整结果与配对区间](docs/COURSE_RESULTS.md) · [系统计时](results/course/system.json) · [应用指标](results/course/test.json) · [历史实验](docs/RESULTS.md)
+
+## 证据排名与拒答
+
+在 [Docker 报告 18469](docs/EVIDENCE_RESULTS.md#1-为什么两种用法的结论不同) 中，用户把触发故障的操作写在第 5,454 个字符附近。每种方法都只能给维护者看 300 个字符。五种规则和 TF-IDF 都错过了这段，Qwen 找到了全部 190 个步骤标注字符。但要求模型直接选出可以填进步骤栏的原文时，它只命中了其中 62 个字符。
+
+这让我们把任务拆成两个问题。**先读哪里**取决于片段的相对顺序，**能否引用**还需要判断证据是否充分。下图用一份简化的报告展示两种用法。两者都冻结 Qwen，每个窗口只做一次前向计算，直接读取隐藏层表示，无需生成编号。前面的掩码缓存只用于约束生成。
+
+![上方按分数推荐最多 300 个字符。下方先判断整篇报告，再结合邻段选出步骤，任一环节证据不足时都能留空。](docs/figures/evidence-ranking.svg)
+
+### 第二阶段，先读哪些句子
+
+我们用 823 份报告的人工标注训练三个线性分类器，在开发集选定 Qwen 第 24 层表示和结构特征的组合。在另留的 301 份报告上，我们用两项指标衡量效果。**步骤 F1** 根据达到阈值的引文计算。**阅读覆盖率**按阈值筛选前的顺序，每份最多取 300 个字符，计算其中覆盖的步骤标注字符占全部步骤标注字符的比例。规则和轻量模型分别取各项得分最高的对照。
+
+| 留出项目 | 最强规则的步骤 F1 | Qwen 步骤 F1 | 规则覆盖率 | 轻量模型覆盖率 | Qwen 覆盖率 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Docker，101 份 | 0.3048 | 0.4463 | 48.85% | 53.35% | 65.01% |
+| Firefox，100 份 | 0.5916 | 0.6440 | 58.94% | 71.78% | 78.00% |
+| WordPress Android，100 份 | 0.5551 | 0.6357 | 86.57% | 82.35% | 88.53% |
+
+Docker 上，Qwen 的覆盖率比最强规则高 **16.16 个百分点**，比使用相同标注的最强轻量模型高 **11.66 个百分点**，两项差值的配对 95% 区间均高于零。自动选段的步骤召回率只有 41.10%，40 份无步骤标注的报告中有 13 份误报。阅读覆盖率衡量有限篇幅内能看到多少线索，真人核查耗时尚未测量。
+
+[论文与实验设计](docs/EVIDENCE_PLAN.md) · [排名结果与反例](docs/EVIDENCE_RESULTS.md) · [使用与复算](docs/EVIDENCE_REPRODUCTION.md)
+
+### 第三阶段，什么时候把步骤留空
+
+如果整份报告只写了报错信息，即使能给所有句子排出先后，也可能没有一句适合填进步骤栏。报告分类器汇总第 16 层和第 24 层的打分，同时考虑章节、列表和相邻片段提供的线索。整篇证据不足时步骤留空，通过后再结合上下文逐段筛选。实际行为和预期行为沿用第二阶段的结果。
+
+箭头左侧是原排名器，右侧是加入报告判断和邻段选择后的结果。误报的分母是没有步骤标注的报告数。对多段报告，每个标注区间至少覆盖一半才算全部找回。
+
+| 数据 | 步骤精确率 | 步骤召回率 | 步骤 F1 | 无步骤误报 | 多段标注全部找回 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Docker，101 份回归 | 48.83% → 54.34% | 41.10% → 50.62% | 0.4463 → 0.5241 | 13/40 → 7/40 | 8/28 → 10/28 |
+| 20 个新项目，785 份 | 58.51% → 61.47% | 48.88% → 44.63% | 0.5326 → 0.5171 | 95/333 → 31/333 | 52/219 → 64/219 |
+
+在 20 个新项目上，无步骤误报率从 28.53% 降到 **9.31%**。精确率点估计提高了 2.96 个百分点，配对 95% 区间包含零。召回率下降了 4.25 个百分点，两组都未达到预设的 60% 召回线。报告级拒答因此保留为可选功能，默认命令继续使用约束生成。
+
+**漏掉了哪些操作？** [召回诊断](docs/PROJECT_REVIEW.md)发现，净损失集中在只有一段步骤标注、又没识别到章节或列表的报告。即使关闭整篇拒答，保持片段阈值不变，召回率也只有 55.14%。我们又在 Firefox 和 WordPress Android 的 530 份未用报告上验证了[保留一条高分证据的方案](docs/RECALL_CHECK.md)。召回率提高 1.74 个百分点，精确率点估计下降 0.16 个百分点，未满足精确率不降的条件。这项实验只保留在评测脚本中。
+
+[使用与复算](docs/STEP_REPRODUCTION.md) · [逐项目结果与失败案例](docs/STEP_RESULTS.md) · [验收标准](docs/STEP_PLAN.md)
 
 ## 快速开始
 
@@ -222,7 +264,7 @@ PY
 安装推理依赖，下载并校验约 1 GB 的 Qwen2.5-0.5B-Instruct 权重。已有相同版本的本地模型时，可以跳过下载并替换 `--model-dir`。
 
 ```bash
-uv pip install 'torch==2.10.0' '.[inference,test,benchmark]'
+uv pip install 'torch==2.10.0' 'numpy==2.5.5' '.[inference,test,benchmark]'
 .venv/bin/python scripts/fetch_qwen.py models/Qwen2.5-0.5B-Instruct
 .venv/bin/xgrammar-issue --model-dir models/Qwen2.5-0.5B-Instruct \
   --input examples/issues.jsonl --output results/raw/example.jsonl --device auto
@@ -291,6 +333,57 @@ XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q
 
 </details>
 
+### 试用证据排名与拒答
+
+先完成[推理依赖安装与模型下载](#用-qwen-抽取示例报告)，后续命令在 CPU 上运行。仓库已提供[分类器参数](results/ranking)和[步骤选择参数](results/steps/parameters.json)，无需重新训练。下面三份[自编样例](examples/triage.jsonl)用于演示，未计入实验。
+
+**先读一份报告。** 下面的命令把第一条样例的正文存成 Markdown。也可以把 `--input` 换成自己的 UTF-8 正文。
+
+```bash
+model=models/Qwen2.5-0.5B-Instruct
+out=$(mktemp -d)
+.venv/bin/python - <<'PY' > "$out/issue.md"
+import json
+
+with open("examples/triage.jsonl", encoding="utf-8") as stream:
+    print(json.loads(next(stream))["body"], end="")
+PY
+.venv/bin/python -m xgrammar_issue.reading --input "$out/issue.md" --budget 300 \
+  --model-dir "$model" --head results/ranking/qwen24_structure.npz
+```
+
+`reading_order` 最先列出 `Click Export and choose CSV.`，然后才是 `Open a saved report.`。这是核查顺序。要还原操作顺序，请看原文坐标。最后一段可能在 300 个字符处截断，输出会标记 `partial`。
+
+**批量比较自动抽取。** 在同一个终端继续运行。两次推理共用 JSONL 输入，各自写入新文件。下面只打印步骤，完整结果保留三个字段和原文坐标。
+
+```bash
+.venv/bin/python -m xgrammar_issue.ranking --model-dir "$model" \
+  --head results/ranking/qwen24_structure.npz \
+  --input examples/triage.jsonl --output "$out/ranked.jsonl"
+.venv/bin/python -m xgrammar_issue.steps --model-dir "$model" \
+  --base results/ranking --parameters results/steps/parameters.json \
+  --input examples/triage.jsonl --output "$out/steps.jsonl"
+
+.venv/bin/python - "$out/ranked.jsonl" "$out/steps.jsonl" <<'PY'
+import json
+import sys
+
+for path in sys.argv[1:]:
+    with open(path, encoding="utf-8") as stream:
+        for row in map(json.loads, stream):
+            quotes = [span["text"] for span in row["reproduction_steps"]]
+            print(row["id"], row.get("step_decision", "ranking"), quotes)
+PY
+```
+
+| 样例 | 原排名器 | 加入报告判断和邻段选择后 |
+| --- | --- | --- |
+| `export-blank` | 找到打开报告、导出 CSV 和打开下载文件三步 | `selected`，保留三步，按原文顺序返回 |
+| `export-trace` | 把查看日志的命令当成了触发操作 | `below_report_threshold`，排除了这条误报 |
+| `export-one` | 找到点击导出后窗口关闭的描述 | `below_report_threshold`，漏掉了这条操作 |
+
+还有一种留空原因 `below_span_threshold`，表示整篇通过，但没有单个片段过线。遇到空结果，仍可用阅读建议回查原文。
+
 ## 实验复现
 
 安装测试依赖后，以下命令从归档的计时记录重算系统表，无需下载模型。最后一行没有输出且退出码为 0，表示与仓库保存的结果逐字节一致。
@@ -306,13 +399,22 @@ saved=results/course
 
 重新测量性能时，可以分别运行[掩码重放](benchmarks/replay_masks.py)、[冷启动计时](benchmarks/capture_issues.py)和[应用评测](benchmarks/study_issues.py)。复现说明列出了线程设置、运行顺序和输出预算。两轮草稿生成仅作为研究对照，日常使用的 CLI 保持单轮生成。
 
+后两阶段可直接用归档分数复算，无需重新运行 Qwen。按下表顺序准备数据，三个步骤共用同一临时目录。
+
+| 复算范围 | 操作说明 | 归档 |
+| --- | --- | --- |
+| 301 份报告的三字段排名与阅读覆盖率 | [重建数据并复算排名](docs/EVIDENCE_REPRODUCTION.md#只复算指标无需模型) | [排名结果](results/ranking/results.json) |
+| Docker 回归和 20 个新项目的拒答结果 | [生成新划分并复算](docs/STEP_REPRODUCTION.md#离线复算) | [步骤结果](results/steps/results.json) |
+| 召回损失及 530 份报告的补救实验 | [重建保留集并核查](docs/PROJECT_REVIEW.md#四工程收尾与复算) | [诊断结果](results/diagnostics/diagnosis.json) |
+
 <details>
 <summary><strong>代码结构、测试与 C++ 独立构建</strong></summary>
 
 - [src/native](src/native) 实现字节级语法图、解析栈、缓存与 Python 绑定。
 - [src/xgrammar_issue](src/xgrammar_issue) 处理原文分块、约束推理、引文校验和 CLI。
+- [ranking](src/xgrammar_issue/ranking) 给原文打分，[reading.py](src/xgrammar_issue/reading.py) 按字符预算返回引文，[steps](src/xgrammar_issue/steps) 判断整篇是否有步骤并结合前后文选择片段。
 - [tests](tests) 和 [benchmarks](benchmarks) 中的测试由 pytest 自动发现。公开样例与模型获取脚本在 [scripts](scripts)。
-- 该版本的[干净环境验收](docs/COURSE_RESULTS.md#本次工程验收)记录了仅测试依赖下 69 项通过、3 项跳过，补齐推理和基准依赖并启用模型后 78 项通过。另有独立的 C++ 并发测试。
+- [第一阶段验收](docs/COURSE_RESULTS.md#本次工程验收)启用模型后 78 项通过。[当前完整验收](docs/PROJECT_REVIEW.md)包括排名、拒答和召回诊断，启用本地模型后 104 项通过，另有独立的 C++ 并发测试。完整测试需额外安装 `uv pip install -r requirements-rank.txt`，运行 `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`。
 
 ```bash
 uv pip install '.[style]'
