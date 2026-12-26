@@ -52,8 +52,8 @@ function animate(node, keys, duration, delay = 0) {
 function openPanel(index) {
   stopPlayback();
   all("#lab article").forEach((panel, i) => panel.hidden = i !== index);
-  $("#figure").href = "figures/" + ["cache-mechanism", "stack-recheck", "method-overview"][index] + ".svg";
-  if (index === 1) traceStack();
+  $("#figure").href = "figures/" + ["method-overview", "cache-mechanism", "stack-recheck"][index] + ".svg";
+  if (index === 2) traceStack();
   markSection();
 }
 choices("#lab .tools", openPanel);
@@ -63,24 +63,25 @@ function follow(index) {
   all("#lab .tools button")[index].focus({ preventScroll:true });
   $("#lab").scrollIntoView({ block:"start" });
 }
+$("#to-cache").onclick = () => follow(1);
 $("#to-stack").onclick = () => {
   paint("#caller", 0);
   recheck(0);
-  follow(1);
+  follow(2);
 };
 $("#to-decode").onclick = () => {
   cursor = frames.findIndex(frame => tokens[frame.pick] === "]}");
   decode();
-  follow(2);
+  follow(0);
 };
 
 // Only ordinary tokens have keycaps. The extra EOS bit counts toward bitmap size.
 const cache = EXAMPLE.cache;
 const names = ["拒绝", "接受", "未决"];
 const prompts = [
-  "数组的一项刚写完，只有少数分隔符能直接接上。试着换一个语法位置。",
-  "字符串里可以接上大部分普通文本。这次只记录少量不能接上的 token 就够了。",
-  "整数中途允许接数字，许多其他字符会被拒绝。逐个存编号要花更多空间。"
+  "Qwen 词表有 151,643 个普通 token。与其每步重查，不如先存下同一语法位置能确定的判断。这里用 96 个键演示，黄色键可以直接接受。",
+  "在字符串内，绝大多数普通文本都能接上。只有两个键能直接判定为拒绝，存这两个编号就够了。蓝色键留到生成时再判断。",
+  "整数可以接数字，却不能接许多其他字符。两种列表都很长，这时给每个 token 分配一个二进制位更省空间。"
 ];
 let preset, states;
 let zoomed = false, half = 0;
@@ -191,7 +192,7 @@ function drawKeyboard() {
   const pending = u * cache.id_bytes;
   $("#formula").textContent = rows[winner].firstElementChild.textContent + " " + bytes[winner] + " B ＋ 未决 " + pending + " B";
   $("#total").textContent = (bytes[winner] + pending) + " B";
-  $("#pending").textContent = "96 个普通 token 加一个结束符，共 97 位。蓝色未决键单独存编号，等到解码时再用完整栈复查。";
+  $("#pending").textContent = "每个编号占 4 字节。位图连同结束符共 97 位，占 13 字节。三种表示都要另存蓝色未决键的编号。";
 }
 choices("#preset", selectPreset);
 $("#reset").onclick = () => selectPreset(preset);
@@ -258,7 +259,7 @@ function decode() {
   $("#status").textContent = done ? "会话已结束。EOS 不写入 JSON。" : cursor === 4
     ? "整个对象已闭合，此时才能接受结束符 EOS。"
     : cursor === 3 ? "复现步骤是最后一个字段，]} 通过完整栈复查。屏蔽 x 后，它的分数最高。"
-    : "x 的分数最高，但语法不允许。接受黄色行的 token 后，会话才向前推进。";
+    : "掩码把 x 的分数改为 −∞，它就不会被选中。模型从允许的候选中选分数最高的一个，标在黄色行。";
 }
 function stopPlayback() {
   clearInterval(playback);
@@ -304,16 +305,21 @@ const sourceRows = EXAMPLE.lines.map(([line], i) => {
   $("#source").append(row);
   return row;
 });
-const fieldButtons = fields.map(name => {
+const labels = ["实际行为", "预期行为", "复现步骤"];
+const fieldButtons = fields.map((name, index) => {
   const button = document.createElement("button");
-  button.append('"' + name + '":', document.createElement("b"));
+  const fieldName = document.createElement("span");
+  const meaning = document.createElement("small");
+  meaning.textContent = labels[index];
+  fieldName.append(meaning, name);
+  button.append(fieldName, document.createElement("b"));
   $("#json").append(button);
   return button;
 });
 function evidence(sentence = null) {
   sourceId = sentence;
   const ids = [[1],[],refined ? [1,2] : [2,3]];
-  const labels = ["实际行为", "预期行为", "复现步骤"];
+  $("#case-title").textContent = refined ? "校正后，步骤改为第 1、2 句" : "Qwen 把第 2、3 句当成了步骤";
   const matches = labels.filter((_, i) => ids[i].includes(sentence));
   const selected = sentence ? [sentence] : ids[field];
   const reverse = matches.length ? "被归入" + matches.join("和") + "。" : "没有被任何字段引用。";
@@ -322,7 +328,7 @@ function evidence(sentence = null) {
     : "点选原文，看看它被分到了哪个字段。";
   fieldButtons.forEach((button, i) => {
     button.setAttribute("aria-pressed", sentence ? ids[i].includes(sentence) : field === i);
-    button.lastElementChild.textContent = "[" + ids[i].join(", ") + "]" + (i === 2 ? "" : ",");
+    button.lastElementChild.textContent = "[" + ids[i].join(", ") + "]";
   });
   sourceRows.forEach((line, i) => {
     line.classList.toggle("mark", selected.includes(i + 1));
@@ -345,8 +351,8 @@ function evidence(sentence = null) {
   ][sentence - 1] : [
     "第 1 句是创建报告的操作。真正的乱码在第 4 句。步骤校正不会改动这个字段。",
     "模型漏掉了第 3 句。用户希望下载时保留原文件名。步骤校正也不会补上它。",
-    refined ? "程序直接取步骤章节里的第 1、2 句，只改这个字段。它复用同一次模型输出，无需重新生成。"
-      : "JSON 格式正确，编号也都存在。不过第 3 句是用户的预期。试试开启步骤校正。"
+    refined ? "程序取步骤章节里的两句操作，复用同一次生成结果。实际行为仍然选错，预期行为依旧为空。"
+      : "复现需要先创建报告，再导出 CSV，对应第 1、2 句。第 3 句只说文件名应该保留。试试步骤校正。"
   ][field];
 }
 choices("#refine", i => { refined = i === 1; evidence(sourceId); });
@@ -359,7 +365,7 @@ function measurements(i) {
   const percent = document.createElement("strong");
   percent.textContent = saving + "%";
   $("#saving").replaceChildren("与统一使用位图相比，自适应表示节省了 ", percent, " 的缓存载荷。");
-  $("#replay").textContent = "重放 " + data.count.toLocaleString("en-US") + " 个前缀，两种缓存的掩码都与全词表扫描逐位一致。";
+  $("#replay").textContent = "在 " + data.count.toLocaleString("en-US") + " 个前缀上，平均耗时从全扫描的 " + data.scan[1].toFixed(3) + " ms 降至自适应缓存的 " + data.adaptive[1].toFixed(3) + " ms。两种缓存耗时接近。";
   const bars = all("#chart > div");
   $("#timing").replaceChildren();
   for (const [mode, label] of [["scan","全词表扫描"],["fixed","固定位图"],["adaptive","自适应缓存"]]) {

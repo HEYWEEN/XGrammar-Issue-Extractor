@@ -220,10 +220,10 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
 #reverse { min-height:1.7em; margin:14px 0 0; border-top:1.5px dashed #c4c4e4; padding-top:11px }
 #source .mark b { color:white; background:var(--blue); border-color:var(--ink) }
 .evidence { min-width:0 }
-#json { display:grid; gap:6px; margin:19px 0 10px; padding:14px; border-radius:17px; border:var(--line); background:var(--ink); font:16px/1.65 var(--mono); color:white }
-#json:before { content:"{" }
-#json:after { content:"}" }
-#json button { display:flex; align-items:center; justify-content:space-between; gap:5px; border-radius:8px; padding:8px 14px; text-align:left }
+#json { display:grid; gap:4px; margin:19px 0 10px; padding:14px; border-radius:17px; border:var(--line); background:var(--ink); font:16px/1.65 var(--mono); color:white }
+#json:before { content:"JSON 字段与原文编号"; padding:0 14px 6px; color:#ccd1ff; font:600 14px/1.5 system-ui }
+#json button { display:flex; align-items:center; justify-content:space-between; gap:5px; border-radius:8px; padding:6px 14px; text-align:left }
+#json button small { display:block; font:600 14px/1.35 system-ui; margin-bottom:2px }
 #json button:hover { background:#36385d }
 #json button[aria-pressed=true] { background:var(--yellow); color:var(--ink); font-weight:700 }
 #json button[aria-pressed=false] b { color:var(--yellow) }
@@ -243,9 +243,66 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
 .finding b { display:block; font-size:18px; margin-bottom:6px }
 .foot { padding:23px 0; flex-wrap:wrap }
 .foot div { gap:20px; font-size:15px }
+/* Keep the report, the decoding demonstration and the measurements distinct. */
+.bridge,.scope { display:flex; gap:32px; align-items:center }
+.bridge { margin:32px 0 0; padding:20px 26px; background:#fff2bd; border:2px solid var(--ink); border-radius:16px; justify-content:space-between }
+.bridge b { font-size:20px }
+.bridge p { margin-top:3px }
+.bridge .button { font-size:16px; padding:10px 18px }
+.scope { font-size:16px; align-items:stretch; gap:24px; margin:4px 0 25px }
+.scope p { flex:1 }
+.scope p+p { border-left:2px dashed #b6b2ca; padding-left:24px }
+.scope a,.verify a,.finding a { color:#3443b0; text-decoration:underline; text-underline-offset:4px; font-weight:650 }
+#decode .path-link { margin-top:9px }
+#decode .actions { margin-bottom:0 }
+#decode p.note { margin-top:16px }
+#lab .console { background-color:#fffcf4 }
+.summary { margin-bottom:25px; padding-bottom:22px; border-bottom:2px dashed #c6c8df }
+.summary h3 { margin-bottom:6px }
+.measure h3 { font-size:clamp(19px,1.7vw,24px) }
+.finding { margin-top:30px; padding:22px 26px; background:#fff4c7 }
+.finding p+p { margin-top:12px }
+.finding strong { font-weight:800 }
+.quality { width:100%; text-align:center; font-variant-numeric:tabular-nums; background:var(--cream); border-spacing:0; box-shadow:0 0 0 2px var(--ink); border-radius:12px; overflow:hidden; margin:18px auto 14px }
+.quality thead { background:#e5e7ff }
+.quality th,.quality td { padding:8px; line-height:1.5; width:22% }
+.quality th:first-child { width:34%; text-align:left; padding-left:18px }
+.quality tbody th { font-weight:550 }
+.quality td,.quality tbody th { border-top:1px solid #d6d4e6 }
+.quality strong { background:var(--yellow); padding:1px 6px; border-radius:4px }
+.quality td { font-family:var(--mono) }
+.verify { margin-top:28px; background:var(--cream); border:2px solid var(--ink); border-radius:14px }
+.verify summary { padding:14px 20px; font-weight:700; cursor:pointer }
+.verify div { padding:2px 20px 20px }
+.verify p+p { margin-top:12px }
+@media(max-width:920px) {
+  .scope,.bridge { flex-direction:column; gap:12px; align-items:start }
+  .scope,.bridge { max-width:680px; margin-inline:auto }
+  .scope p+p { padding:0; border:0 }
+}
+@media(max-width:760px) {
+  .bridge { padding:16px; margin-top:24px }
+  .bridge .button { font-size:15px; margin-bottom:3px }
+  .bridge b { font-size:18px }
+  .finding { margin-inline:-2%; padding:15px 11px }
+  .quality { font-size:14px }
+  .quality th,.quality td { padding:8px 2px; width:21% }
+  .quality th { text-wrap:balance }
+  .quality th:first-child { padding-left:6px; width:37% }
+  .quality strong { padding:1px 2px }
+  .quality td { font-size:13px }
+  .verify summary { padding:12px 14px }
+  .verify div { padding:3px 15px 15px }
+}
 @media(min-width:921px) and (max-height:780px) {
   .intro { padding:27px 0 }
-  #lab { padding-top:38px }
+  #case { padding-top:38px }
+  #lab { padding-top:30px }
+  #lab .section-head { margin-bottom:18px }
+  #lab .scope { margin-bottom:18px }
+  #lab .console { padding-block:26px }
+  #decode pre { margin:14px 0; padding:14px 19px; line-height:1.6 }
+  #progress { margin-bottom:14px }
 }
 @media(max-width:1120px) {
   .wrap { width:91% }
@@ -318,7 +375,6 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
   .console { border-radius:17px; padding:30px 5% 26px; box-shadow:3px 4px var(--ink) }
   .measure { grid-template-columns:1fr }
   .measure p:not(.note) { min-height:0 }
-  .finding { padding:14px 17px }
   .below { flex-wrap:wrap; gap:8px }
   #results .below { justify-content:center; text-align:center }
   .foot { flex-direction:column; gap:12px; padding:20px 0 }
