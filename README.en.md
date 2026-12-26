@@ -19,6 +19,7 @@
 | **Chengyao Li**<br>241098131 | Reviewed bug report extraction and quality assessment. Compared datasets and annotations, then defined the three fields, rule baselines and metrics. | Reconstructed BEE reports, mapped character spans and split the data. Computed field scores and paired confidence intervals. Documented errors and reproduction steps. |
 
 <p align="center">
+  <a href="#motivation">Motivation</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#worked-example">Example</a> ·
   <a href="#how-it-works">Method</a> ·
@@ -29,13 +30,17 @@
   <a href="#reproducing-the-experiments">Reproduction</a>
 </p>
 
+## Motivation
+
+GitHub issues often mix the actions that triggered a bug with the steps the reporter took to investigate it. We wanted a language model to distinguish the two and organize the original passages into JSON for batch processing and manual review. We chose to reproduce XGrammar’s adaptive token mask cache to study how to enforce that structure while reducing the cost of repeated vocabulary scans.
+
 ## Overview
 
 We reproduced the **adaptive token mask cache** from Section 3.1 of [XGrammar](https://arxiv.org/abs/2411.15100) in C++17 and integrated Qwen2.5-0.5B-Instruct in Python. The [command-line tool](#quick-start) extracts steps to reproduce, observed behavior and expected behavior from GitHub issues. Each excerpt includes its character offsets in the original report.
 
 At every step of JSON generation, the decoder must determine which tokens the grammar allows. Scanning over 150,000 Qwen tokens repeats many of the same checks. We cache decisions that a single rule can settle and recheck only the candidates that depend on surrounding rules. Across 7,291 replayed prefixes, the cached masks matched a full vocabulary scan bit for bit. For the Issue grammar, mean time per mask fell from **22.748 ms to 0.748 ms**. Compared with fixed bitmaps, adaptive storage cut cache payload by **70.5% for JSON** and **84.8% for the Issue grammar**.
 
-Bug reports often mix instructions with errors and logs. To preserve the wording of each passage, the program numbers the blocks, asks Qwen to return only the IDs in three JSON fields and looks up the original text. On 120 Docker reports, 36 outputs matched the required structure with prompting alone. Constrained decoding raised that count to **119**.
+The program numbers the source blocks, asks Qwen to assign their IDs to three fields and retrieves the corresponding text. On 120 Docker reports, 36 outputs matched the required structure with prompting alone. Constrained decoding raised that count to **119**.
 
 Steps to reproduce can be scattered throughout a report. To locate these actions, we trained an [evidence ranker](#ranking-and-abstention) on frozen Qwen representations and structural features such as headings and lists. On a separate set of 101 Docker reports, the ranker achieved a character-level F1 of **0.4463** for steps to reproduce. The best of five rules scored **0.3048** on the same reports.
 
