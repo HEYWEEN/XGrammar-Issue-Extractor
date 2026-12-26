@@ -1,0 +1,168 @@
+/* The navigation and existing decoder share the paper palette in style.css. */
+.language {
+  border:2px solid var(--ink);
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  background:var(--violet);
+  font:700 15px/1 var(--round);
+  flex:none;
+  transform:rotate(-5deg);
+}
+.language:hover { background:var(--yellow); transform:rotate(4deg) }
+.bar nav { margin-right:auto; margin-left:auto; white-space:nowrap }
+html:lang(en) #json::before { content:"JSON fields and source IDs" }
+.casework > *, .experiment > *, .measure > * { min-width:0 }
+#reading .report .row { font-size:17px }
+#length { font:600 14px var(--mono) }
+#document-map { width:100%; display:block; margin:19px auto 15px }
+.file-map { --mint:#62d5b5; --sky:#8292f8 }
+#document-map .text { fill:#dadaec }
+#document-map .shown { fill:var(--sky) }
+#document-map .gold { fill:var(--yellow); stroke:var(--ink) }
+#document-map .overlap { fill:var(--mint); stroke:var(--ink) }
+.map-key { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; font-weight:600 }
+.map-key span { display:flex; align-items:center; gap:6px }
+.map-key span::before {
+  content:"";
+  width:17px;
+  height:10px;
+  border-radius:3px;
+  background:var(--sky);
+}
+.map-key span:nth-child(2)::before { background:var(--yellow); border:1.5px solid }
+.map-key span:last-child::before { background:var(--mint); border:1.5px solid }
+#map-caption,.input-report p { padding-top:12px; margin-top:14px; border-top:2px dashed #ccd }
+#order { margin-top:14px }
+.budget-line { font-weight:650; margin-top:18px }
+#budget-label { font:700 19px var(--round); padding:1px 8px; background:var(--yellow); border-radius:5px }
+#budget { width:100%; accent-color:var(--blue); margin:5px 0 0; height:23px; cursor:pointer }
+#budget:disabled { cursor:auto }
+.scale { color:var(--muted); font:14px var(--mono) }
+#hit-count { font-size:18px; font-weight:700; margin-top:15px }
+.checklist { list-style:none; padding:0; margin:7px 0 13px }
+.checklist li {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:5px 0;
+  border-bottom:2px dotted #cccde7;
+}
+.checklist b {
+  display:grid;
+  place-items:center;
+  width:23px;
+  height:23px;
+  border:1.7px solid;
+  border-radius:7px;
+  background:var(--cream);
+  flex:none;
+  font:800 16px/1 system-ui;
+}
+.rank-tag {
+  margin-left:auto;
+  padding:3px 6px;
+  border-radius:6px;
+  background:#d5dbff;
+  color:#303d9b;
+  font:700 13px var(--mono);
+}
+.checklist small { font:600 14px var(--mono); min-width:5ch; text-align:right }
+.complete b { background:#82e5c5 }
+.partial b { background:var(--yellow) }
+.auto-check { display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer }
+.auto-check input { accent-color:var(--blue); width:18px; height:18px; flex:none; margin:0 }
+#annotation { margin:7px 0 0 }
+.samples { margin-bottom:24px }
+#sample-body {
+  white-space:pre-wrap;
+  line-height:1.55;
+  max-height:28em;
+  overflow:auto;
+  font-size:15px;
+  padding-right:6px;
+}
+#sample-body mark { background:#ffe575; color:inherit }
+.decision { margin-top:16px; background:var(--cream); border:var(--line); border-radius:15px; padding:13px 17px }
+.decision b { display:block; color:#404dba; margin-bottom:3px }
+.decision + .decision { background:#e6f9ee }
+#reading .below { flex-wrap:wrap }
+.results-head { margin-bottom:17px }
+.results-head h3 { margin:0 }
+.results-head .switch { flex:none }
+#rank-plot,#cold-plot { display:grid; gap:13px; margin:20px 0 }
+#cold-plot { grid-template-columns:repeat(2,1fr); gap:5% }
+.cold .row b,#rank-plot b { font:700 16px var(--mono); margin:0 }
+#cold-plot .row,#rank-plot .row { margin-bottom:4px }
+#cold-plot > :first-child i,#rank-plot > :not(:last-child) i { background:#9faaff }
+#cold-plot > :last-child i { background:#82e5c5 }
+#rank-plot > :last-child { font-weight:750 }
+.plot-options { margin-top:16px; flex-wrap:wrap; gap:8px }
+#gate-table .quality th { width:33% }
+#format-table,#gate-table { margin:20px 2px 13px }
+#gate-table .quality tbody tr:nth-child(4) { background:#fff4c7 }
+#format-table .quality tbody tr:nth-child(2) { background:#fff4c7 }
+#results .below a { white-space:nowrap }
+#results .below span { margin-right:auto }
+@media (max-width:1080px) {
+  .bar nav { gap:17px; font-size:15px }
+  .bar { gap:12px }
+  .bar .github { padding:8px 11px }
+  .tools button { white-space:nowrap }
+}
+@media (max-width:960px) {
+  .bar .github { font-size:0; gap:0; padding:7px }
+  .github .ico { width:21px; height:21px }
+  .language { width:36px; height:36px; font-size:14px }
+  .casework { row-gap:32px }
+  #reading .below,.samples { max-width:680px; margin-inline:auto }
+  .results-head,.samples { flex-wrap:wrap }
+}
+@media (max-width:760px) {
+  .language { margin-left:auto }
+  .bar .github { margin-left:0 }
+  .bar nav { white-space:normal }
+  .results-head,.samples { gap:12px }
+  #cold-plot { grid-template-columns:1fr; gap:10px }
+  #results .below span { flex-basis:100%; margin:0 }
+  #results .below { column-gap:24px }
+  #sample-body { max-height:none }
+  .map-key { gap:5px 12px; font-size:13px }
+  #modes { display:grid; grid-template-columns:repeat(2,1fr); width:min(100%,400px) }
+  #refine { width:min(100%,400px) }
+  #refine button { flex:1; padding-inline:4px }
+  #reading .report .row { gap:6px; font-size:15px }
+  #length { font-size:12px }
+  #reading .below { justify-content:center; column-gap:14px }
+  #hit-count { font-size:17px }
+  .checklist li { font-size:15px }
+  #results .switch { max-width:100% }
+  #results .switch button { white-space:normal }
+  .quality th { overflow-wrap:normal }
+  .quality td { white-space:nowrap }
+}
+@media (max-width:420px) {
+  .bar { gap:8px }
+  .bar .menu { width:29px }
+  #projects button { font-size:13px; padding:5px }
+  #refine button { font-size:14px }
+  .map-key span { gap:4px }
+  .map-key span::before { width:12px; height:9px }
+  .legend { gap:2cqw }
+  #lab .tools button { white-space:normal }
+}
+@media (max-width:360px) {
+  .bar .brand img:last-child { width:82px }
+  .bar .brand img:first-child { width:35px }
+  .tools button { font-size:13px }
+  #lab .tools button { font-size:13px }
+  #format-table .quality td { font-size:12px }
+  #format-table .quality th { font-size:12px }
+  html:lang(en) #format-table th:first-child { width:32%; font-size:11px }
+  html:lang(en) #format-table th:nth-child(2) { width:24% }
+  .checklist li { gap:6px }
+  .legend span { font-size:12px }
+  #json { font-size:12px }
+  .switch button { padding:5px; font-size:13px }
+  #reading .report .row { flex-wrap:wrap }
+}

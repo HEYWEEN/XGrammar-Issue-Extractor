@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><img src="docs/figures/logo-horizontal.svg" width="430" alt="XGrammar Issue Extractor"></a>
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/?lang=en"><img src="docs/figures/logo-horizontal.svg" width="430" alt="XGrammar Issue Extractor"></a>
 </p>
 
 <h1 align="center">Reproducing XGrammar’s Adaptive Mask Cache<br>for Evidence Extraction from GitHub Issues</h1>
@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="README.md"><img src="docs/badges/read-in-chinese.svg" alt="切换到简体中文" height="22"></a>
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><img src="docs/badges/website-en.svg" alt="Project website and live demo (in Chinese)" height="22"></a>
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/?lang=en"><img src="docs/badges/website-en.svg" alt="Project website and live demo" height="22"></a>
 </p>
 
 | Team member and student ID | Research and design | Implementation and evaluation |
@@ -82,13 +82,13 @@ The [command-line tool](#extract-example-issues-with-qwen) looks up each ID in t
   <strong>Figure 1.</strong> Qwen treats the expected outcome in block 3 as an action. Section refinement retrieves blocks 1 and 2 under <code>Steps to reproduce</code>.
 </p>
 
-The record has `status` set to `ok` because the structure is valid and every ID resolves to text. Qwen still assigned block 1, the action of creating a report, to observed behavior. The `--refine-steps` option changes only the steps field and leaves both behavior fields as Qwen generated them. [Compare the source and output online ↗](https://heyween.github.io/XGrammar-Issue-Extractor/#case)
+The record has `status` set to `ok` because the structure is valid and every ID resolves to text. Qwen still assigned block 1, the action of creating a report, to observed behavior. The `--refine-steps` option changes only the steps field and leaves both behavior fields as Qwen generated them. [Compare the source and output online ↗](https://heyween.github.io/XGrammar-Issue-Extractor/?lang=en#case)
 
 ## How it works
 
 ### Constrained decoding
 
-All three fields in the example store block IDs in arrays. Once the decoder reads a field name, the grammar determines which symbols can follow. The [Issue grammar](src/native/grammar.cpp) specifies field names, order and value types. Each array may be empty or contain nonnegative integers. Since the number of blocks varies by report, the application checks ID bounds after generation. [Step through decoding in the interactive lab ↗](https://heyween.github.io/XGrammar-Issue-Extractor/#lab)
+All three fields in the example store block IDs in arrays. Once the decoder reads a field name, the grammar determines which symbols can follow. The [Issue grammar](src/native/grammar.cpp) specifies field names, order and value types. Each array may be empty or contain nonnegative integers. Since the number of blocks varies by report, the application checks ID bounds after generation. [Step through decoding in the interactive lab ↗](https://heyween.github.io/XGrammar-Issue-Extractor/?lang=en#lab)
 
 <p align="center">
   <img src="docs/figures/method-overview.svg" width="860" alt="A C++ decoder checks the grammar. Python masks Qwen’s scores, decodes block IDs and retrieves the excerpts.">
@@ -241,7 +241,7 @@ Among these four methods, the Qwen ranker scored highest on observed behavior an
 
 ### Reading up to 300 characters per report
 
-Automatic extraction keeps only spans that meet the score threshold. A maintainer can also read candidate spans in descending score order. For report 18469, all five rules and TF-IDF missed the three actions in their first 300 characters. Qwen’s first 300 characters covered all 190 annotated step characters. The automatic extractor retained 62 of them.
+Automatic extraction keeps only spans that meet the score threshold. A maintainer can also read candidate spans in descending score order. For report 18469, all five rules and TF-IDF missed the three actions in their first 300 characters. Qwen’s first 300 characters covered all 190 annotated step characters. The automatic extractor retained 62 of them. [Compare reading orders ↗](https://heyween.github.io/XGrammar-Issue-Extractor/?lang=en#reading)
 
 **Reading coverage** is the fraction of annotated step characters shown under a budget of 300 characters per report. Across 101 Docker reports, Qwen’s suggested excerpts covered 6,378 of 9,811 annotated characters, or **65.01%**. Automatic extraction recovered 4,032 of them, for **41.10% recall**.
 
@@ -484,7 +484,7 @@ XGrammar-Issue-Extractor/
 - [cli.py](src/xgrammar_issue/cli.py) passes each issue to [extraction.py](src/xgrammar_issue/extraction.py). [evidence.py](src/xgrammar_issue/evidence.py) splits the body into blocks and retrieves the quotes once [inference.py](src/xgrammar_issue/inference.py) has generated the IDs. Optional [step refinement](src/xgrammar_issue/step_policy.py) runs after validation.
 - [ranking](src/xgrammar_issue/ranking) scores spans. [reading.py](src/xgrammar_issue/reading.py) orders excerpts by score, while [steps](src/xgrammar_issue/steps) selects actions in context. Compare the two on the [same examples](examples/triage.jsonl).
 
-[Examples](examples) · [Setup scripts](scripts) · [Benchmarks](benchmarks) · [Results](results) · [Tests](tests) · [Documentation](docs)
+[Examples](examples) · [Setup scripts](scripts) · [Benchmarks](benchmarks) · [Results](results) · [Tests](tests) · [Documentation](docs) · [Website data](docs/SITE.md)
 
 ## Reproducing the experiments
 
@@ -512,7 +512,7 @@ Ranking, abstention and recall analysis use archived scores, so you can recomput
 <details>
 <summary><strong>Tests and standalone C++ build</strong></summary>
 
-All 104 tests in the [full suite](docs/PROJECT_REVIEW.md) passed with a local Qwen model, along with a separate C++ concurrency test. To rerun the suite, run `uv pip install -r requirements-rank.txt` followed by `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`.
+All 107 tests passed with a local Qwen model, including [three website data tests](tests/test_site_data.py). The [standalone C++ concurrency test](docs/PROJECT_REVIEW.md#四工程收尾与复算) also passed. To rerun the suite, run `uv pip install -r requirements-rank.txt` followed by `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`.
 
 ```bash
 uv pip install '.[style]'

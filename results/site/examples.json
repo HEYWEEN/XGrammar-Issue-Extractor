@@ -1,0 +1,124 @@
+{
+  "source_sha256": {
+    "issues.jsonl": "89b26fcf96c765286549e662fbe9c1ea30a12120b51ec76cf5d4e5c40c914750",
+    "triage.jsonl": "59a13f339956953bf36193b89400acdbfde107e438df945f4ea11f656900383c"
+  },
+  "export-utf8": {
+    "model": {
+      "observed_behavior": [
+        1
+      ],
+      "expected_behavior": [],
+      "reproduction_steps": [
+        2,
+        3
+      ]
+    },
+    "refined": {
+      "observed_behavior": [
+        1
+      ],
+      "expected_behavior": [],
+      "reproduction_steps": [
+        1,
+        2
+      ]
+    }
+  },
+  "report": {
+    "id": "bee:docker:18469",
+    "length": 5942,
+    "gold": [
+      [
+        5454,
+        5511
+      ],
+      [
+        5512,
+        5574
+      ],
+      [
+        5575,
+        5646
+      ]
+    ],
+    "threshold": 1.210550362599264
+  },
+  "triage": {
+    "export-blank": {
+      "ranked": [
+        [
+          418,
+          420
+        ],
+        [
+          421,
+          441
+        ],
+        [
+          442,
+          444
+        ],
+        [
+          445,
+          473
+        ],
+        [
+          474,
+          476
+        ],
+        [
+          477,
+          502
+        ]
+      ],
+      "filtered": [
+        [
+          418,
+          420
+        ],
+        [
+          421,
+          441
+        ],
+        [
+          442,
+          444
+        ],
+        [
+          445,
+          473
+        ],
+        [
+          474,
+          476
+        ],
+        [
+          477,
+          502
+        ]
+      ],
+      "decision": "selected"
+    },
+    "export-trace": {
+      "ranked": [
+        [
+          34,
+          80
+        ]
+      ],
+      "filtered": [],
+      "decision": "below_report_threshold"
+    },
+    "export-one": {
+      "ranked": [
+        [
+          0,
+          65
+        ]
+      ],
+      "filtered": [],
+      "decision": "below_report_threshold"
+    }
+  }
+}

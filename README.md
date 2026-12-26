@@ -241,7 +241,7 @@ $$
 
 ### 每份报告先读 300 个字符
 
-自动抽取只保留分数达到阈值的片段。维护者核查原文时，还可以按分数从高到低阅读候选。以报告 18469 为例，五种规则和 TF-IDF 推荐的前 300 个字符都没覆盖那三步操作。Qwen 推荐的片段覆盖了全部 190 个步骤标注字符，按阈值筛选后，留下的引文覆盖了其中 62 个。
+自动抽取只保留分数达到阈值的片段。维护者核查原文时，还可以按分数从高到低阅读候选。以报告 18469 为例，五种规则和 TF-IDF 推荐的前 300 个字符都没覆盖那三步操作。Qwen 推荐的片段覆盖了全部 190 个步骤标注字符，按阈值筛选后，留下的引文覆盖了其中 62 个。[切换阅读顺序，查看三步操作 ↗](https://heyween.github.io/XGrammar-Issue-Extractor/#reading)
 
 **阅读覆盖率**衡量每份报告最多展示 300 个字符时，推荐片段覆盖了多少步骤标注。101 份 Docker 报告共有 9,811 个步骤标注字符。Qwen 推荐的片段覆盖了 6,378 个，覆盖率为 **65.01%**。按阈值自动抽取时命中 4,032 个，召回率为 **41.10%**。
 
@@ -484,7 +484,7 @@ XGrammar-Issue-Extractor/
 - [cli.py](src/xgrammar_issue/cli.py) 逐行读取 Issue，交给 [extraction.py](src/xgrammar_issue/extraction.py) 处理。[evidence.py](src/xgrammar_issue/evidence.py) 给原文分块，等 [inference.py](src/xgrammar_issue/inference.py) 生成编号后再取回引文。可选的[步骤校正](src/xgrammar_issue/step_policy.py)在引文校验通过后执行。
 - [ranking](src/xgrammar_issue/ranking) 给候选片段打分，[reading.py](src/xgrammar_issue/reading.py) 按分数排列引文，[steps](src/xgrammar_issue/steps) 结合整篇报告和相邻片段筛选步骤。[这组示例](examples/triage.jsonl)可以用来比较两种选段方法。
 
-[样例](examples) · [准备脚本](scripts) · [实验与评测](benchmarks) · [结果归档](results) · [测试](tests) · [技术文档](docs)
+[样例](examples) · [准备脚本](scripts) · [实验与评测](benchmarks) · [结果归档](results) · [测试](tests) · [技术文档](docs) · [网站数据](docs/SITE.md)
 
 ## 实验复现
 
@@ -512,7 +512,7 @@ saved=results/course
 <details>
 <summary><strong>测试与 C++ 独立构建</strong></summary>
 
-使用本地 Qwen 运行[完整测试](docs/PROJECT_REVIEW.md)时，104 项测试全部通过。独立的 C++ 并发测试也通过了。复跑时先执行 `uv pip install -r requirements-rank.txt`，再运行 `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`。
+使用本地 Qwen 运行完整测试时，107 项测试全部通过，其中包括 [3 项网站数据测试](tests/test_site_data.py)。[独立的 C++ 并发测试](docs/PROJECT_REVIEW.md#四工程收尾与复算)也通过了。复跑时先执行 `uv pip install -r requirements-rank.txt`，再运行 `XGRAMMAR_MODEL_DIR=models/Qwen2.5-0.5B-Instruct .venv/bin/python -m pytest -q`。
 
 ```bash
 uv pip install '.[style]'

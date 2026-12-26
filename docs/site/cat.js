@@ -7,6 +7,11 @@
   const toggle = document.getElementById("motion");
   const bubble = document.getElementById("bubble");
   const media = matchMedia("(prefers-reduced-motion: reduce)");
+  const replies = {
+    pet: ["Hey, my hat!", "One more pat and we’ll tackle the next issue.", "A little purr before we crack the case."],
+    wink: ["You found my paw print!", "Blue key? Let me check the stack.", "Your turn on call!"],
+    sip: ["Extra foam, please.", "One latte per stack!"]
+  };
   const sayings = {
     pet: ["喵呜，帽子要掉啦！", "再摸一下，就陪你查下一条 Issue。", "破案之前，先呼噜一会儿。"],
     wink: ["喵！找到隐藏的猫爪了。", "蓝色键先别急，等我查查栈！", "再戳一下，就该你值班啦。"],
@@ -16,7 +21,7 @@
   let tipTimer, scene;
 
   function react(kind) {
-    const lines = sayings[kind];
+    const lines = t(sayings,replies)[kind];
     bubble.textContent = lines[count[kind]++ % lines.length];
     bubble.hidden = false;
     clearTimeout(tipTimer);
@@ -136,8 +141,12 @@
       target = idle;
       request();
     }
+    document.addEventListener("site-language", () => {
+      bubble.hidden = true;
+      sync();
+    });
     function sync() {
-      const label = motion ? "暂停小猫动画" : "播放小猫动画";
+      const label = motion ? t("暂停小猫动画","Pause cat animation") : t("播放小猫动画","Play cat animation");
       toggle.title = label;
       toggle.setAttribute("aria-label", label);
       toggle.classList.toggle("paused", !motion);
