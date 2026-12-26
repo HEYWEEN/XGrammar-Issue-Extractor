@@ -81,12 +81,20 @@ section { border-bottom:var(--line); padding:55px 0 37px }
 h1 { width:97%; margin:24px 0 14px -1% }
 .pitch p { max-width:26em; font-size:clamp(17px,1.43vw,20px); font-weight:500; line-height:1.84; margin:0 0 28px; letter-spacing:.01em; text-wrap:pretty }
 .pitch strong { color:#394bc8 }
-.illustration { position:relative; width:104%; margin-left:1%; user-select:none }
-.illustration img { aspect-ratio:1.385; object-fit:contain }
-#paw { position:absolute; left:28.3%; top:62.4%; width:11.5%; height:15.5%; border-radius:50%; transform:rotate(39deg); transition:box-shadow .3s }
-#paw:hover { box-shadow:0 0 0 5px #fff9,0 0 25px 14px #ffcf65b0 }
-#bubble { position:absolute; top:38%; left:7%; max-width:72%; padding:.6em 1em; background:#fff; border:var(--line); box-shadow:3px 4px var(--ink); border-radius:17px; font-weight:700; transform:rotate(-3deg); animation:pop .3s ease-out; pointer-events:none }
-#bubble:after { content:""; position:absolute; width:13px; height:13px; background:white; border:var(--line); border-width:0 0 2.5px 2.5px; transform:rotate(-45deg); bottom:-9px; left:42% }
+.illustration { position:relative; width:104%; margin-left:1%; user-select:none; aspect-ratio:680/500 }
+#portrait { width:100%; height:100%; display:block; pointer-events:none; position:absolute; inset:0 }
+.spot { position:absolute; border-radius:50%; touch-action:manipulation }
+#hat { left:31%; top:10%; width:40%; height:42%; transform:rotate(-8deg) }
+#coffee { left:69%; top:72%; width:20%; height:17% }
+#paw { left:28.3%; top:62.4%; width:11.5%; height:15.5%; transform:rotate(39deg); transition:box-shadow .3s }
+#motion { position:absolute; right:3%; bottom:3%; display:grid; place-content:center; width:35px; height:35px; border:2px solid var(--ink); border-radius:50%; background:var(--cream); box-shadow:1px 2px var(--ink); font-size:13px; transition:background .2s, transform .2s }
+#motion:not(.paused) svg:last-child,#motion.paused svg:first-child { display:none }
+@media(hover:hover) {
+  #paw:hover { box-shadow:0 0 0 5px #fff9,0 0 25px 14px #ffcf65b0 }
+  #motion:hover { background:var(--yellow); transform:translateY(-2px) }
+}
+#bubble { position:absolute; top:52%; right:53%; max-width:49%; padding:.55em .9em; background:#fff; border:var(--line); box-shadow:3px 4px var(--ink); border-radius:17px; font-weight:700; transform:rotate(-3deg); animation:pop .3s ease-out; pointer-events:none; text-wrap:balance }
+#bubble:after { content:""; position:absolute; width:13px; height:13px; background:white; border:var(--line); border-width:2.5px 2.5px 0 0; transform:rotate(-45deg); top:-9px; right:16% }
 @keyframes pop { 0% { opacity:0; scale:.8 } 70% { scale:1.05 } }
 .section-head { margin-bottom:30px }
 h2 { display:flex; align-items:center; gap:15px; font-size:clamp(30px,2.75vw,39px); line-height:1.35; letter-spacing:.015em; font-weight:850 }
@@ -153,6 +161,28 @@ article p,.evidence p { text-wrap:pretty }
 .bill { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:650; padding:16px 0 10px; border-top:2px dashed #bbbbd2 }
 .bill strong { color:#3a4ad4; font-size:26px; white-space:nowrap }
 #pending { min-height:3.4em }
+.path-link { display:inline-flex; align-items:center; gap:12px; margin-top:12px; color:#3642bc; font-size:15px; font-weight:700; border-radius:7px; padding:4px 0 }
+.path-link kbd,.token-pair kbd { min-width:47px; height:33px; background:var(--blue); color:white; font-size:18px; border-radius:8px; transform:rotate(-4deg) }
+.path-link kbd { transition:transform .15s }
+.path-link:hover kbd { transform:rotate(5deg) translateY(-3px) }
+#why { min-height:3.4em }
+#stack .path-link { margin-top:0; justify-self:start }
+#stack .trace { gap:14px }
+#stack .trace:before { bottom:73px }
+#prefix.reject em { color:#ff9ab0; text-decoration:underline wavy; text-underline-offset:5px }
+#return.reject kbd { background:#ff91aa }
+#prefix::before,#generated::before { content:""; display:block; width:8px; height:8px; border-radius:50%; margin-bottom:14px; background:var(--pink); box-shadow:14px 0 var(--yellow), 28px 0 #99a6ff }
+#prefix { min-height:calc(4 * 1.95em + 64px) }
+#progress { display:flex; width:100%; gap:7px; margin:0 0 21px }
+#progress span { flex:1; border:1.5px dashed #8583ae; border-radius:8px; color:#6a6792; background:#f4f3ff; font:700 15px/2 var(--mono); text-align:center }
+#progress span.current { background:var(--yellow); color:var(--ink); border:1.5px solid var(--ink) }
+#progress span.done { background:var(--blue); color:white; border:1.5px solid var(--ink) }
+#generated:not(.done)::after { display:inline-block; content:""; width:2px; height:1.05em; background:var(--yellow); vertical-align:middle; margin-left:2px }
+#auto { color:#3b48c8 }
+#auto.running svg { display:none }
+#auto.running:before { content:""; width:4px; height:14px; border-inline:4px solid; margin:0 4px }
+#decode .actions { gap:clamp(12px,1.5vw,21px) }
+#status { min-height:3.4em }
 
 pre { margin:20px 0; background:var(--ink); padding:21px; color:#fffdf5; font:16px/1.95 var(--mono); border-radius:15px; white-space:pre-wrap; overflow-wrap:anywhere }
 pre em { font-style:normal; color:var(--yellow); font-weight:750 }
@@ -182,9 +212,12 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
 .report>.row { margin-bottom:17px; font:700 18px var(--round); color:#434cc2 }
 .report h3 { font-size:clamp(19px,1.6vw,24px); padding-bottom:13px; border-bottom:2px dashed #ccd }
 #source h4 { font:700 17px/1.6 var(--round); margin:13px 0 4px }
-#source div { display:flex; gap:10px; padding:6px; font-size:16px; line-height:1.5; border-radius:7px; align-items:baseline }
+#source button { text-align:left; width:100%; display:flex; gap:10px; padding:6px; font-size:16px; line-height:1.5; border-radius:7px; align-items:baseline }
 #source b { display:grid; width:24px; height:24px; place-items:center; flex:none; font:700 14px var(--mono); border-radius:50%; border:1.5px solid; background:white }
 #source .mark { background:#ffefaa }
+#source button:hover { box-shadow:inset 0 0 0 1.5px var(--blue) }
+#source button[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--ink) }
+#reverse { min-height:1.7em; margin:14px 0 0; border-top:1.5px dashed #c4c4e4; padding-top:11px }
 #source .mark b { color:white; background:var(--blue); border-color:var(--ink) }
 .evidence { min-width:0 }
 #json { display:grid; gap:6px; margin:19px 0 10px; padding:14px; border-radius:17px; border:var(--line); background:var(--ink); font:16px/1.65 var(--mono); color:white }
@@ -203,7 +236,7 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
 #chart .row { margin-bottom:5px }
 .measure b { font-family:var(--mono) }
 .track { background:#f4f1ee; border:2px solid var(--ink); border-radius:8px; height:23px; overflow:hidden }
-.track i { display:block; height:100%; border-right:2px solid; background:repeating-linear-gradient(135deg,#ffde61 0 7px,#ffce51 7px 10px) }
+.track i { transition:width .5s cubic-bezier(.25,.65,.26,1); display:block; height:100%; border-right:2px solid; background:repeating-linear-gradient(135deg,#ffde61 0 7px,#ffce51 7px 10px) }
 #chart>div:first-child i { background:#9faaff; border:0 }
 #timing .row { border-bottom:2px dotted #cccde7; padding:3px 0 }
 .finding { background:#fff1b8; border:2px solid var(--ink); border-radius:16px; padding:18px 23px; margin-top:26px }
@@ -211,6 +244,10 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
 .foot { padding:30px 0; flex-wrap:wrap }
 .foot span { font-size:15px; color:var(--muted) }
 .foot div { gap:20px; font-size:15px }
+@media(min-width:921px) and (max-height:780px) {
+  .intro { padding:27px 0 }
+  #lab { padding-top:38px }
+}
 @media(max-width:1120px) {
   .wrap { width:91% }
   .intro { grid-template-columns:46% 54% }
@@ -246,7 +283,7 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
   .machine { width:min(100%,550px); margin:auto }
   #lab .console,.casework { max-width:680px; margin:auto }
   #lab .below,#case .below { max-width:680px; margin-inline:auto }
-  #pending { min-height:auto }
+  #pending,#why { min-height:auto }
   #quotes:not(:empty) { display:grid; gap:6px; margin-top:12px }
   #quotes p { padding:5px 10px; background:#ffefaa; border-radius:7px }
   .zoom-controls { display:flex; align-items:center; justify-content:space-between; min-height:38px; margin-top:9px }
@@ -273,7 +310,8 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
   h1 { width:94%; margin:19px auto 0 }
   .pitch .actions { justify-content:center }
   .illustration { width:min(104%,470px); margin:15px 0 0 }
-  #bubble { font-size:14px }
+  #bubble { font-size:14px; text-align:left }
+  #motion { width:32px; height:32px; right:0; bottom:2% }
   section { padding:33px 0 28px }
   .section-head { flex-direction:column; gap:19px; margin-bottom:25px }
   .tools { justify-content:center; gap:9px }
@@ -320,17 +358,25 @@ kbd { display:inline-grid; place-items:center; height:45px; min-width:45px; font
   h3 { font-size:21px }
   pre { font-size:13px; padding:14px 10px }
   .frame,.verdict { padding:15px 12px }
+  #prefix { min-height:calc(4 * 1.95em + 50px) }
+  #decode .actions { gap:13px }
+  #accept { min-width:105px; font-size:14px; padding:9px 10px }
+  #auto,#rewind { font-size:14px }
+  .path-link { font-size:14px }
   #json { font-size:14px; padding:12px 9px }
   #json button { padding:7px }
   .insight { gap:9px }
   .insight img { width:54px }
   .report { padding:28px 4% 20px }
-  #source div { font-size:15px }
+  #source button { font-size:15px }
   #results .below span { font-size:13px }
   .measure b { font-size:15px }
 }
 @media(max-width:385px) {
   #lab .tools .ico { display:none }
+  #accept { min-width:87px; padding:9px 6px }
+  #auto,#rewind { gap:2px; font-size:13px }
+  #decode .actions { gap:9px }
   .switch button { font-size:13px; padding:5px 4px }
   .github { padding:6px 8px }
   .brand img:last-child { width:91px }
