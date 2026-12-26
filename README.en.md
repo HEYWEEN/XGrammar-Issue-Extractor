@@ -1,8 +1,4 @@
 <p align="center">
-  <a href="README.md">简体中文</a> · <strong>English</strong>
-</p>
-
-<p align="center">
   <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><img src="docs/figures/logo-horizontal.svg" width="430" alt="XGrammar Issue Extractor"></a>
 </p>
 
@@ -11,9 +7,8 @@
 <p align="center">Course project · Foundations of Large Language Models</p>
 
 <p align="center">
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><strong>Project website (Chinese)</strong></a> ·
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/#case">Extraction example</a> ·
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/#lab">Interactive lab</a>
+  <a href="README.md"><img src="docs/badges/read-in-chinese.svg" alt="切换到简体中文" height="22"></a>
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><img src="docs/badges/website-en.svg" alt="Project website and live demo (in Chinese)" height="22"></a>
 </p>
 
 | Team member and student ID | Research and design | Implementation and evaluation |
@@ -49,7 +44,7 @@ We then tested [two ways to help maintainers find steps](#ranking-and-abstention
 
 ## Worked example
 
-In `export-utf8`, the first [example issue](examples/issues.jsonl), a user creates a report named `München` and exports it as CSV. The downloaded file is named `MÃ¼nchen.csv`. Excluding the Markdown headings leaves four blocks.
+In `export-utf8`, the first [example issue](examples/issues.jsonl), a user creates a report named `München` and exports it as CSV. The downloaded file is named `MÃ¼nchen.csv`. Excluding the Markdown headings leaves four blocks. [Explore the example on the website ↗](https://heyween.github.io/XGrammar-Issue-Extractor/#case)
 
 | ID | Original text | Character range | Field |
 | ---: | --- | --- | --- |
@@ -82,7 +77,7 @@ This report has a clear `Steps to reproduce` heading. With `--refine-steps`, the
 
 ### Constrained decoding
 
-The [grammar module](src/native/grammar.cpp) defines two grammars. The general JSON grammar covers objects, arrays, strings, numbers and other JSON values for replay. The Issue grammar also specifies field order, names and types. Arrays may be empty or contain nonnegative integers. The application knows how many blocks the report contains and checks ID bounds after generation.
+The [grammar module](src/native/grammar.cpp) defines two grammars. The general JSON grammar covers objects, arrays, strings, numbers and other JSON values for replay. The Issue grammar also specifies field order, names and types. Arrays may be empty or contain nonnegative integers. The application knows how many blocks the report contains and checks ID bounds after generation. [Step through decoding in the interactive lab ↗](https://heyween.github.io/XGrammar-Issue-Extractor/#lab)
 
 <p align="center">
   <img src="docs/figures/method-overview.svg" width="860" alt="A C++ decoder checks the grammar. Python masks Qwen’s scores, decodes block IDs and retrieves the excerpts.">

@@ -1,8 +1,4 @@
 <p align="center">
-  <strong>简体中文</strong> · <a href="README.en.md">English</a>
-</p>
-
-<p align="center">
   <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><img src="docs/figures/logo-horizontal.svg" width="430" alt="XGrammar Issue Extractor"></a>
 </p>
 
@@ -11,9 +7,8 @@
 <p align="center">《大模型技术基础》课程项目</p>
 
 <p align="center">
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><strong>项目网站</strong></a> ·
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/#case">抽取案例</a> ·
-  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/#lab">交互实验室</a>
+  <a href="README.en.md"><img src="docs/badges/read-in-english.svg" alt="Switch to English" height="22"></a>
+  <a href="https://heyween.github.io/XGrammar-Issue-Extractor/"><img src="docs/badges/website-zh.svg" alt="项目网站与在线演示" height="22"></a>
 </p>
 
 | 组员与学号 | 论文调研与方案设计 | 工程实现与实验分工 |
@@ -49,7 +44,7 @@
 
 ## 任务与示例
 
-[示例文件](examples/issues.jsonl)中的第一份报告 `export-utf8` 描述了一个文件名编码问题。用户创建名为 `München` 的报告，将其导出为 CSV，下载的文件名变成了 `MÃ¼nchen.csv`。去掉 Markdown 章节标题后，正文可分成四个片段。
+[示例文件](examples/issues.jsonl)中的第一份报告 `export-utf8` 描述了一个文件名编码问题。用户创建名为 `München` 的报告，将其导出为 CSV，下载的文件名变成了 `MÃ¼nchen.csv`。去掉 Markdown 章节标题后，正文可分成四个片段。 [在网站上逐段核对这个案例 ↗](https://heyween.github.io/XGrammar-Issue-Extractor/#case)
 
 | 片段编号 | 原文 | 字符区间 | 对应字段 |
 | ---: | --- | --- | --- |
@@ -82,7 +77,7 @@
 
 ### 约束解码流程
 
-[语法模块](src/native/grammar.cpp)内置两套语法。通用 JSON 语法描述对象、数组、字符串、数值等合法结构，供论文实验重放使用。Issue 语法进一步规定了三个字段的顺序、名称和值类型，允许空数组，数组元素为非负整数。每份报告实际有多少个片段由应用层掌握，生成结束后再检查编号是否存在。
+[语法模块](src/native/grammar.cpp)内置两套语法。通用 JSON 语法描述对象、数组、字符串、数值等合法结构，供论文实验重放使用。Issue 语法进一步规定了三个字段的顺序、名称和值类型，允许空数组，数组元素为非负整数。每份报告实际有多少个片段由应用层掌握，生成结束后再检查编号是否存在。 [在交互实验室逐步查看掩码 ↗](https://heyween.github.io/XGrammar-Issue-Extractor/#lab)
 
 <p align="center">
   <img src="docs/figures/method-overview.svg" width="860" alt="从原文编号到证据回填。C++ 解码器构造掩码，Python 将掩码应用到 Qwen 的候选分数。">
