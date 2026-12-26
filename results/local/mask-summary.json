@@ -1,0 +1,166 @@
+{
+  "json": {
+    "prefixes": 6814,
+    "timed_repeats": 3,
+    "scan_mask_and_state_sha256": "5c910525912d239992088a24c6ba80d780d5c00fcbc607099c36f3781e64072d",
+    "eligible_nodes": 48,
+    "visited_nodes": 26,
+    "timing": "nanoseconds; times are warm per-position mask calls in three rounds, cold contains first pass incl. any lazy compilation; checks are per position for one pass.",
+    "modes": {
+      "baseline_fixed": {
+        "mean_ms": 6.618426,
+        "median_ms": 0.9345,
+        "p95_ms": 85.058583,
+        "p99_ms": 92.194083,
+        "max_ms": 174.8245,
+        "mean_checks": 11853.259,
+        "payload_bytes": 3967892
+      },
+      "baseline_adaptive": {
+        "mean_ms": 6.634511,
+        "median_ms": 0.938041,
+        "p95_ms": 85.261292,
+        "p99_ms": 92.592708,
+        "max_ms": 103.789208,
+        "mean_checks": 11853.259,
+        "payload_bytes": 3153236
+      },
+      "s1_fixed": {
+        "mean_ms": 1.063897,
+        "median_ms": 0.888875,
+        "p95_ms": 1.078583,
+        "p99_ms": 22.826,
+        "max_ms": 26.907958,
+        "mean_checks": 1658.471,
+        "payload_bytes": 1152756
+      },
+      "s1_adaptive": {
+        "mean_ms": 1.066005,
+        "median_ms": 0.891208,
+        "p95_ms": 1.07925,
+        "p99_ms": 22.803625,
+        "max_ms": 26.367417,
+        "mean_checks": 1658.471,
+        "payload_bytes": 339940
+      },
+      "final_fixed": {
+        "mean_ms": 1.195814,
+        "median_ms": 0.983625,
+        "p95_ms": 1.256208,
+        "p99_ms": 25.120709,
+        "max_ms": 39.674541,
+        "mean_checks": 1658.471,
+        "payload_bytes": 1152756
+      },
+      "final_adaptive": {
+        "mean_ms": 1.198269,
+        "median_ms": 0.984166,
+        "p95_ms": 1.270667,
+        "p99_ms": 25.2,
+        "max_ms": 61.368667,
+        "mean_checks": 1658.471,
+        "payload_bytes": 339940
+      },
+      "final_fixed_lazy": {
+        "mean_ms": 1.196349,
+        "median_ms": 0.984208,
+        "p95_ms": 1.268083,
+        "p99_ms": 24.944625,
+        "max_ms": 41.2965,
+        "mean_checks": 1658.471,
+        "payload_bytes": 719328
+      },
+      "final_adaptive_lazy": {
+        "mean_ms": 1.198089,
+        "median_ms": 0.986395,
+        "p95_ms": 1.270667,
+        "p99_ms": 25.127625,
+        "max_ms": 39.189583,
+        "mean_checks": 1658.471,
+        "payload_bytes": 301764
+      }
+    }
+  },
+  "issue": {
+    "prefixes": 477,
+    "timed_repeats": 3,
+    "scan_mask_and_state_sha256": "2ebde88a34cfd278f5be109a6c255d0d71474b807dab14353e4e55ef9d80ab01",
+    "eligible_nodes": 75,
+    "visited_nodes": 24,
+    "timing": "nanoseconds; times are warm per-position mask calls in three rounds, cold contains first pass incl. any lazy compilation; checks are per position for one pass.",
+    "modes": {
+      "baseline_fixed": {
+        "mean_ms": 17.599172,
+        "median_ms": 0.016208,
+        "p95_ms": 76.685792,
+        "p99_ms": 78.035625,
+        "max_ms": 87.717125,
+        "mean_checks": 37250.66,
+        "payload_bytes": 2638836
+      },
+      "baseline_adaptive": {
+        "mean_ms": 17.657741,
+        "median_ms": 0.01575,
+        "p95_ms": 76.883958,
+        "p99_ms": 78.458625,
+        "max_ms": 79.512834,
+        "mean_checks": 37250.66,
+        "payload_bytes": 1243152
+      },
+      "s1_fixed": {
+        "mean_ms": 0.791233,
+        "median_ms": 0.015375,
+        "p95_ms": 0.22825,
+        "p99_ms": 23.641625,
+        "max_ms": 24.494208,
+        "mean_checks": 1767.818,
+        "payload_bytes": 1643304
+      },
+      "s1_adaptive": {
+        "mean_ms": 0.785707,
+        "median_ms": 0.01525,
+        "p95_ms": 0.231667,
+        "p99_ms": 23.606709,
+        "max_ms": 24.652875,
+        "mean_checks": 1767.818,
+        "payload_bytes": 249348
+      },
+      "final_fixed": {
+        "mean_ms": 0.89558,
+        "median_ms": 0.015958,
+        "p95_ms": 0.257792,
+        "p99_ms": 27.515333,
+        "max_ms": 29.970333,
+        "mean_checks": 1767.818,
+        "payload_bytes": 1643304
+      },
+      "final_adaptive": {
+        "mean_ms": 0.897379,
+        "median_ms": 0.015625,
+        "p95_ms": 0.266625,
+        "p99_ms": 27.020167,
+        "max_ms": 29.745042,
+        "mean_checks": 1767.818,
+        "payload_bytes": 249348
+      },
+      "final_fixed_lazy": {
+        "mean_ms": 0.899535,
+        "median_ms": 0.016083,
+        "p95_ms": 0.264125,
+        "p99_ms": 27.209167,
+        "max_ms": 30.972667,
+        "mean_checks": 1767.818,
+        "payload_bytes": 673700
+      },
+      "final_adaptive_lazy": {
+        "mean_ms": 0.892061,
+        "median_ms": 0.015625,
+        "p95_ms": 0.271917,
+        "p99_ms": 27.074083,
+        "max_ms": 29.324083,
+        "mean_checks": 1767.818,
+        "payload_bytes": 235636
+      }
+    }
+  }
+}

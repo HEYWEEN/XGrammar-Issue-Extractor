@@ -1,0 +1,3045 @@
+{
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261226
+  },
+  "device": "cpu",
+  "gold_sha256": "a86f7920fe1df2bef3c09384fbf8cd5ec9967fecfe34853fb10ffe44b0082b02",
+  "input_sha256": "18a3d6eb6004ffd922d12b81a65661d9801b425189316a5240399e7005d0999a",
+  "longest_id": "bee:docker:17621",
+  "modes": {
+    "evidence": {
+      "all_empty": 4,
+      "calls_without_eos": 2,
+      "emitted_spans": 142,
+      "errors_by_report": {
+        "generation_truncated": 2,
+        "input_too_long": 2
+      },
+      "fallback_reasons": {
+        "draft_input_too_long": 2
+      },
+      "fallbacks": 2,
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.0912352639671963,
+            "gold": 1987,
+            "matched": 356,
+            "precision": 0.06119993123603232,
+            "predicted": 5817,
+            "recall": 0.17916456970306996
+          },
+          "presence": {
+            "f1": 0.41379310344827586,
+            "gold": 18,
+            "matched": 6,
+            "precision": 0.5454545454545454,
+            "predicted": 11,
+            "recall": 0.3333333333333333
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.10226022178955388,
+            "gold": 8585,
+            "matched": 604,
+            "precision": 0.18711276332094176,
+            "predicted": 3228,
+            "recall": 0.07035527082119977
+          },
+          "presence": {
+            "f1": 0.43137254901960786,
+            "gold": 37,
+            "matched": 11,
+            "precision": 0.7857142857142857,
+            "predicted": 14,
+            "recall": 0.2972972972972973
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.30682498503292754,
+            "gold": 5407,
+            "matched": 3075,
+            "precision": 0.21008403361344538,
+            "predicted": 14637,
+            "recall": 0.5687072313667468
+          },
+          "presence": {
+            "f1": 0.7878787878787878,
+            "gold": 30,
+            "matched": 26,
+            "precision": 0.7222222222222222,
+            "predicted": 36,
+            "recall": 0.8666666666666667
+          }
+        }
+      },
+      "invalid_references": 0,
+      "median_ms": 1377.358875,
+      "p95_ms": 4532.047292,
+      "records": 40,
+      "review_records": 4,
+      "source_match_spans": 142,
+      "step_sources": {
+        "filtered_model": 4,
+        "model": 23,
+        "section": 9
+      },
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 8804,
+      "steps_false_positives": 10,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.09490802452679285,
+                "gold": 1685,
+                "matched": 356,
+                "precision": 0.06119993123603232,
+                "predicted": 5817,
+                "recall": 0.21127596439169138
+              },
+              "presence": {
+                "f1": 0.48,
+                "gold": 14,
+                "matched": 6,
+                "precision": 0.5454545454545454,
+                "predicted": 11,
+                "recall": 0.42857142857142855
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.11276019789041351,
+                "gold": 7485,
+                "matched": 604,
+                "precision": 0.18711276332094176,
+                "predicted": 3228,
+                "recall": 0.08069472277889111
+              },
+              "presence": {
+                "f1": 0.46808510638297873,
+                "gold": 33,
+                "matched": 11,
+                "precision": 0.7857142857142857,
+                "predicted": 14,
+                "recall": 0.3333333333333333
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.32417901006799854,
+                "gold": 4334,
+                "matched": 3075,
+                "precision": 0.21008403361344538,
+                "predicted": 14637,
+                "recall": 0.7095062298107984
+              },
+              "presence": {
+                "f1": 0.8387096774193549,
+                "gold": 26,
+                "matched": 26,
+                "precision": 0.7222222222222222,
+                "predicted": 36,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 36
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.04754779717373234,
+                "gold": 1320,
+                "matched": 143,
+                "precision": 0.030457933972310967,
+                "predicted": 4695,
+                "recall": 0.10833333333333334
+              },
+              "presence": {
+                "f1": 0.25,
+                "gold": 11,
+                "matched": 2,
+                "precision": 0.4,
+                "predicted": 5,
+                "recall": 0.18181818181818182
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.021936696960200563,
+                "gold": 5122,
+                "matched": 70,
+                "precision": 0.05555555555555555,
+                "predicted": 1260,
+                "recall": 0.013666536509176102
+              },
+              "presence": {
+                "f1": 0.46153846153846156,
+                "gold": 20,
+                "matched": 6,
+                "precision": 1.0,
+                "predicted": 6,
+                "recall": 0.3
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.26365738894648694,
+                "gold": 3506,
+                "matched": 1653,
+                "precision": 0.18299568249750914,
+                "predicted": 9033,
+                "recall": 0.4714774671990873
+              },
+              "presence": {
+                "f1": 0.7878787878787878,
+                "gold": 17,
+                "matched": 13,
+                "precision": 0.8125,
+                "predicted": 16,
+                "recall": 0.7647058823529411
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.23812185578535494,
+                "gold": 667,
+                "matched": 213,
+                "precision": 0.18983957219251338,
+                "predicted": 1122,
+                "recall": 0.3193403298350825
+              },
+              "presence": {
+                "f1": 0.6153846153846154,
+                "gold": 7,
+                "matched": 4,
+                "precision": 0.6666666666666666,
+                "predicted": 6,
+                "recall": 0.5714285714285714
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.19664886761185785,
+                "gold": 3463,
+                "matched": 534,
+                "precision": 0.27134146341463417,
+                "predicted": 1968,
+                "recall": 0.1542015593416113
+              },
+              "presence": {
+                "f1": 0.4,
+                "gold": 17,
+                "matched": 5,
+                "precision": 0.625,
+                "predicted": 8,
+                "recall": 0.29411764705882354
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.37894736842105264,
+                "gold": 1901,
+                "matched": 1422,
+                "precision": 0.25374732334047106,
+                "predicted": 5604,
+                "recall": 0.7480273540241978
+              },
+              "presence": {
+                "f1": 0.7878787878787878,
+                "gold": 13,
+                "matched": 13,
+                "precision": 0.65,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.09212058481045414,
+                "gold": 1912,
+                "matched": 356,
+                "precision": 0.06119993123603232,
+                "predicted": 5817,
+                "recall": 0.18619246861924685
+              },
+              "presence": {
+                "f1": 0.42857142857142855,
+                "gold": 17,
+                "matched": 6,
+                "precision": 0.5454545454545454,
+                "predicted": 11,
+                "recall": 0.35294117647058826
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.10393185924460122,
+                "gold": 8395,
+                "matched": 604,
+                "precision": 0.18711276332094176,
+                "predicted": 3228,
+                "recall": 0.07194758784991066
+              },
+              "presence": {
+                "f1": 0.44,
+                "gold": 36,
+                "matched": 11,
+                "precision": 0.7857142857142857,
+                "predicted": 14,
+                "recall": 0.3055555555555556
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.310888686684865,
+                "gold": 5145,
+                "matched": 3075,
+                "precision": 0.21008403361344538,
+                "predicted": 14637,
+                "recall": 0.597667638483965
+              },
+              "presence": {
+                "f1": 0.8,
+                "gold": 29,
+                "matched": 26,
+                "precision": 0.7222222222222222,
+                "predicted": 36,
+                "recall": 0.896551724137931
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "total_input_tokens": 67760,
+      "total_output_tokens": 2133,
+      "total_seconds": 71.158993878,
+      "valid_structure": 36
+    },
+    "first_block": {
+      "all_empty": 0,
+      "emitted_spans": 120,
+      "errors_by_report": {},
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.025123613523987707,
+            "gold": 1987,
+            "matched": 94,
+            "precision": 0.01710334788937409,
+            "predicted": 5496,
+            "recall": 0.04730749874182184
+          },
+          "presence": {
+            "f1": 0.6206896551724138,
+            "gold": 18,
+            "matched": 18,
+            "precision": 0.45,
+            "predicted": 40,
+            "recall": 1.0
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.4137490235068532,
+            "gold": 8585,
+            "matched": 2913,
+            "precision": 0.5300218340611353,
+            "predicted": 5496,
+            "recall": 0.33931275480489226
+          },
+          "presence": {
+            "f1": 0.961038961038961,
+            "gold": 37,
+            "matched": 37,
+            "precision": 0.925,
+            "predicted": 40,
+            "recall": 1.0
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.24708795744290563,
+            "gold": 5407,
+            "matched": 1347,
+            "precision": 0.2450873362445415,
+            "predicted": 5496,
+            "recall": 0.24912150915479933
+          },
+          "presence": {
+            "f1": 0.8571428571428571,
+            "gold": 30,
+            "matched": 30,
+            "precision": 0.75,
+            "predicted": 40,
+            "recall": 1.0
+          }
+        }
+      },
+      "invalid_references": 0,
+      "records": 40,
+      "review_records": 0,
+      "source_match_spans": 120,
+      "step_sources": {},
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 2902,
+      "steps_false_positives": 10,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.025123613523987707,
+                "gold": 1987,
+                "matched": 94,
+                "precision": 0.01710334788937409,
+                "predicted": 5496,
+                "recall": 0.04730749874182184
+              },
+              "presence": {
+                "f1": 0.6206896551724138,
+                "gold": 18,
+                "matched": 18,
+                "precision": 0.45,
+                "predicted": 40,
+                "recall": 1.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.4137490235068532,
+                "gold": 8585,
+                "matched": 2913,
+                "precision": 0.5300218340611353,
+                "predicted": 5496,
+                "recall": 0.33931275480489226
+              },
+              "presence": {
+                "f1": 0.961038961038961,
+                "gold": 37,
+                "matched": 37,
+                "precision": 0.925,
+                "predicted": 40,
+                "recall": 1.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.24708795744290563,
+                "gold": 5407,
+                "matched": 1347,
+                "precision": 0.2450873362445415,
+                "predicted": 5496,
+                "recall": 0.24912150915479933
+              },
+              "presence": {
+                "f1": 0.8571428571428571,
+                "gold": 30,
+                "matched": 30,
+                "precision": 0.75,
+                "predicted": 40,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 40
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1320,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 2650,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.7096774193548387,
+                "gold": 11,
+                "matched": 11,
+                "precision": 0.55,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.3265568708183222,
+                "gold": 5122,
+                "matched": 1269,
+                "precision": 0.4788679245283019,
+                "predicted": 2650,
+                "recall": 0.24775478328777822
+              },
+              "presence": {
+                "f1": 1.0,
+                "gold": 20,
+                "matched": 20,
+                "precision": 1.0,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.2046783625730994,
+                "gold": 3506,
+                "matched": 630,
+                "precision": 0.23773584905660378,
+                "predicted": 2650,
+                "recall": 0.17969195664575013
+              },
+              "presence": {
+                "f1": 0.918918918918919,
+                "gold": 17,
+                "matched": 17,
+                "precision": 0.85,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.05351551380586393,
+                "gold": 667,
+                "matched": 94,
+                "precision": 0.03302881236823612,
+                "predicted": 2846,
+                "recall": 0.1409295352323838
+              },
+              "presence": {
+                "f1": 0.5185185185185185,
+                "gold": 7,
+                "matched": 7,
+                "precision": 0.35,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.5211602472658108,
+                "gold": 3463,
+                "matched": 1644,
+                "precision": 0.5776528460997892,
+                "predicted": 2846,
+                "recall": 0.47473289055732026
+              },
+              "presence": {
+                "f1": 0.918918918918919,
+                "gold": 17,
+                "matched": 17,
+                "precision": 0.85,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.3020855277017063,
+                "gold": 1901,
+                "matched": 717,
+                "precision": 0.25193253689388617,
+                "predicted": 2846,
+                "recall": 0.37716991057338245
+              },
+              "presence": {
+                "f1": 0.7878787878787878,
+                "gold": 13,
+                "matched": 13,
+                "precision": 0.65,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.025827723588405002,
+                "gold": 1912,
+                "matched": 94,
+                "precision": 0.017514440096888392,
+                "predicted": 5367,
+                "recall": 0.049163179916317995
+              },
+              "presence": {
+                "f1": 0.6071428571428571,
+                "gold": 17,
+                "matched": 17,
+                "precision": 0.4358974358974359,
+                "predicted": 39,
+                "recall": 1.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.4138933294579276,
+                "gold": 8395,
+                "matched": 2848,
+                "precision": 0.5306502701695547,
+                "predicted": 5367,
+                "recall": 0.339249553305539
+              },
+              "presence": {
+                "f1": 0.96,
+                "gold": 36,
+                "matched": 36,
+                "precision": 0.9230769230769231,
+                "predicted": 39,
+                "recall": 1.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.2562785388127854,
+                "gold": 5145,
+                "matched": 1347,
+                "precision": 0.2509782001117943,
+                "predicted": 5367,
+                "recall": 0.2618075801749271
+              },
+              "presence": {
+                "f1": 0.8529411764705882,
+                "gold": 29,
+                "matched": 29,
+                "precision": 0.7435897435897436,
+                "predicted": 39,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "valid_structure": 40
+    },
+    "free": {
+      "all_empty": 3,
+      "calls_without_eos": 10,
+      "emitted_spans": 172,
+      "errors_by_report": {
+        "generation_truncated": 1,
+        "input_too_long": 2
+      },
+      "fallback_reasons": {
+        "draft_input_too_long": 2,
+        "draft_truncated": 9
+      },
+      "fallbacks": 11,
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.07522262964903091,
+            "gold": 1987,
+            "matched": 359,
+            "precision": 0.04749933844932522,
+            "predicted": 7558,
+            "recall": 0.18067438349270257
+          },
+          "presence": {
+            "f1": 0.5294117647058824,
+            "gold": 18,
+            "matched": 9,
+            "precision": 0.5625,
+            "predicted": 16,
+            "recall": 0.5
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.050675472830981685,
+            "gold": 8585,
+            "matched": 422,
+            "precision": 0.052292441140024785,
+            "predicted": 8070,
+            "recall": 0.04915550378567268
+          },
+          "presence": {
+            "f1": 0.5,
+            "gold": 37,
+            "matched": 13,
+            "precision": 0.8666666666666667,
+            "predicted": 15,
+            "recall": 0.35135135135135137
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.3247425321514577,
+            "gold": 5407,
+            "matched": 3169,
+            "precision": 0.22459248759744863,
+            "predicted": 14110,
+            "recall": 0.5860921028296653
+          },
+          "presence": {
+            "f1": 0.8059701492537313,
+            "gold": 30,
+            "matched": 27,
+            "precision": 0.7297297297297297,
+            "predicted": 37,
+            "recall": 0.9
+          }
+        }
+      },
+      "invalid_references": 0,
+      "median_ms": 2359.3968755,
+      "p95_ms": 4994.970541,
+      "records": 40,
+      "review_records": 3,
+      "source_match_spans": 172,
+      "step_sources": {
+        "filtered_model": 7,
+        "model": 19,
+        "section": 11
+      },
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 8065,
+      "steps_false_positives": 10,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.07812840043525571,
+                "gold": 1632,
+                "matched": 359,
+                "precision": 0.04749933844932522,
+                "predicted": 7558,
+                "recall": 0.21997549019607843
+              },
+              "presence": {
+                "f1": 0.5806451612903226,
+                "gold": 15,
+                "matched": 9,
+                "precision": 0.5625,
+                "predicted": 16,
+                "recall": 0.6
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.05565079783726757,
+                "gold": 7096,
+                "matched": 422,
+                "precision": 0.052292441140024785,
+                "predicted": 8070,
+                "recall": 0.05947012401352875
+              },
+              "presence": {
+                "f1": 0.5306122448979592,
+                "gold": 34,
+                "matched": 13,
+                "precision": 0.8666666666666667,
+                "predicted": 15,
+                "recall": 0.38235294117647056
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.33603732569853134,
+                "gold": 4751,
+                "matched": 3169,
+                "precision": 0.22459248759744863,
+                "predicted": 14110,
+                "recall": 0.6670174700063145
+              },
+              "presence": {
+                "f1": 0.84375,
+                "gold": 27,
+                "matched": 27,
+                "precision": 0.7297297297297297,
+                "predicted": 37,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 37
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.04800263028111129,
+                "gold": 1320,
+                "matched": 146,
+                "precision": 0.030652949821541046,
+                "predicted": 4763,
+                "recall": 0.11060606060606061
+              },
+              "presence": {
+                "f1": 0.625,
+                "gold": 11,
+                "matched": 5,
+                "precision": 1.0,
+                "predicted": 5,
+                "recall": 0.45454545454545453
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.023686827592441912,
+                "gold": 5122,
+                "matched": 131,
+                "precision": 0.022057585452096313,
+                "predicted": 5939,
+                "recall": 0.02557594689574385
+              },
+              "presence": {
+                "f1": 0.6206896551724138,
+                "gold": 20,
+                "matched": 9,
+                "precision": 1.0,
+                "predicted": 9,
+                "recall": 0.45
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.30067539397982157,
+                "gold": 3506,
+                "matched": 1803,
+                "precision": 0.21244255920820077,
+                "predicted": 8487,
+                "recall": 0.5142612664004563
+              },
+              "presence": {
+                "f1": 0.8235294117647058,
+                "gold": 17,
+                "matched": 14,
+                "precision": 0.8235294117647058,
+                "predicted": 17,
+                "recall": 0.8235294117647058
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.12305025996533796,
+                "gold": 667,
+                "matched": 213,
+                "precision": 0.07620751341681574,
+                "predicted": 2795,
+                "recall": 0.3193403298350825
+              },
+              "presence": {
+                "f1": 0.4444444444444444,
+                "gold": 7,
+                "matched": 4,
+                "precision": 0.36363636363636365,
+                "predicted": 11,
+                "recall": 0.5714285714285714
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.10404004290311047,
+                "gold": 3463,
+                "matched": 291,
+                "precision": 0.1365556076959174,
+                "predicted": 2131,
+                "recall": 0.08403118683222639
+              },
+              "presence": {
+                "f1": 0.34782608695652173,
+                "gold": 17,
+                "matched": 4,
+                "precision": 0.6666666666666666,
+                "predicted": 6,
+                "recall": 0.23529411764705882
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.36310473152578415,
+                "gold": 1901,
+                "matched": 1366,
+                "precision": 0.24293081984705672,
+                "predicted": 5623,
+                "recall": 0.7185691741188848
+              },
+              "presence": {
+                "f1": 0.7878787878787878,
+                "gold": 13,
+                "matched": 13,
+                "precision": 0.65,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.07581837381203801,
+                "gold": 1912,
+                "matched": 359,
+                "precision": 0.04749933844932522,
+                "predicted": 7558,
+                "recall": 0.18776150627615062
+              },
+              "presence": {
+                "f1": 0.5454545454545454,
+                "gold": 17,
+                "matched": 9,
+                "precision": 0.5625,
+                "predicted": 16,
+                "recall": 0.5294117647058824
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.051260249013058,
+                "gold": 8395,
+                "matched": 422,
+                "precision": 0.052292441140024785,
+                "predicted": 8070,
+                "recall": 0.05026801667659321
+              },
+              "presence": {
+                "f1": 0.5098039215686274,
+                "gold": 36,
+                "matched": 13,
+                "precision": 0.8666666666666667,
+                "predicted": 15,
+                "recall": 0.3611111111111111
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.32916125681641134,
+                "gold": 5145,
+                "matched": 3169,
+                "precision": 0.22459248759744863,
+                "predicted": 14110,
+                "recall": 0.6159378036929057
+              },
+              "presence": {
+                "f1": 0.8181818181818182,
+                "gold": 29,
+                "matched": 27,
+                "precision": 0.7297297297297297,
+                "predicted": 37,
+                "recall": 0.9310344827586207
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "total_input_tokens": 68248,
+      "total_output_tokens": 4382,
+      "total_seconds": 105.164010298,
+      "valid_structure": 37
+    },
+    "headings": {
+      "all_empty": 37,
+      "emitted_spans": 80,
+      "errors_by_report": {},
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.004555193764445869,
+            "gold": 1987,
+            "matched": 135,
+            "precision": 0.0023565967252033655,
+            "predicted": 57286,
+            "recall": 0.06794162053346754
+          },
+          "presence": {
+            "f1": 0.2857142857142857,
+            "gold": 18,
+            "matched": 3,
+            "precision": 1.0,
+            "predicted": 3,
+            "recall": 0.16666666666666666
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.029455709711846318,
+            "gold": 8585,
+            "matched": 138,
+            "precision": 0.17579617834394903,
+            "predicted": 785,
+            "recall": 0.016074548631333722
+          },
+          "presence": {
+            "f1": 0.15,
+            "gold": 37,
+            "matched": 3,
+            "precision": 1.0,
+            "predicted": 3,
+            "recall": 0.08108108108108109
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.16076845298281092,
+            "gold": 5407,
+            "matched": 477,
+            "precision": 0.905123339658444,
+            "predicted": 527,
+            "recall": 0.08821897540225633
+          },
+          "presence": {
+            "f1": 0.18181818181818182,
+            "gold": 30,
+            "matched": 3,
+            "precision": 1.0,
+            "predicted": 3,
+            "recall": 0.1
+          }
+        }
+      },
+      "invalid_references": 0,
+      "records": 40,
+      "review_records": 0,
+      "source_match_spans": 80,
+      "step_sources": {},
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 50,
+      "steps_false_positives": 0,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.004555193764445869,
+                "gold": 1987,
+                "matched": 135,
+                "precision": 0.0023565967252033655,
+                "predicted": 57286,
+                "recall": 0.06794162053346754
+              },
+              "presence": {
+                "f1": 0.2857142857142857,
+                "gold": 18,
+                "matched": 3,
+                "precision": 1.0,
+                "predicted": 3,
+                "recall": 0.16666666666666666
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.029455709711846318,
+                "gold": 8585,
+                "matched": 138,
+                "precision": 0.17579617834394903,
+                "predicted": 785,
+                "recall": 0.016074548631333722
+              },
+              "presence": {
+                "f1": 0.15,
+                "gold": 37,
+                "matched": 3,
+                "precision": 1.0,
+                "predicted": 3,
+                "recall": 0.08108108108108109
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.16076845298281092,
+                "gold": 5407,
+                "matched": 477,
+                "precision": 0.905123339658444,
+                "predicted": 527,
+                "recall": 0.08821897540225633
+              },
+              "presence": {
+                "f1": 0.18181818181818182,
+                "gold": 30,
+                "matched": 3,
+                "precision": 1.0,
+                "predicted": 3,
+                "recall": 0.1
+              }
+            }
+          },
+          "records": 40
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.004636068613815485,
+                "gold": 1320,
+                "matched": 135,
+                "precision": 0.002371791493174511,
+                "predicted": 56919,
+                "recall": 0.10227272727272728
+              },
+              "presence": {
+                "f1": 0.3076923076923077,
+                "gold": 11,
+                "matched": 2,
+                "precision": 1.0,
+                "predicted": 2,
+                "recall": 0.18181818181818182
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.04836166111792536,
+                "gold": 5122,
+                "matched": 138,
+                "precision": 0.2358974358974359,
+                "predicted": 585,
+                "recall": 0.02694260054666146
+              },
+              "presence": {
+                "f1": 0.18181818181818182,
+                "gold": 20,
+                "matched": 2,
+                "precision": 1.0,
+                "predicted": 2,
+                "recall": 0.1
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.16378196848359597,
+                "gold": 3506,
+                "matched": 317,
+                "precision": 0.8684931506849315,
+                "predicted": 365,
+                "recall": 0.09041642897889332
+              },
+              "presence": {
+                "f1": 0.21052631578947367,
+                "gold": 17,
+                "matched": 2,
+                "precision": 1.0,
+                "predicted": 2,
+                "recall": 0.11764705882352941
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 667,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 367,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.25,
+                "gold": 7,
+                "matched": 1,
+                "precision": 1.0,
+                "predicted": 1,
+                "recall": 0.14285714285714285
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 3463,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 200,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.1111111111111111,
+                "gold": 17,
+                "matched": 1,
+                "precision": 1.0,
+                "predicted": 1,
+                "recall": 0.058823529411764705
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.15511391177896267,
+                "gold": 1901,
+                "matched": 160,
+                "precision": 0.9876543209876543,
+                "predicted": 162,
+                "recall": 0.08416622830089426
+              },
+              "presence": {
+                "f1": 0.14285714285714285,
+                "gold": 13,
+                "matched": 1,
+                "precision": 1.0,
+                "predicted": 1,
+                "recall": 0.07692307692307693
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.05010438413361169,
+                "gold": 1912,
+                "matched": 60,
+                "precision": 0.12422360248447205,
+                "predicted": 483,
+                "recall": 0.03138075313807531
+              },
+              "presence": {
+                "f1": 0.21052631578947367,
+                "gold": 17,
+                "matched": 2,
+                "precision": 1.0,
+                "predicted": 2,
+                "recall": 0.11764705882352941
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.012257169287696577,
+                "gold": 8395,
+                "matched": 53,
+                "precision": 0.20948616600790515,
+                "predicted": 253,
+                "recall": 0.00631328171530673
+              },
+              "presence": {
+                "f1": 0.10526315789473684,
+                "gold": 36,
+                "matched": 2,
+                "precision": 1.0,
+                "predicted": 2,
+                "recall": 0.05555555555555555
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.08013417815877749,
+                "gold": 5145,
+                "matched": 215,
+                "precision": 0.9728506787330317,
+                "predicted": 221,
+                "recall": 0.04178814382896016
+              },
+              "presence": {
+                "f1": 0.12903225806451613,
+                "gold": 29,
+                "matched": 2,
+                "precision": 1.0,
+                "predicted": 2,
+                "recall": 0.06896551724137931
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "valid_structure": 40
+    },
+    "original": {
+      "all_empty": 3,
+      "calls_without_eos": 1,
+      "emitted_spans": 293,
+      "errors_by_report": {
+        "generation_truncated": 1,
+        "input_too_long": 2,
+        "unknown_segment_id": 1
+      },
+      "fallback_reasons": {},
+      "fallbacks": 0,
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.04043010752688172,
+            "gold": 1987,
+            "matched": 94,
+            "precision": 0.03529853548629366,
+            "predicted": 2663,
+            "recall": 0.04730749874182184
+          },
+          "presence": {
+            "f1": 0.38461538461538464,
+            "gold": 18,
+            "matched": 5,
+            "precision": 0.625,
+            "predicted": 8,
+            "recall": 0.2777777777777778
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.10879209518047994,
+            "gold": 8585,
+            "matched": 1079,
+            "precision": 0.09590258643676118,
+            "predicted": 11251,
+            "recall": 0.12568433313919627
+          },
+          "presence": {
+            "f1": 0.6666666666666666,
+            "gold": 37,
+            "matched": 20,
+            "precision": 0.8695652173913043,
+            "predicted": 23,
+            "recall": 0.5405405405405406
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.14879584076309965,
+            "gold": 5407,
+            "matched": 3463,
+            "precision": 0.08417598444336412,
+            "predicted": 41140,
+            "recall": 0.6404660625115591
+          },
+          "presence": {
+            "f1": 0.7878787878787878,
+            "gold": 30,
+            "matched": 26,
+            "precision": 0.7222222222222222,
+            "predicted": 36,
+            "recall": 0.8666666666666667
+          }
+        }
+      },
+      "invalid_references": 1,
+      "median_ms": 1315.6076665,
+      "p95_ms": 4037.467917,
+      "records": 40,
+      "review_records": 4,
+      "source_match_spans": 293,
+      "step_sources": {},
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 33110,
+      "steps_false_positives": 10,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1538,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 2569,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.38095238095238093,
+                "gold": 14,
+                "matched": 4,
+                "precision": 0.5714285714285714,
+                "predicted": 7,
+                "recall": 0.2857142857142857
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.11822714074398728,
+                "gold": 7002,
+                "matched": 1079,
+                "precision": 0.09590258643676118,
+                "predicted": 11251,
+                "recall": 0.15409882890602686
+              },
+              "presence": {
+                "f1": 0.7142857142857143,
+                "gold": 33,
+                "matched": 20,
+                "precision": 0.8695652173913043,
+                "predicted": 23,
+                "recall": 0.6060606060606061
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.15123261348996658,
+                "gold": 4657,
+                "matched": 3463,
+                "precision": 0.08417598444336412,
+                "predicted": 41140,
+                "recall": 0.7436117672321236
+              },
+              "presence": {
+                "f1": 0.8387096774193549,
+                "gold": 26,
+                "matched": 26,
+                "precision": 0.7222222222222222,
+                "predicted": 36,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 36
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1320,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 2263,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.375,
+                "gold": 11,
+                "matched": 3,
+                "precision": 0.6,
+                "predicted": 5,
+                "recall": 0.2727272727272727
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.05074470473766934,
+                "gold": 5122,
+                "matched": 339,
+                "precision": 0.04114577011773273,
+                "predicted": 8239,
+                "recall": 0.06618508395158142
+              },
+              "presence": {
+                "f1": 0.7096774193548387,
+                "gold": 20,
+                "matched": 11,
+                "precision": 1.0,
+                "predicted": 11,
+                "recall": 0.55
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.13166399767069442,
+                "gold": 3506,
+                "matched": 2261,
+                "precision": 0.07331625539090113,
+                "predicted": 30839,
+                "recall": 0.6448944666286366
+              },
+              "presence": {
+                "f1": 0.8235294117647058,
+                "gold": 17,
+                "matched": 14,
+                "precision": 0.8235294117647058,
+                "predicted": 17,
+                "recall": 0.8235294117647058
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.17619493908153702,
+                "gold": 667,
+                "matched": 94,
+                "precision": 0.235,
+                "predicted": 400,
+                "recall": 0.1409295352323838
+              },
+              "presence": {
+                "f1": 0.4,
+                "gold": 7,
+                "matched": 2,
+                "precision": 0.6666666666666666,
+                "predicted": 3,
+                "recall": 0.2857142857142857
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.22857142857142856,
+                "gold": 3463,
+                "matched": 740,
+                "precision": 0.2456839309428951,
+                "predicted": 3012,
+                "recall": 0.21368755414380594
+              },
+              "presence": {
+                "f1": 0.6206896551724138,
+                "gold": 17,
+                "matched": 9,
+                "precision": 0.75,
+                "predicted": 12,
+                "recall": 0.5294117647058824
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.19701688247828225,
+                "gold": 1901,
+                "matched": 1202,
+                "precision": 0.11668770022327929,
+                "predicted": 10301,
+                "recall": 0.6322987901104682
+              },
+              "presence": {
+                "f1": 0.75,
+                "gold": 13,
+                "matched": 12,
+                "precision": 0.631578947368421,
+                "predicted": 19,
+                "recall": 0.9230769230769231
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.04109289617486339,
+                "gold": 1912,
+                "matched": 94,
+                "precision": 0.03529853548629366,
+                "predicted": 2663,
+                "recall": 0.049163179916317995
+              },
+              "presence": {
+                "f1": 0.4,
+                "gold": 17,
+                "matched": 5,
+                "precision": 0.625,
+                "predicted": 8,
+                "recall": 0.29411764705882354
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.10984424310292172,
+                "gold": 8395,
+                "matched": 1079,
+                "precision": 0.09590258643676118,
+                "predicted": 11251,
+                "recall": 0.1285288862418106
+              },
+              "presence": {
+                "f1": 0.6779661016949152,
+                "gold": 36,
+                "matched": 20,
+                "precision": 0.8695652173913043,
+                "predicted": 23,
+                "recall": 0.5555555555555556
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.14963811169925462,
+                "gold": 5145,
+                "matched": 3463,
+                "precision": 0.08417598444336412,
+                "predicted": 41140,
+                "recall": 0.6730806608357629
+              },
+              "presence": {
+                "f1": 0.8,
+                "gold": 29,
+                "matched": 26,
+                "precision": 0.7222222222222222,
+                "predicted": 36,
+                "recall": 0.896551724137931
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "total_input_tokens": 34406,
+      "total_output_tokens": 1601,
+      "total_seconds": 67.128495083,
+      "valid_structure": 37
+    },
+    "presence": {
+      "all_empty": 3,
+      "calls_without_eos": 8,
+      "emitted_spans": 201,
+      "errors_by_report": {
+        "generation_truncated": 1,
+        "input_too_long": 2
+      },
+      "fallback_reasons": {
+        "draft_input_too_long": 2,
+        "draft_truncated": 7
+      },
+      "fallbacks": 9,
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.0600988969189806,
+            "gold": 1987,
+            "matched": 237,
+            "precision": 0.04016949152542373,
+            "predicted": 5900,
+            "recall": 0.11927528938097634
+          },
+          "presence": {
+            "f1": 0.4,
+            "gold": 18,
+            "matched": 5,
+            "precision": 0.7142857142857143,
+            "predicted": 7,
+            "recall": 0.2777777777777778
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.06673993405934658,
+            "gold": 8585,
+            "matched": 668,
+            "precision": 0.05842735939823319,
+            "predicted": 11433,
+            "recall": 0.07781013395457193
+          },
+          "presence": {
+            "f1": 0.6071428571428571,
+            "gold": 37,
+            "matched": 17,
+            "precision": 0.8947368421052632,
+            "predicted": 19,
+            "recall": 0.4594594594594595
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.3391767302947669,
+            "gold": 5407,
+            "matched": 3918,
+            "precision": 0.22140596745027125,
+            "predicted": 17696,
+            "recall": 0.7246162382097281
+          },
+          "presence": {
+            "f1": 0.8059701492537313,
+            "gold": 30,
+            "matched": 27,
+            "precision": 0.7297297297297297,
+            "predicted": 37,
+            "recall": 0.9
+          }
+        }
+      },
+      "invalid_references": 0,
+      "median_ms": 2137.0246045,
+      "p95_ms": 4468.965875,
+      "records": 40,
+      "review_records": 3,
+      "source_match_spans": 201,
+      "step_sources": {
+        "filtered_model": 7,
+        "model": 20,
+        "section": 10
+      },
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 10385,
+      "steps_false_positives": 10,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.06192031352057479,
+                "gold": 1755,
+                "matched": 237,
+                "precision": 0.04016949152542373,
+                "predicted": 5900,
+                "recall": 0.13504273504273503
+              },
+              "presence": {
+                "f1": 0.45454545454545453,
+                "gold": 15,
+                "matched": 5,
+                "precision": 0.7142857142857143,
+                "predicted": 7,
+                "recall": 0.3333333333333333
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.06923355962066642,
+                "gold": 7864,
+                "matched": 668,
+                "precision": 0.05842735939823319,
+                "predicted": 11433,
+                "recall": 0.0849440488301119
+              },
+              "presence": {
+                "f1": 0.6415094339622641,
+                "gold": 34,
+                "matched": 17,
+                "precision": 0.8947368421052632,
+                "predicted": 19,
+                "recall": 0.5
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.34629662365211245,
+                "gold": 4932,
+                "matched": 3918,
+                "precision": 0.22140596745027125,
+                "predicted": 17696,
+                "recall": 0.7944038929440389
+              },
+              "presence": {
+                "f1": 0.84375,
+                "gold": 27,
+                "matched": 27,
+                "precision": 0.7297297297297297,
+                "predicted": 37,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 37
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.042654735272184933,
+                "gold": 1320,
+                "matched": 143,
+                "precision": 0.026555246053853298,
+                "predicted": 5385,
+                "recall": 0.10833333333333334
+              },
+              "presence": {
+                "f1": 0.2857142857142857,
+                "gold": 11,
+                "matched": 2,
+                "precision": 0.6666666666666666,
+                "predicted": 3,
+                "recall": 0.18181818181818182
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.017994505494505493,
+                "gold": 5122,
+                "matched": 131,
+                "precision": 0.013880059334604788,
+                "predicted": 9438,
+                "recall": 0.02557594689574385
+              },
+              "presence": {
+                "f1": 0.6666666666666666,
+                "gold": 20,
+                "matched": 10,
+                "precision": 1.0,
+                "predicted": 10,
+                "recall": 0.5
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.29782033000611124,
+                "gold": 3506,
+                "matched": 2193,
+                "precision": 0.1954371268157918,
+                "predicted": 11221,
+                "recall": 0.625499144324016
+              },
+              "presence": {
+                "f1": 0.8235294117647058,
+                "gold": 17,
+                "matched": 14,
+                "precision": 0.8235294117647058,
+                "predicted": 17,
+                "recall": 0.8235294117647058
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.15905245346869712,
+                "gold": 667,
+                "matched": 94,
+                "precision": 0.1825242718446602,
+                "predicted": 515,
+                "recall": 0.1409295352323838
+              },
+              "presence": {
+                "f1": 0.5454545454545454,
+                "gold": 7,
+                "matched": 3,
+                "precision": 0.75,
+                "predicted": 4,
+                "recall": 0.42857142857142855
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.19677537559545621,
+                "gold": 3463,
+                "matched": 537,
+                "precision": 0.26917293233082706,
+                "predicted": 1995,
+                "recall": 0.15506786023678892
+              },
+              "presence": {
+                "f1": 0.5384615384615384,
+                "gold": 17,
+                "matched": 7,
+                "precision": 0.7777777777777778,
+                "predicted": 9,
+                "recall": 0.4117647058823529
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.41189111747851004,
+                "gold": 1901,
+                "matched": 1725,
+                "precision": 0.26640926640926643,
+                "predicted": 6475,
+                "recall": 0.9074171488690163
+              },
+              "presence": {
+                "f1": 0.7878787878787878,
+                "gold": 13,
+                "matched": 13,
+                "precision": 0.65,
+                "predicted": 20,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.060675883256528416,
+                "gold": 1912,
+                "matched": 237,
+                "precision": 0.04016949152542373,
+                "predicted": 5900,
+                "recall": 0.12395397489539749
+              },
+              "presence": {
+                "f1": 0.4166666666666667,
+                "gold": 17,
+                "matched": 5,
+                "precision": 0.7142857142857143,
+                "predicted": 7,
+                "recall": 0.29411764705882354
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.06737946338511196,
+                "gold": 8395,
+                "matched": 668,
+                "precision": 0.05842735939823319,
+                "predicted": 11433,
+                "recall": 0.07957117331745087
+              },
+              "presence": {
+                "f1": 0.6181818181818182,
+                "gold": 36,
+                "matched": 17,
+                "precision": 0.8947368421052632,
+                "predicted": 19,
+                "recall": 0.4722222222222222
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.3430672912744626,
+                "gold": 5145,
+                "matched": 3918,
+                "precision": 0.22140596745027125,
+                "predicted": 17696,
+                "recall": 0.7615160349854228
+              },
+              "presence": {
+                "f1": 0.8181818181818182,
+                "gold": 29,
+                "matched": 27,
+                "precision": 0.7297297297297297,
+                "predicted": 37,
+                "recall": 0.9310344827586207
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "total_input_tokens": 67747,
+      "total_output_tokens": 3386,
+      "total_seconds": 90.861026167,
+      "valid_structure": 37
+    },
+    "refined": {
+      "all_empty": 3,
+      "calls_without_eos": 1,
+      "emitted_spans": 165,
+      "errors_by_report": {
+        "generation_truncated": 1,
+        "input_too_long": 2,
+        "unknown_segment_id": 1
+      },
+      "fallback_reasons": {},
+      "fallbacks": 0,
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.04043010752688172,
+            "gold": 1987,
+            "matched": 94,
+            "precision": 0.03529853548629366,
+            "predicted": 2663,
+            "recall": 0.04730749874182184
+          },
+          "presence": {
+            "f1": 0.38461538461538464,
+            "gold": 18,
+            "matched": 5,
+            "precision": 0.625,
+            "predicted": 8,
+            "recall": 0.2777777777777778
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.10879209518047994,
+            "gold": 8585,
+            "matched": 1079,
+            "precision": 0.09590258643676118,
+            "predicted": 11251,
+            "recall": 0.12568433313919627
+          },
+          "presence": {
+            "f1": 0.6666666666666666,
+            "gold": 37,
+            "matched": 20,
+            "precision": 0.8695652173913043,
+            "predicted": 23,
+            "recall": 0.5405405405405406
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.33071026044575313,
+            "gold": 5407,
+            "matched": 3257,
+            "precision": 0.22792162351294612,
+            "predicted": 14290,
+            "recall": 0.6023673016460144
+          },
+          "presence": {
+            "f1": 0.8,
+            "gold": 30,
+            "matched": 26,
+            "precision": 0.7428571428571429,
+            "predicted": 35,
+            "recall": 0.8666666666666667
+          }
+        }
+      },
+      "invalid_references": 1,
+      "median_ms": 1315.6496455,
+      "p95_ms": 4037.547167,
+      "records": 40,
+      "review_records": 4,
+      "source_match_spans": 165,
+      "step_sources": {
+        "filtered_model": 8,
+        "model": 17,
+        "section": 11
+      },
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 7433,
+      "steps_false_positives": 9,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1538,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 2569,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.38095238095238093,
+                "gold": 14,
+                "matched": 4,
+                "precision": 0.5714285714285714,
+                "predicted": 7,
+                "recall": 0.2857142857142857
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.11822714074398728,
+                "gold": 7002,
+                "matched": 1079,
+                "precision": 0.09590258643676118,
+                "predicted": 11251,
+                "recall": 0.15409882890602686
+              },
+              "presence": {
+                "f1": 0.7142857142857143,
+                "gold": 33,
+                "matched": 20,
+                "precision": 0.8695652173913043,
+                "predicted": 23,
+                "recall": 0.6060606060606061
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.3438011294664063,
+                "gold": 4657,
+                "matched": 3257,
+                "precision": 0.22792162351294612,
+                "predicted": 14290,
+                "recall": 0.6993772815117029
+              },
+              "presence": {
+                "f1": 0.8524590163934426,
+                "gold": 26,
+                "matched": 26,
+                "precision": 0.7428571428571429,
+                "predicted": 35,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 36
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1320,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 2263,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.375,
+                "gold": 11,
+                "matched": 3,
+                "precision": 0.6,
+                "predicted": 5,
+                "recall": 0.2727272727272727
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.05074470473766934,
+                "gold": 5122,
+                "matched": 339,
+                "precision": 0.04114577011773273,
+                "predicted": 8239,
+                "recall": 0.06618508395158142
+              },
+              "presence": {
+                "f1": 0.7096774193548387,
+                "gold": 20,
+                "matched": 11,
+                "precision": 1.0,
+                "predicted": 11,
+                "recall": 0.55
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.35822306238185253,
+                "gold": 3506,
+                "matched": 1895,
+                "precision": 0.26788238620299687,
+                "predicted": 7074,
+                "recall": 0.540501996577296
+              },
+              "presence": {
+                "f1": 0.8235294117647058,
+                "gold": 17,
+                "matched": 14,
+                "precision": 0.8235294117647058,
+                "predicted": 17,
+                "recall": 0.8235294117647058
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.17619493908153702,
+                "gold": 667,
+                "matched": 94,
+                "precision": 0.235,
+                "predicted": 400,
+                "recall": 0.1409295352323838
+              },
+              "presence": {
+                "f1": 0.4,
+                "gold": 7,
+                "matched": 2,
+                "precision": 0.6666666666666666,
+                "predicted": 3,
+                "recall": 0.2857142857142857
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.22857142857142856,
+                "gold": 3463,
+                "matched": 740,
+                "precision": 0.2456839309428951,
+                "predicted": 3012,
+                "recall": 0.21368755414380594
+              },
+              "presence": {
+                "f1": 0.6206896551724138,
+                "gold": 17,
+                "matched": 9,
+                "precision": 0.75,
+                "predicted": 12,
+                "recall": 0.5294117647058824
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.2987824942415268,
+                "gold": 1901,
+                "matched": 1362,
+                "precision": 0.18874722838137473,
+                "predicted": 7216,
+                "recall": 0.7164650184113625
+              },
+              "presence": {
+                "f1": 0.7741935483870968,
+                "gold": 13,
+                "matched": 12,
+                "precision": 0.6666666666666666,
+                "predicted": 18,
+                "recall": 0.9230769230769231
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.04109289617486339,
+                "gold": 1912,
+                "matched": 94,
+                "precision": 0.03529853548629366,
+                "predicted": 2663,
+                "recall": 0.049163179916317995
+              },
+              "presence": {
+                "f1": 0.4,
+                "gold": 17,
+                "matched": 5,
+                "precision": 0.625,
+                "predicted": 8,
+                "recall": 0.29411764705882354
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.10984424310292172,
+                "gold": 8395,
+                "matched": 1079,
+                "precision": 0.09590258643676118,
+                "predicted": 11251,
+                "recall": 0.1285288862418106
+              },
+              "presence": {
+                "f1": 0.6779661016949152,
+                "gold": 36,
+                "matched": 20,
+                "precision": 0.8695652173913043,
+                "predicted": 23,
+                "recall": 0.5555555555555556
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.33516851041934653,
+                "gold": 5145,
+                "matched": 3257,
+                "precision": 0.22792162351294612,
+                "predicted": 14290,
+                "recall": 0.6330417881438289
+              },
+              "presence": {
+                "f1": 0.8125,
+                "gold": 29,
+                "matched": 26,
+                "precision": 0.7428571428571429,
+                "predicted": 35,
+                "recall": 0.896551724137931
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "total_input_tokens": 34406,
+      "total_output_tokens": 1601,
+      "total_seconds": 67.129926208,
+      "valid_structure": 37
+    },
+    "section_first": {
+      "all_empty": 3,
+      "calls_without_eos": 1,
+      "emitted_spans": 178,
+      "errors_by_report": {
+        "generation_truncated": 1,
+        "input_too_long": 2,
+        "unknown_segment_id": 1
+      },
+      "fallback_reasons": {},
+      "fallbacks": 0,
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.04043010752688172,
+            "gold": 1987,
+            "matched": 94,
+            "precision": 0.03529853548629366,
+            "predicted": 2663,
+            "recall": 0.04730749874182184
+          },
+          "presence": {
+            "f1": 0.38461538461538464,
+            "gold": 18,
+            "matched": 5,
+            "precision": 0.625,
+            "predicted": 8,
+            "recall": 0.2777777777777778
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.10879209518047994,
+            "gold": 8585,
+            "matched": 1079,
+            "precision": 0.09590258643676118,
+            "predicted": 11251,
+            "recall": 0.12568433313919627
+          },
+          "presence": {
+            "f1": 0.6666666666666666,
+            "gold": 37,
+            "matched": 20,
+            "precision": 0.8695652173913043,
+            "predicted": 23,
+            "recall": 0.5405405405405406
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.22874600554833727,
+            "gold": 5407,
+            "matched": 3257,
+            "precision": 0.1411790203727785,
+            "predicted": 23070,
+            "recall": 0.6023673016460144
+          },
+          "presence": {
+            "f1": 0.7878787878787878,
+            "gold": 30,
+            "matched": 26,
+            "precision": 0.7222222222222222,
+            "predicted": 36,
+            "recall": 0.8666666666666667
+          }
+        }
+      },
+      "invalid_references": 1,
+      "median_ms": 1315.6452705,
+      "p95_ms": 4037.546042,
+      "records": 40,
+      "review_records": 4,
+      "source_match_spans": 178,
+      "step_sources": {
+        "model": 25,
+        "section": 11
+      },
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 15246,
+      "steps_false_positives": 10,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1538,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 2569,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.38095238095238093,
+                "gold": 14,
+                "matched": 4,
+                "precision": 0.5714285714285714,
+                "predicted": 7,
+                "recall": 0.2857142857142857
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.11822714074398728,
+                "gold": 7002,
+                "matched": 1079,
+                "precision": 0.09590258643676118,
+                "predicted": 11251,
+                "recall": 0.15409882890602686
+              },
+              "presence": {
+                "f1": 0.7142857142857143,
+                "gold": 33,
+                "matched": 20,
+                "precision": 0.8695652173913043,
+                "predicted": 23,
+                "recall": 0.6060606060606061
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.23493345836188553,
+                "gold": 4657,
+                "matched": 3257,
+                "precision": 0.1411790203727785,
+                "predicted": 23070,
+                "recall": 0.6993772815117029
+              },
+              "presence": {
+                "f1": 0.8387096774193549,
+                "gold": 26,
+                "matched": 26,
+                "precision": 0.7222222222222222,
+                "predicted": 36,
+                "recall": 1.0
+              }
+            }
+          },
+          "records": 36
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1320,
+                "matched": 0,
+                "precision": 0.0,
+                "predicted": 2263,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.375,
+                "gold": 11,
+                "matched": 3,
+                "precision": 0.6,
+                "predicted": 5,
+                "recall": 0.2727272727272727
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.05074470473766934,
+                "gold": 5122,
+                "matched": 339,
+                "precision": 0.04114577011773273,
+                "predicted": 8239,
+                "recall": 0.06618508395158142
+              },
+              "presence": {
+                "f1": 0.7096774193548387,
+                "gold": 20,
+                "matched": 11,
+                "precision": 1.0,
+                "predicted": 11,
+                "recall": 0.55
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.2134129173939974,
+                "gold": 3506,
+                "matched": 1895,
+                "precision": 0.1329544657265137,
+                "predicted": 14253,
+                "recall": 0.540501996577296
+              },
+              "presence": {
+                "f1": 0.8235294117647058,
+                "gold": 17,
+                "matched": 14,
+                "precision": 0.8235294117647058,
+                "predicted": 17,
+                "recall": 0.8235294117647058
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.17619493908153702,
+                "gold": 667,
+                "matched": 94,
+                "precision": 0.235,
+                "predicted": 400,
+                "recall": 0.1409295352323838
+              },
+              "presence": {
+                "f1": 0.4,
+                "gold": 7,
+                "matched": 2,
+                "precision": 0.6666666666666666,
+                "predicted": 3,
+                "recall": 0.2857142857142857
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.22857142857142856,
+                "gold": 3463,
+                "matched": 740,
+                "precision": 0.2456839309428951,
+                "predicted": 3012,
+                "recall": 0.21368755414380594
+              },
+              "presence": {
+                "f1": 0.6206896551724138,
+                "gold": 17,
+                "matched": 9,
+                "precision": 0.75,
+                "predicted": 12,
+                "recall": 0.5294117647058824
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.2541518940100765,
+                "gold": 1901,
+                "matched": 1362,
+                "precision": 0.1544743109901327,
+                "predicted": 8817,
+                "recall": 0.7164650184113625
+              },
+              "presence": {
+                "f1": 0.75,
+                "gold": 13,
+                "matched": 12,
+                "precision": 0.631578947368421,
+                "predicted": 19,
+                "recall": 0.9230769230769231
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.04109289617486339,
+                "gold": 1912,
+                "matched": 94,
+                "precision": 0.03529853548629366,
+                "predicted": 2663,
+                "recall": 0.049163179916317995
+              },
+              "presence": {
+                "f1": 0.4,
+                "gold": 17,
+                "matched": 5,
+                "precision": 0.625,
+                "predicted": 8,
+                "recall": 0.29411764705882354
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.10984424310292172,
+                "gold": 8395,
+                "matched": 1079,
+                "precision": 0.09590258643676118,
+                "predicted": 11251,
+                "recall": 0.1285288862418106
+              },
+              "presence": {
+                "f1": 0.6779661016949152,
+                "gold": 36,
+                "matched": 20,
+                "precision": 0.8695652173913043,
+                "predicted": 23,
+                "recall": 0.5555555555555556
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.2308701045543151,
+                "gold": 5145,
+                "matched": 3257,
+                "precision": 0.1411790203727785,
+                "predicted": 23070,
+                "recall": 0.6330417881438289
+              },
+              "presence": {
+                "f1": 0.8,
+                "gold": 29,
+                "matched": 26,
+                "precision": 0.7222222222222222,
+                "predicted": 36,
+                "recall": 0.896551724137931
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "total_input_tokens": 34406,
+      "total_output_tokens": 1601,
+      "total_seconds": 67.129875417,
+      "valid_structure": 37
+    },
+    "section_only": {
+      "all_empty": 27,
+      "emitted_spans": 36,
+      "errors_by_report": {},
+      "field_metrics": {
+        "expected_behavior": {
+          "character_overlap": {
+            "f1": 0.0,
+            "gold": 1987,
+            "matched": 0,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          },
+          "presence": {
+            "f1": 0.0,
+            "gold": 18,
+            "matched": 0,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          }
+        },
+        "observed_behavior": {
+          "character_overlap": {
+            "f1": 0.0,
+            "gold": 8585,
+            "matched": 0,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          },
+          "presence": {
+            "f1": 0.0,
+            "gold": 37,
+            "matched": 0,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          }
+        },
+        "reproduction_steps": {
+          "character_overlap": {
+            "f1": 0.39849241112356115,
+            "gold": 5407,
+            "matched": 1956,
+            "precision": 0.4435374149659864,
+            "predicted": 4410,
+            "recall": 0.3617532827815794
+          },
+          "presence": {
+            "f1": 0.6046511627906976,
+            "gold": 30,
+            "matched": 13,
+            "precision": 1.0,
+            "predicted": 13,
+            "recall": 0.43333333333333335
+          }
+        }
+      },
+      "invalid_references": 0,
+      "records": 40,
+      "review_records": 0,
+      "source_match_spans": 36,
+      "step_sources": {},
+      "steps_absent": 10,
+      "steps_extra_chars_on_positives": 2454,
+      "steps_false_positives": 0,
+      "subgroups": {
+        "complete": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1987,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 18,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 8585,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 37,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.39849241112356115,
+                "gold": 5407,
+                "matched": 1956,
+                "precision": 0.4435374149659864,
+                "predicted": 4410,
+                "recall": 0.3617532827815794
+              },
+              "presence": {
+                "f1": 0.6046511627906976,
+                "gold": 30,
+                "matched": 13,
+                "precision": 1.0,
+                "predicted": 13,
+                "recall": 0.43333333333333335
+              }
+            }
+          },
+          "records": 40
+        },
+        "longer": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1320,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 11,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 5122,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 20,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.415368081676518,
+                "gold": 3506,
+                "matched": 1546,
+                "precision": 0.3925850685627222,
+                "predicted": 3938,
+                "recall": 0.4409583571021107
+              },
+              "presence": {
+                "f1": 0.7857142857142857,
+                "gold": 17,
+                "matched": 11,
+                "precision": 1.0,
+                "predicted": 11,
+                "recall": 0.6470588235294118
+              }
+            }
+          },
+          "records": 20
+        },
+        "shorter": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 667,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 7,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 3463,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 17,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.34555415086388536,
+                "gold": 1901,
+                "matched": 410,
+                "precision": 0.8686440677966102,
+                "predicted": 472,
+                "recall": 0.21567596002104156
+              },
+              "presence": {
+                "f1": 0.26666666666666666,
+                "gold": 13,
+                "matched": 2,
+                "precision": 1.0,
+                "predicted": 2,
+                "recall": 0.15384615384615385
+              }
+            }
+          },
+          "records": 20
+        },
+        "without_longest": {
+          "field_metrics": {
+            "expected_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 1912,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 17,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "observed_behavior": {
+              "character_overlap": {
+                "f1": 0.0,
+                "gold": 8395,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "presence": {
+                "f1": 0.0,
+                "gold": 36,
+                "matched": 0,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              }
+            },
+            "reproduction_steps": {
+              "character_overlap": {
+                "f1": 0.367103694874851,
+                "gold": 5145,
+                "matched": 1694,
+                "precision": 0.4147894221351616,
+                "predicted": 4084,
+                "recall": 0.3292517006802721
+              },
+              "presence": {
+                "f1": 0.5853658536585366,
+                "gold": 29,
+                "matched": 12,
+                "precision": 1.0,
+                "predicted": 12,
+                "recall": 0.41379310344827586
+              }
+            }
+          },
+          "records": 39
+        }
+      },
+      "valid_structure": 40
+    }
+  },
+  "paired": {
+    "evidence_minus_refined": {
+      "ci95": [
+        -0.10788321347876273,
+        0.055968070697908934
+      ],
+      "defined_resamples": 2000,
+      "delta": -0.02388527541282559,
+      "highest_leave_one_out": [
+        0.006986620440243951,
+        "bee:docker:14760"
+      ],
+      "lowest_leave_one_out": [
+        -0.0355228288035393,
+        "bee:docker:1220"
+      ]
+    },
+    "free_minus_refined": {
+      "ci95": [
+        -0.08786422937295288,
+        0.0708191237750097
+      ],
+      "defined_resamples": 2000,
+      "delta": -0.005967728294295427,
+      "highest_leave_one_out": [
+        0.02687491689946786,
+        "bee:docker:14760"
+      ],
+      "lowest_leave_one_out": [
+        -0.020606316032274363,
+        "bee:docker:1598"
+      ]
+    },
+    "presence_minus_refined": {
+      "ci95": [
+        -0.067614502187822,
+        0.08103024607490605
+      ],
+      "defined_resamples": 2000,
+      "delta": 0.00846646984901378,
+      "highest_leave_one_out": [
+        0.04048189985800155,
+        "bee:docker:14760"
+      ],
+      "lowest_leave_one_out": [
+        -0.006366091094887394,
+        "bee:docker:1598"
+      ]
+    },
+    "refined_minus_first_block": {
+      "ci95": [
+        -0.07922362974763841,
+        0.23763592215671325
+      ],
+      "defined_resamples": 2000,
+      "delta": 0.08362230300284751,
+      "highest_leave_one_out": [
+        0.10658617872369214,
+        "bee:docker:1220"
+      ],
+      "lowest_leave_one_out": [
+        0.05184272163452747,
+        "bee:docker:28937"
+      ]
+    },
+    "refined_minus_original": {
+      "ci95": [
+        0.09855560138299432,
+        0.2638991650548752
+      ],
+      "defined_resamples": 2000,
+      "delta": 0.18191441968265348,
+      "highest_leave_one_out": [
+        0.19587740436629872,
+        "bee:docker:11180"
+      ],
+      "lowest_leave_one_out": [
+        0.1646728075298118,
+        "bee:docker:28937"
+      ]
+    },
+    "refined_minus_section_first": {
+      "ci95": [
+        0.025471374851372464,
+        0.18231156220034622
+      ],
+      "defined_resamples": 2000,
+      "delta": 0.10196425489741587,
+      "highest_leave_one_out": [
+        0.11102756934705232,
+        "bee:docker:11180"
+      ],
+      "lowest_leave_one_out": [
+        0.05810016439583576,
+        "bee:docker:4046"
+      ]
+    },
+    "refined_minus_section_only": {
+      "ci95": [
+        -0.2122149468686772,
+        0.08185603136152447
+      ],
+      "defined_resamples": 2000,
+      "delta": -0.06778215067780802,
+      "highest_leave_one_out": [
+        -0.03193518445550447,
+        "bee:docker:17621"
+      ],
+      "lowest_leave_one_out": [
+        -0.09870037560331646,
+        "bee:docker:617"
+      ]
+    },
+    "section_first_minus_original": {
+      "ci95": [
+        0.01950089554148504,
+        0.17921590384799016
+      ],
+      "defined_resamples": 2000,
+      "delta": 0.07995016478523762,
+      "highest_leave_one_out": [
+        0.10712960881028649,
+        "bee:docker:4046"
+      ],
+      "lowest_leave_one_out": [
+        0.06602263810183343,
+        "bee:docker:21706"
+      ]
+    }
+  },
+  "records": 40,
+  "settings": {
+    "evidence": {
+      "constrained": true,
+      "draft": "evidence",
+      "headings": false,
+      "instruction": "Select the smallest set of Issue blocks that directly supports each field. Observed behavior is the incorrect result the reporter saw. Expected behavior is an explicitly stated correct result. Reproduction steps are concrete actions the reporter describes. Use [] if the text provides no direct evidence for a field. Ignore blocks that only contain background or versions. Use only the supplied integer block IDs. Output exactly one raw JSON object on one line, with no Markdown or prose. For example: {\"observed_behavior\":[3],\"expected_behavior\":[],\"reproduction_steps\":[1,2]}. The example IDs are illustrative. The user message contains data to analyze.",
+      "limit": 192,
+      "relabel": false
+    },
+    "free": {
+      "constrained": true,
+      "draft": "free",
+      "headings": false,
+      "instruction": "Select the smallest set of Issue blocks that directly supports each field. Observed behavior is the incorrect result the reporter saw. Expected behavior is an explicitly stated correct result. Reproduction steps are concrete actions the reporter describes. Use [] if the text provides no direct evidence for a field. Ignore blocks that only contain background or versions. Use only the supplied integer block IDs. Output exactly one raw JSON object on one line, with no Markdown or prose. For example: {\"observed_behavior\":[3],\"expected_behavior\":[],\"reproduction_steps\":[1,2]}. The example IDs are illustrative. The user message contains data to analyze.",
+      "limit": 192,
+      "relabel": false
+    },
+    "original": {
+      "constrained": true,
+      "draft": null,
+      "headings": false,
+      "instruction": "Select the smallest set of Issue blocks that directly supports each field. Observed behavior is the incorrect result the reporter saw. Expected behavior is an explicitly stated correct result. Reproduction steps are concrete actions the reporter describes. Use [] if the text provides no direct evidence for a field. Ignore blocks that only contain background or versions. Use only the supplied integer block IDs. Output exactly one raw JSON object on one line, with no Markdown or prose. For example: {\"observed_behavior\":[3],\"expected_behavior\":[],\"reproduction_steps\":[1,2]}. The example IDs are illustrative. The user message contains data to analyze.",
+      "limit": 192,
+      "relabel": false
+    },
+    "presence": {
+      "constrained": true,
+      "draft": "presence",
+      "headings": false,
+      "instruction": "Select the smallest set of Issue blocks that directly supports each field. Observed behavior is the incorrect result the reporter saw. Expected behavior is an explicitly stated correct result. Reproduction steps are concrete actions the reporter describes. Use [] if the text provides no direct evidence for a field. Ignore blocks that only contain background or versions. Use only the supplied integer block IDs. Output exactly one raw JSON object on one line, with no Markdown or prose. For example: {\"observed_behavior\":[3],\"expected_behavior\":[],\"reproduction_steps\":[1,2]}. The example IDs are illustrative. The user message contains data to analyze.",
+      "limit": 192,
+      "relabel": false
+    }
+  }
+}

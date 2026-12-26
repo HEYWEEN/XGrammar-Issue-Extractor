@@ -1,0 +1,210 @@
+{
+  "sources": {
+    "input_sha256": "03e20dad47a053576da216f9641180018c5d576d86a80197e8bc7048e79182a4",
+    "gold_sha256": "141d46560c7f97d5f7e33b03597193bc8d55aa6169c6dc4a8727964e09228920",
+    "model_config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "device": "cuda",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 192
+  },
+  "modes": {
+    "headings": {
+      "records": 60,
+      "valid_structure": 60,
+      "review_records": 0,
+      "emitted_spans": 7,
+      "source_match_spans": 7,
+      "invalid_references": 0,
+      "field_metrics": {
+        "observed_behavior": {
+          "presence": {
+            "matched": 1,
+            "predicted": 1,
+            "gold": 56,
+            "precision": 1.0,
+            "recall": 0.017857142857142856,
+            "f1": 0.03508771929824561
+          },
+          "character_overlap": {
+            "matched": 33,
+            "predicted": 33,
+            "gold": 11168,
+            "precision": 1.0,
+            "recall": 0.00295487106017192,
+            "f1": 0.0058923310418712615
+          }
+        },
+        "expected_behavior": {
+          "presence": {
+            "matched": 1,
+            "predicted": 1,
+            "gold": 20,
+            "precision": 1.0,
+            "recall": 0.05,
+            "f1": 0.09523809523809523
+          },
+          "character_overlap": {
+            "matched": 105,
+            "predicted": 105,
+            "gold": 2035,
+            "precision": 1.0,
+            "recall": 0.051597051597051594,
+            "f1": 0.09813084112149532
+          }
+        },
+        "reproduction_steps": {
+          "presence": {
+            "matched": 2,
+            "predicted": 2,
+            "gold": 35,
+            "precision": 1.0,
+            "recall": 0.05714285714285714,
+            "f1": 0.10810810810810811
+          },
+          "character_overlap": {
+            "matched": 201,
+            "predicted": 940,
+            "gold": 5341,
+            "precision": 0.21382978723404256,
+            "recall": 0.03763340198464707,
+            "f1": 0.06400254736506926
+          }
+        }
+      },
+      "setup_seconds": 3.259629011154175e-07,
+      "extraction_seconds": 0.00669456459581852
+    },
+    "prompt": {
+      "records": 60,
+      "valid_structure": 23,
+      "review_records": 38,
+      "emitted_spans": 182,
+      "source_match_spans": 182,
+      "invalid_references": 2,
+      "field_metrics": {
+        "observed_behavior": {
+          "presence": {
+            "matched": 22,
+            "predicted": 22,
+            "gold": 56,
+            "precision": 1.0,
+            "recall": 0.39285714285714285,
+            "f1": 0.5641025641025641
+          },
+          "character_overlap": {
+            "matched": 487,
+            "predicted": 2842,
+            "gold": 11168,
+            "precision": 0.1713581984517945,
+            "recall": 0.043606733524355304,
+            "f1": 0.06952177016416845
+          }
+        },
+        "expected_behavior": {
+          "presence": {
+            "matched": 1,
+            "predicted": 3,
+            "gold": 20,
+            "precision": 0.3333333333333333,
+            "recall": 0.05,
+            "f1": 0.08695652173913043
+          },
+          "character_overlap": {
+            "matched": 105,
+            "predicted": 499,
+            "gold": 2035,
+            "precision": 0.21042084168336672,
+            "recall": 0.051597051597051594,
+            "f1": 0.08287292817679558
+          }
+        },
+        "reproduction_steps": {
+          "presence": {
+            "matched": 15,
+            "predicted": 31,
+            "gold": 35,
+            "precision": 0.4838709677419355,
+            "recall": 0.42857142857142855,
+            "f1": 0.45454545454545453
+          },
+          "character_overlap": {
+            "matched": 1449,
+            "predicted": 25257,
+            "gold": 5341,
+            "precision": 0.05737023399453617,
+            "recall": 0.2712975098296199,
+            "f1": 0.09471207268448918
+          }
+        }
+      },
+      "setup_seconds": 1.409315561875701,
+      "extraction_seconds": 40.994793770834804
+    },
+    "adaptive": {
+      "records": 60,
+      "valid_structure": 58,
+      "review_records": 3,
+      "emitted_spans": 563,
+      "source_match_spans": 563,
+      "invalid_references": 2,
+      "field_metrics": {
+        "observed_behavior": {
+          "presence": {
+            "matched": 35,
+            "predicted": 38,
+            "gold": 56,
+            "precision": 0.9210526315789473,
+            "recall": 0.625,
+            "f1": 0.7446808510638298
+          },
+          "character_overlap": {
+            "matched": 1068,
+            "predicted": 7510,
+            "gold": 11168,
+            "precision": 0.1422103861517976,
+            "recall": 0.09563037249283668,
+            "f1": 0.11435913909412143
+          }
+        },
+        "expected_behavior": {
+          "presence": {
+            "matched": 5,
+            "predicted": 10,
+            "gold": 20,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          },
+          "character_overlap": {
+            "matched": 105,
+            "predicted": 2649,
+            "gold": 2035,
+            "precision": 0.039637599093997736,
+            "recall": 0.051597051597051594,
+            "f1": 0.0448334756618275
+          }
+        },
+        "reproduction_steps": {
+          "presence": {
+            "matched": 33,
+            "predicted": 58,
+            "gold": 35,
+            "precision": 0.5689655172413793,
+            "recall": 0.9428571428571428,
+            "f1": 0.7096774193548387
+          },
+          "character_overlap": {
+            "matched": 3630,
+            "predicted": 95172,
+            "gold": 5341,
+            "precision": 0.03814147018030513,
+            "recall": 0.6796480059913874,
+            "f1": 0.07222946285555103
+          }
+        }
+      },
+      "setup_seconds": 2.7091923486441374,
+      "extraction_seconds": 82.68716702051461
+    }
+  }
+}

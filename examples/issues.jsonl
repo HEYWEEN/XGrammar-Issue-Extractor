@@ -1,0 +1,2 @@
+{"id": "export-utf8", "body": "### Steps to reproduce\n1. Create a report named ‘München’.\n2. Export it as CSV.\n\n### Expected behavior\nThe download should preserve the report name.\n\n### Actual behavior\nThe filename is MÃ¼nchen.csv."}
+{"id": "cli-empty-input", "body": "Running the command on an empty directory prints the following exception.\n\n```text\nIndexError: list index out of range\n```\n\nI do not know what changed between releases."}

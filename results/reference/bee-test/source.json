@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/sea-lab-wm/bee-tool/tree/master/fse20-evaluation/data",
+  "archive_sha256": "3c318f2347634200d3d27b8f562a5305a7417c744d9c2ca109d3f55ac8330123",
+  "project": "docker",
+  "eligible": 336,
+  "development": 15,
+  "test": 60,
+  "seed": 20261201,
+  "text_scope": "BEE annotated descriptions, reconstructed from sentence and paragraph tags; titles excluded"
+}

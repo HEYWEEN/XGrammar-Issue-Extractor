@@ -1,0 +1,4 @@
+{"total": 4, "ok": 2, "needs_review": 2}
+{"total": 4, "ok": 2, "needs_review": 2}
+{"total": 4, "ok": 2, "needs_review": 2}
+Three CLI modes produced identical bytes, two valid reports, both input errors, and 23 source-verified evidence spans.

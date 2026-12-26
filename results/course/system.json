@@ -1,0 +1,164 @@
+{
+  "cold": {
+    "eager": {
+      "batch_seconds": [
+        85.927420083
+      ],
+      "batch_size": 60,
+      "cold_runs": 5,
+      "first_ten_seconds": [
+        13.8828115
+      ],
+      "median_first_s": 2.869788459,
+      "median_first_token_s": 2.51452975
+    },
+    "lazy": {
+      "batch_seconds": [
+        84.455367625
+      ],
+      "batch_size": 60,
+      "cold_runs": 5,
+      "first_ten_seconds": [
+        13.059765583
+      ],
+      "median_first_s": 1.169627166,
+      "median_first_token_s": 0.25015775
+    }
+  },
+  "issue": {
+    "modes": {
+      "adaptive": {
+        "cache_payload_bytes": 249348,
+        "compile_ms": 2650.145792,
+        "eligible_nodes": 75,
+        "max_us": 25052.75,
+        "mean_runtime_checks": 1767.817610062893,
+        "mean_us": 747.9550957372467,
+        "median_us": 15.917,
+        "nodes_built": 75,
+        "p95_us": 241.625,
+        "p99_us": 22428.459
+      },
+      "adaptive_lazy": {
+        "cache_payload_bytes": 235636,
+        "compile_ms": 3.285541,
+        "eligible_nodes": 75,
+        "max_us": 25832.0,
+        "mean_runtime_checks": 1767.817610062893,
+        "mean_us": 750.4649161425576,
+        "median_us": 15.875,
+        "nodes_built": 24,
+        "p95_us": 244.125,
+        "p99_us": 22493.042
+      },
+      "fixed": {
+        "cache_payload_bytes": 1643304,
+        "compile_ms": 2567.007083,
+        "eligible_nodes": 75,
+        "max_us": 25359.75,
+        "mean_runtime_checks": 1767.817610062893,
+        "mean_us": 753.021074074074,
+        "median_us": 17.209,
+        "nodes_built": 75,
+        "p95_us": 239.375,
+        "p99_us": 22605.166
+      },
+      "fixed_lazy": {
+        "cache_payload_bytes": 673700,
+        "compile_ms": 4.328791,
+        "eligible_nodes": 75,
+        "max_us": 25369.25,
+        "mean_runtime_checks": 1767.817610062893,
+        "mean_us": 752.1938756114605,
+        "median_us": 16.709,
+        "nodes_built": 24,
+        "p95_us": 242.291,
+        "p99_us": 22582.083
+      },
+      "scan": {
+        "cache_payload_bytes": 0,
+        "compile_ms": 3.503916,
+        "eligible_nodes": 0,
+        "max_us": 47747.166,
+        "mean_runtime_checks": 151643.0,
+        "mean_us": 22748.498216631724,
+        "median_us": 23295.875,
+        "nodes_built": 0,
+        "p95_us": 39978.459,
+        "p99_us": 43824.5
+      }
+    },
+    "prefixes": 477,
+    "records": 15,
+    "timed_samples_per_mode": 1431,
+    "visited_nodes": 24
+  },
+  "json": {
+    "modes": {
+      "adaptive": {
+        "cache_payload_bytes": 339940,
+        "compile_ms": 2782.421458,
+        "eligible_nodes": 48,
+        "max_us": 26214.417,
+        "mean_runtime_checks": 1658.4706486645143,
+        "mean_us": 1083.4604247627433,
+        "median_us": 936.8125,
+        "nodes_built": 48,
+        "p95_us": 1165.625,
+        "p99_us": 20602.417
+      },
+      "adaptive_lazy": {
+        "cache_payload_bytes": 301764,
+        "compile_ms": 3.342083,
+        "eligible_nodes": 48,
+        "max_us": 27613.042,
+        "mean_runtime_checks": 1658.4706486645143,
+        "mean_us": 1082.2460504353783,
+        "median_us": 935.3125,
+        "nodes_built": 26,
+        "p95_us": 1163.666,
+        "p99_us": 20611.459
+      },
+      "fixed": {
+        "cache_payload_bytes": 1152756,
+        "compile_ms": 2853.05525,
+        "eligible_nodes": 48,
+        "max_us": 27740.792,
+        "mean_runtime_checks": 1658.4706486645143,
+        "mean_us": 1084.1943568144018,
+        "median_us": 936.75,
+        "nodes_built": 48,
+        "p95_us": 1171.458,
+        "p99_us": 20514.417
+      },
+      "fixed_lazy": {
+        "cache_payload_bytes": 719328,
+        "compile_ms": 3.54025,
+        "eligible_nodes": 48,
+        "max_us": 29630.417,
+        "mean_runtime_checks": 1658.4706486645143,
+        "mean_us": 1083.311764357695,
+        "median_us": 933.271,
+        "nodes_built": 26,
+        "p95_us": 1160.167,
+        "p99_us": 20759.958
+      },
+      "scan": {
+        "cache_payload_bytes": 0,
+        "compile_ms": 4.403542,
+        "eligible_nodes": 0,
+        "max_us": 222029.292,
+        "mean_runtime_checks": 151643.0,
+        "mean_us": 146183.7417643577,
+        "median_us": 165719.396,
+        "nodes_built": 0,
+        "p95_us": 184105.166,
+        "p99_us": 196174.25
+      }
+    },
+    "prefixes": 6814,
+    "records": 100,
+    "timed_samples_per_mode": 20442,
+    "visited_nodes": 26
+  }
+}

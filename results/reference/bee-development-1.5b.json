@@ -1,0 +1,144 @@
+{
+  "sources": {
+    "input_sha256": "0c3eebd53994c89bb32c2057f74a48eb1458c9689ce3e44417a637f7d8ce9362",
+    "gold_sha256": "3c1f8d6fc3d743dfd41ab2047d860412e56449b77dd50686d072a2708927d302",
+    "model_config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "device": "cuda",
+    "max_input_tokens": 8192,
+    "max_new_tokens": 192
+  },
+  "modes": {
+    "prompt": {
+      "records": 15,
+      "valid_structure": 1,
+      "review_records": 14,
+      "emitted_spans": 5,
+      "source_match_spans": 5,
+      "invalid_references": 0,
+      "field_metrics": {
+        "observed_behavior": {
+          "presence": {
+            "matched": 0,
+            "predicted": 0,
+            "gold": 14,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "character_overlap": {
+            "matched": 0,
+            "predicted": 0,
+            "gold": 3589,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "expected_behavior": {
+          "presence": {
+            "matched": 0,
+            "predicted": 0,
+            "gold": 7,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "character_overlap": {
+            "matched": 0,
+            "predicted": 0,
+            "gold": 1025,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "reproduction_steps": {
+          "presence": {
+            "matched": 1,
+            "predicted": 1,
+            "gold": 8,
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222222222222222
+          },
+          "character_overlap": {
+            "matched": 25,
+            "predicted": 235,
+            "gold": 1619,
+            "precision": 0.10638297872340426,
+            "recall": 0.015441630636195183,
+            "f1": 0.02696871628910464
+          }
+        }
+      },
+      "setup_seconds": 3.012085834518075,
+      "extraction_seconds": 7.598913161084056
+    },
+    "adaptive": {
+      "records": 15,
+      "valid_structure": 15,
+      "review_records": 0,
+      "emitted_spans": 155,
+      "source_match_spans": 155,
+      "invalid_references": 0,
+      "field_metrics": {
+        "observed_behavior": {
+          "presence": {
+            "matched": 11,
+            "predicted": 11,
+            "gold": 14,
+            "precision": 1.0,
+            "recall": 0.7857142857142857,
+            "f1": 0.88
+          },
+          "character_overlap": {
+            "matched": 2748,
+            "predicted": 14946,
+            "gold": 3589,
+            "precision": 0.18386190285026094,
+            "recall": 0.7656728893842296,
+            "f1": 0.2965200971135689
+          }
+        },
+        "expected_behavior": {
+          "presence": {
+            "matched": 5,
+            "predicted": 8,
+            "gold": 7,
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1": 0.6666666666666666
+          },
+          "character_overlap": {
+            "matched": 104,
+            "predicted": 12984,
+            "gold": 1025,
+            "precision": 0.008009858287122612,
+            "recall": 0.10146341463414635,
+            "f1": 0.014847597972731816
+          }
+        },
+        "reproduction_steps": {
+          "presence": {
+            "matched": 8,
+            "predicted": 15,
+            "gold": 8,
+            "precision": 0.5333333333333333,
+            "recall": 1.0,
+            "f1": 0.6956521739130435
+          },
+          "character_overlap": {
+            "matched": 994,
+            "predicted": 11747,
+            "gold": 1619,
+            "precision": 0.08461734911041117,
+            "recall": 0.6139592340951204,
+            "f1": 0.1487355977854257
+          }
+        }
+      },
+      "setup_seconds": 4.116262191906571,
+      "extraction_seconds": 16.146194281056523
+    }
+  }
+}
